@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#7b5cd6"/>
+<circle cx="256" cy="215" r="200" fill="#9a80ea"/>
+<path d="M60 70l8 18 18 8-18 8-8 18-8-18-18-8 18-8z M452 60l6 14 14 6-14 6-6 14-6-14-14-6 14-6z M70 330l5 11 11 5-11 5-5 11-5-11-11-5 11-5z M446 320l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" fill="#ffd23f"/>
+<path d="M120 380 Q120 330 256 318 Q392 330 392 380 L392 400 L120 400Z" fill="#ffd23f"/>
+<ellipse cx="128" cy="300" rx="40" ry="78" fill="#e9b42c"/><ellipse cx="384" cy="300" rx="40" ry="78" fill="#e9b42c"/>
+<circle cx="140" cy="226" r="16" fill="#c99700"/><circle cx="372" cy="226" r="16" fill="#c99700"/>
+<path d="M140 250 Q130 100 256 92 Q382 100 372 250 Z" fill="#e9b42c"/>
+<circle cx="256" cy="230" r="100" fill="#ffe0c4"/>
+<path d="M150 230 Q148 110 256 104 Q364 110 362 230 Q350 175 318 160 Q270 178 220 150 Q180 168 150 230Z" fill="#e9b42c"/>
+<path d="M326 112 c-10-16-34-6-26 12 l26 24 26-24 c8-18-16-28-26-12z" fill="#ffd23f" stroke="#c99700" stroke-width="4"/>
+<ellipse cx="220" cy="236" rx="13" ry="17" fill="#2b2340"/><ellipse cx="292" cy="236" rx="13" ry="17" fill="#2b2340"/>
+<circle cx="225" cy="229" r="5" fill="#fff"/><circle cx="297" cy="229" r="5" fill="#fff"/>
+<circle cx="192" cy="272" r="17" fill="#ff9fb8" opacity=".75"/><circle cx="320" cy="272" r="17" fill="#ff9fb8" opacity=".75"/>
+<path d="M222 278 Q256 312 290 278" fill="none" stroke="#2b2340" stroke-width="9" stroke-linecap="round"/>
+<text x="256" y="462" text-anchor="middle" font-family="F" font-weight="700" font-size="118" fill="#fff" stroke="#3b2a6b" stroke-width="12" stroke-linejoin="round" paint-order="stroke">Lina</text>
+</svg>
