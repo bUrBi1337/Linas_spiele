@@ -1148,19 +1148,22 @@ const bCols=l=>Math.min(12,3+Math.floor((l-1)/5)),bHidden=l=>l>=6,bLock=l=>l>=11
 const isLocked=(st,lk)=>lk&&lk.on&&st[lk.key].length>0;
 function canPour(st,a,b,lk){const A=st[a],T=st[b];if(a===b||!A.length||T.length>=CAP)return false;
  if(isLocked(st,lk)&&(a===lk.idx||b===lk.idx))return false;return !T.length||T[T.length-1]===A[A.length-1]}
-function doPour(st,a,b){const A=st[a],T=st[b],c=A[A.length-1];let n=0;while(A.length&&A[A.length-1]===c&&T.length<CAP){T.push(A.pop());n++}return n}
+// hid = verdeckte Schichten unten in der Flasche: die werden nicht mitgekippt, auch wenn sie dieselbe Farbe haben (Papa 22.12.2026)
+function doPour(st,a,b,hid){const A=st[a],T=st[b],c=A[A.length-1],keep=hid||0;let n=0;while(A.length>keep&&A[A.length-1]===c&&T.length<CAP){T.push(A.pop());n++}return n}
 const solved=st=>st.every(t=>!t.length||(t.length===CAP&&t.every(c=>c===t[0])));
+// fertig erst, wenn auch die Schlossflasche auf ist (Papa 22.12.2026: Level war fertig, obwohl die Flasche noch zu war)
+const solvedL=(st,lk)=>solved(st)&&!isLocked(st,lk);
 function solveState(start,lk,limit){const seen=new Set();let nodes=0,cut=false;
  const key=st=>lk?st.map(t=>t.join('')).join('|')+(isLocked(st,lk)?'L':''):st.map(t=>t.join('')).sort().join('|');
- const dfs=st=>{if(solved(st))return true;if(++nodes>limit){cut=true;return false}const k=key(st);if(seen.has(k))return false;seen.add(k);
+ const dfs=st=>{if(solvedL(st,lk))return true;if(++nodes>limit){cut=true;return false}const k=key(st);if(seen.has(k))return false;seen.add(k);
   for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;const A=st[a];
-   if(A.every(c=>c===A[0])&&!st[b].length)continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true;if(cut)return false}return false};
+   if(A.every(c=>c===A[0])&&!st[b].length&&!(isLocked(st,lk)&&a===lk.key))continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true;if(cut)return false}return false};
  const r=dfs(start);return r?1:cut?-1:0}
 function solvable(start,lk){const seen=new Set();let nodes=0;
  const key=st=>lk?st.map(t=>t.join('')).join('|')+(isLocked(st,lk)?'L':''):st.map(t=>t.join('')).sort().join('|');
- const dfs=st=>{if(solved(st))return true;if(++nodes>80000)return false;const k=key(st);if(seen.has(k))return false;seen.add(k);
+ const dfs=st=>{if(solvedL(st,lk))return true;if(++nodes>80000)return false;const k=key(st);if(seen.has(k))return false;seen.add(k);
   for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;const A=st[a];
-   if(A.every(c=>c===A[0])&&!st[b].length)continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true}return false};
+   if(A.every(c=>c===A[0])&&!st[b].length&&!(isLocked(st,lk)&&a===lk.key))continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true}return false};
  return dfs(start)}
 function makeBottles(l){const n=bCols(l);
  for(let t=0;t<40;t++){const pool=[];for(let c=0;c<n;c++)for(let k=0;k<CAP;k++)pool.push(c);
@@ -1186,7 +1189,7 @@ function renderB(){const el=$('bqBottles'),n=B.st.length,per=n<=6?n:Math.ceil(n/
  el.innerHTML=B.st.map((t,i)=>{const lockHere=locked&&i===B.lk.idx,keyHere=locked&&i===B.lk.key;
   return `<button class="bt${i===B.sel?' sel':''}${t.length===CAP&&t.every(c=>c===t[0])&&!(B.hid[i])?' done':''}${lockHere?' locked':''}" data-i="${i}" aria-label="Flasche ${i+1}${lockHere?', abgeschlossen':''}${keyHere?', Schlüssel unten':''}">${t.map((c,k)=>k<B.hid[i]?'<i class="h">?</i>':`<i style="--c:${BCOL[c]}"></i>`).join('')}${lockHere?`<span class="lock">${LOCKSVG}</span>`:''}${keyHere?`<span class="key">${KEYSVG}</span>`:''}</button>`}).join('');
  $('bqUndo').disabled=!B.hist.length}
-let stuckT=0;function checkStuck(){clearTimeout(stuckT);$('bqStuck').hidden=true;stuckT=setTimeout(()=>{if(!B||solved(B.st))return;
+let stuckT=0;function checkStuck(){clearTimeout(stuckT);$('bqStuck').hidden=true;stuckT=setTimeout(()=>{if(!B||solvedL(B.st,B.lk))return;
  const any=B.st.some((_,a)=>B.st.some((_,b)=>canPour(B.st,a,b,B.lk)));const r=any?solveState(B.st.map(t=>t.slice()),B.lk,25000):0;
  if(r===0){$('bqStuck').hidden=false;if(B.extra<2){$('bqStuckT').textContent=any?'So geht es leider nicht mehr auf. Möchtest du eine Extra-Flasche?':'Keine Züge mehr. Möchtest du eine Extra-Flasche?';$('bqExtra').hidden=false}else{$('bqStuckT').textContent='Hier geht es nicht mehr weiter. Geh ein paar Schritte zurück oder starte neu.';$('bqExtra').hidden=true}}},80)}
 $('bqStuckUndo').onclick=()=>$('bqUndo').onclick();
@@ -1198,9 +1201,9 @@ $('bqBottles').addEventListener('click',e=>{const b=e.target.closest('.bt');if(!
  const src=$('bqBottles').children[a],r1=src.getBoundingClientRect(),r2=b.getBoundingClientRect(),dx=r2.left-r1.left;
  src.style.setProperty('--dx',(dx-(dx>0?r1.width*.6:-r1.width*.6))+'px');src.style.setProperty('--rot',(dx>0?60:-60)+'deg');src.classList.add('pour');B.busy=true;
  const wasLocked=isLocked(B.st,B.lk);
- setTimeout(()=>{B.hist.push(snapB());doPour(B.st,a,i);reveal();B.sel=-1;B.busy=false;renderB();checkStuck();
+ setTimeout(()=>{B.hist.push(snapB());doPour(B.st,a,i,B.hid[a]);reveal();B.sel=-1;B.busy=false;renderB();checkStuck();
   if(wasLocked&&!isLocked(B.st,B.lk)){const lb=$('bqBottles').children[B.lk.idx];lb.classList.add('unlock')}
-  if(solved(B.st)&&B.hid.every(h=>!h))wonB()},300)});
+  if(solvedL(B.st,B.lk)&&B.hid.every(h=>!h))wonB()},300)});
 $('bqUndo').onclick=()=>{if(!B.hist.length)return;const h=B.hist.pop();B.st=h.st;B.hid=h.hid;if(h.extra<B.extra){B.st=B.st.concat(Array(B.extra-h.extra).fill(0).map(()=>[]))}B.sel=-1;renderB();checkStuck()};
 $('bqReset').onclick=()=>{B.st=B.start.st.map(t=>t.slice());B.hid=B.start.hid.slice();for(let k=0;k<B.extra;k++){B.st.push([]);B.hid.push(0)}B.hist=[];B.sel=-1;renderB();checkStuck()};
 $('bqExtra').onclick=()=>{if(B.extra>=2)return;B.extra++;B.usedExtra++;B.st.push([]);B.hid.push(0);B.hist=B.hist.map(h=>({st:h.st.concat([[]]),hid:h.hid.concat([0]),extra:B.extra}));renderB();checkStuck()};
