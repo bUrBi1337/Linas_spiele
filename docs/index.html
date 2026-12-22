@@ -208,6 +208,41 @@ header .back{background:#ffffff99}
 .bt.done{box-shadow:0 0 0 4px #52b788}
 .bt i{display:block;height:22.5%;background:var(--c);transition:height .25s;flex:none}
 .bt i:first-child{border-radius:0 0 calc(var(--bw)/2) calc(var(--bw)/2)}
+
+.kq{background:#2b2a6b}
+.kbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px max(12px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));min-height:0}
+.kboard{position:relative;background:#4b3fa8;border-radius:18px;box-shadow:inset 0 -6px 0 #3a3090,0 10px 30px #0004;touch-action:none;flex:none}
+.kboard .bload{color:#fff;position:static}
+.kf{position:absolute;width:var(--c);height:var(--c);background:#2f2a78;box-shadow:inset 0 0 0 1px #3a3490}
+.kg{position:absolute;background:var(--g);display:grid;place-items:center;border-radius:6px;box-shadow:inset 0 -3px 0 #0003;color:#fff;font-size:calc(var(--c)*.32);transition:background .3s}
+.kg span{opacity:.9;text-shadow:0 1px 0 #0004}
+.kg.ice{background:linear-gradient(135deg,#e6f7ff,#b5e3fb);color:#2b6cb0;box-shadow:inset 0 0 0 4px var(--g)}
+.kg.ice b{font-size:calc(var(--c)*.36);font-weight:800}
+.kg.flash{animation:kflash .4s}
+@keyframes kflash{50%{filter:brightness(1.6);transform:scale(1.08)}}
+.kp{position:absolute;left:0;top:0;transition:transform .09s ease-out;filter:drop-shadow(0 4px 0 #0003);cursor:grab;z-index:2}
+.kp.drag{z-index:3;filter:drop-shadow(0 8px 6px #0005)}
+.kp i{position:absolute;width:var(--c);height:var(--c);background:radial-gradient(circle at 30% 30%,var(--kl) 0 13%,transparent 15%),radial-gradient(circle at 70% 30%,var(--kl) 0 13%,transparent 15%),radial-gradient(circle at 30% 70%,var(--kl) 0 13%,transparent 15%),radial-gradient(circle at 70% 70%,var(--kl) 0 13%,transparent 15%),var(--k);}
+.kp.out{transition:transform .32s ease-in,opacity .32s;opacity:0}
+.kp.fly{animation:kfly .33s ease-in forwards}
+@keyframes kfly{to{transform:translateY(-120%) rotate(20deg) scale(.4);opacity:0}}
+.kp.bump{animation:kbump .18s}
+@keyframes kbump{50%{filter:brightness(1.25) drop-shadow(0 4px 0 #0003)}}
+.kp.nope{animation:shake .35s}
+.kp.frozen i{background:linear-gradient(135deg,#f2fbff99,#b5e3fb80),radial-gradient(circle at 30% 30%,var(--kl) 0 13%,transparent 15%),radial-gradient(circle at 70% 70%,var(--kl) 0 13%,transparent 15%),var(--k)}
+.kp.locked i{filter:saturate(.6) brightness(.9)}
+.kfz,.kic{position:absolute;width:var(--c);height:var(--c);display:grid;place-items:center;pointer-events:none}
+.kfz{color:#2b6cb0;font-size:calc(var(--c)*.42);font-weight:800}
+.kic svg{width:70%;height:70%}
+.thaw{animation:kthaw .6s}
+@keyframes kthaw{0%{filter:brightness(2) saturate(0);transform:scale(1.12)}100%{filter:none}}
+.khint{color:#fff;opacity:.85;min-height:1.2em;margin:0;font-size:15px;text-align:center}
+.ktools{display:flex;gap:8px;justify-content:center}
+.kj{width:50px;height:50px;flex:none;border-radius:16px;background:#52b788;box-shadow:0 4px 0 #2d6a4f;font-size:26px;position:relative;display:grid;place-items:center}
+.kj b{position:absolute;right:-6px;bottom:-6px;background:#e63946;color:#fff;font-size:13px;border-radius:8px;min-width:22px;height:22px;display:grid;place-items:center}
+.kj.on{background:#ffd23f;box-shadow:0 0 0 3px #fff,0 4px 0 #c99400}
+.kj[disabled]{opacity:.4}
+.ktools .ghost{height:50px;padding:0 14px;font-size:16px;white-space:nowrap}
 .bottles{position:relative}
 .bload{font-size:18px;opacity:.7;padding:40px 0}
 .bt.lift{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));transition:transform .26s cubic-bezier(.3,.7,.3,1);z-index:5}
@@ -299,6 +334,7 @@ header .back{background:#ffffff99}
     <button class="game" id="gBook"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#ff8c42"/><rect x="18" y="16" width="50" height="64" rx="6" fill="#fff" stroke="#2b2340" stroke-width="3"/><circle cx="43" cy="40" r="12" fill="#ffd23f" stroke="#2b2340" stroke-width="3"/><path d="M26 70q17-18 34 0" fill="#52b788" stroke="#2b2340" stroke-width="3"/><path d="M62 70l14-40 6 2-12 40z" fill="#ff5a5f" stroke="#2b2340" stroke-width="2.5"/></svg><b>Malbuch</b><span>Frei ausmalen, mit Zauberstift</span></button>
     <button class="game" id="gWords"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#48cae4"/><rect x="14" y="14" width="68" height="68" rx="10" fill="#fff"/><path d="M26 30h44" stroke="#ff5a5f" stroke-width="12" stroke-linecap="round" opacity=".55"/><path d="M30 44l26 26" stroke="#ffd23f" stroke-width="12" stroke-linecap="round" opacity=".7"/><g font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#2b2340" text-anchor="middle"><text x="26" y="35">H</text><text x="40" y="35">U</text><text x="54" y="35">N</text><text x="68" y="35">D</text><text x="30" y="49">K</text><text x="44" y="63">U</text><text x="58" y="77">H</text><text x="68" y="55">E</text><text x="26" y="72">A</text></g></svg><b>Wörtersuche</b><span>Wörter im Buchstabensalat finden</span></button>
     <button class="game" id="gBottles"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#8b6cff"/><g stroke="#fff" stroke-width="3"><rect x="20" y="20" width="18" height="58" rx="9" fill="#fff"/><rect x="58" y="20" width="18" height="58" rx="9" fill="#fff"/></g><path d="M21.5 50h15v18.5a7.5 7.5 0 0 1-15 0z" fill="#ff5a5f"/><path d="M21.5 36h15v14h-15z" fill="#ffd23f"/><path d="M59.5 56h15v12.5a7.5 7.5 0 0 1-15 0z" fill="#48cae4"/><path d="M59.5 42h15v14h-15z" fill="#ff5a5f"/></svg><b>Farben sortieren</b><span>Flüssigkeiten in Flaschen umfüllen</span></button>
+    <button class="game" id="gBlocks"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#2b2a6b"/><rect x="16" y="16" width="64" height="64" rx="8" fill="#4b3fa8"/><rect x="20" y="20" width="26" height="26" rx="5" fill="#ff5a5f"/><rect x="50" y="20" width="26" height="12" rx="4" fill="#3a86ff"/><rect x="50" y="34" width="12" height="12" rx="4" fill="#ffd23f"/><rect x="20" y="50" width="12" height="26" rx="4" fill="#52b788"/><rect x="36" y="64" width="40" height="12" rx="4" fill="#8b6cff"/><rect x="80" y="62" width="6" height="16" rx="2" fill="#8b6cff"/><g fill="#fff" opacity=".45"><circle cx="27" cy="27" r="3"/><circle cx="39" cy="27" r="3"/><circle cx="27" cy="39" r="3"/><circle cx="39" cy="39" r="3"/></g></svg><b>Blocks</b><span>Bunte Klötze durch den passenden Ausgang schieben</span></button>
     <button class="game" id="gMath"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#52b788"/><g font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#fff" text-anchor="middle"><text x="48" y="44">3+4</text><text x="48" y="78">=7</text></g></svg><b>Rechnen</b><span>Plus, Minus und Einmaleins</span></button>
     <button class="game" id="gClock"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#ff8fd0"/><circle cx="48" cy="48" r="32" fill="#fff" stroke="#2b2340" stroke-width="4"/><path d="M48 48V28M48 48l14 8" stroke="#2b2340" stroke-width="5" stroke-linecap="round"/></svg><b>Uhrzeit</b><span>Die Uhr lesen lernen</span></button>
   </div>
@@ -352,9 +388,23 @@ header .back{background:#ffffff99}
   </div>
   <div class="ov" id="uqWin" hidden style="align-items:center"><div class="conf" id="uqConf"></div><div class="card win"><h2 id="uqWinH">Super!</h2><p id="uqWinText"></p><p class="bigstars" id="uqWinStars"></p><button class="go" id="uqAgain">Nochmal</button><div class="row"><button class="ghost" id="uqList">Stufen</button><button class="ghost" id="uqNext">Nächste Stufe</button></div></div></div>
 </section>
+<section class="screen" id="kl" hidden>
+  <div class="band"><button class="back" id="klBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Blocks</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
+  <p class="sub">Schieb die Klötze mit dem Finger. Ein Klotz verschwindet durch einen Ausgang in seiner Farbe, wenn er nicht breiter ist als der Ausgang. Ab Level 21 gibt es Eis-Ausgänge, die nach jedem rausgeschobenen Klotz um 1 auftauen, ab Level 41 eingefrorene Klötze und ab Level 51 Klötze mit Schloss 🔒 – die gehen auf, wenn der Klotz mit dem Schlüssel draußen ist.</p>
+  <div class="levels" id="klevels"></div>
+</section>
+<section class="screen kq" id="kq" hidden>
+  <div class="band"><button class="back" id="kqBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="kqTitle">Level 1</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
+  <div class="kbody" id="kqBody">
+    <div class="kboard" id="kBoard"></div>
+    <p class="khint" id="kHint"></p>
+    <div class="ktools"><button class="kj" id="kRocket" aria-label="Rakete: holt einen Klotz raus">🚀<b>1</b></button><button class="kj" id="kGun" aria-label="Eispistole: taut alles Eis auf">🧊<b>1</b></button><button class="ghost" id="kUndo">↶ Zurück</button><button class="ghost" id="kReset">Neu</button></div>
+  </div>
+  <div class="ov" id="kqWin" hidden style="align-items:center"><div class="conf" id="kqConf"></div><div class="card win"><h2>Super!</h2><p id="kqWinText"></p><button class="go" id="kqNext">Nächstes Level</button><div class="row"><button class="ghost" id="kqLv">Levels</button><button class="ghost" id="kqAgain">Nochmal</button></div></div></div>
+</section>
 <section class="screen" id="bl" hidden>
   <div class="band"><button class="back" id="blBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Farben sortieren</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
-  <p class="sub">Tippe eine Flasche an und dann die, in die du kippen willst. Oben müssen die Farben gleich sein. Am Ende hat jede Flasche nur eine Farbe. Ab Level 6 gibt es versteckte Farben, ab Level 11 Flaschen mit Schloss 🔒 – die gehen erst auf, wenn die Flasche mit dem Schlüssel leer ist. Wenn es nicht mehr weitergeht, bekommst du bis zu zwei Extra-Flaschen.</p>
+  <p class="sub">Tippe eine Flasche an und dann die, in die du kippen willst. Oben müssen die Farben gleich sein. Am Ende hat jede Flasche nur eine Farbe. Fertige Flaschen bekommen einen Korken. Ab Level 6 gibt es versteckte Farben, ab Level 11 Flaschen mit Schloss 🔒 – die gehen erst auf, wenn die Flasche mit dem Schlüssel leer ist. Ab Level 73 gibt es eine Holzkiste 📦 und Steinflaschen, die zerbröseln, wenn daneben eine Flasche fertig wird. Wenn es nicht mehr weitergeht, bekommst du bis zu zwei Extra-Flaschen.</p>
   <div class="levels" id="blevels"></div>
 </section>
 <section class="screen" id="bq" hidden>
@@ -950,7 +1000,7 @@ function addStars(n){STARS+=n;try{localStorage.setItem('stars',STARS)}catch(e){}
 showStars(false);
 
 /* ---------- Spielesammlung ---------- */
-const scr=id=>['home','wsl','ws','rl','rq','ul','uq','bl','bq','mbl','mb','pxl'].forEach(k=>$(k).hidden=k!==id);
+const scr=id=>['home','wsl','ws','rl','rq','ul','uq','bl','bq','kl','kq','mbl','mb','pxl'].forEach(k=>$(k).hidden=k!==id);
 $('bHome').onclick=()=>scr('home');
 $('gPaint').onclick=async()=>{if(S&&S.src&&S.src.t==='p'){let o=null;try{o=JSON.parse(localStorage.getItem('fz2')||'null')}catch(e){}try{if(o)await restore(o);else startPic(build(mk('haus'),10,spOf(14)),{t:'s',n:'haus'},10,spOf(14),null,0,false,7)}catch(e){}}scr(null);requestAnimationFrame(size)};
 $('gWords').onclick=()=>{renderLevels();scr('wsl')};
@@ -1289,6 +1339,145 @@ function wonB(){const l=B.l,first=l>bBest,got=first?Math.max(1,3-B.usedExtra)+Ma
 $('bqNext').onclick=()=>startB(B.l+1);
 $('bqAgain').onclick=()=>startB(B.l);
 $('bqLv').onclick=()=>{$('bqWin').hidden=true;renderBLevels();scr('bl')};
+
+/* ---------- Blocks (Papa 22.12.2026) ----------
+   Bunte Klötze aus dem Feld schieben: ein Klotz verschwindet durch einen Ausgang seiner Farbe, wenn er nicht breiter ist
+   als der Ausgang. Eis-Ausgänge und eingefrorene Klötze tauen pro rausgeschobenem Klotz um 1 auf, Schloss-Klötze gehen auf,
+   wenn der Klotz mit dem Schlüssel draußen ist. Ohne Zeit, 100 Level, Joker: Rakete (holt einen Klotz raus) und Eispistole.
+   Jedes Level wird rückwärts gebaut (Klötze kommen durch ihren Ausgang herein) – damit ist es immer lösbar. */
+const KLV=100;
+const KCOL=['#ff5a5f','#3a86ff','#ffd23f','#52b788','#8b6cff','#ff8c42','#ff8fd0','#48cae4'];
+const KLIGHT=['#ff9a9d','#86b5ff','#fff0a0','#93dcb3','#bba6ff','#ffbb85','#ffc4e6','#a3e8f7'];
+let kBest=0;try{kBest=+localStorage.getItem('kBest')||0}catch(e){}
+let K=null;
+const KSHAPES=[
+ [[0,0]],
+ [[0,0],[1,0]],
+ [[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,1]],
+ [[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[1,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[1,1],[2,1]],
+ [[0,0],[1,0],[2,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[2,0],[3,0]]];
+function kParams(l){
+ const W=l<=5?5:l<=15?6:l<=35?6+(l%2):l<=60?7:l<=80?7+(l%2):8,H=l<=5?5:l<=15?6:l<=35?7:l<=60?7+(l%2):l<=80?8:9;
+ const colors=Math.min(6,2+Math.floor(l/12)),maxShape=l<=4?1:l<=10?2:l<=20?4:l<=40?8:KSHAPES.length;
+ const fill=Math.min(.68,.3+l*.0045);
+ return {W,H,colors,maxShape,fill,walls:l>=31,ice:l>=21,frozen:l>=41,lock:l>=51,gateMax:l<=10?2:l<=40?3:4}}
+const rot=c=>c.map(([x,y])=>[-y,x]);
+const norm=c=>{const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));return c.map(([x,y])=>[x-mx,y-my])};
+const kShapeVariants=s=>{let v=[],c=s;for(let r=0;r<4;r++){c=norm(c);const k=c.map(p=>p.join(',')).sort().join(';');if(!v.some(o=>o.k===k))v.push({k,c});c=rot(c)}return v.map(o=>o.c)};
+// Ausgang erreicht? Klotz liegt am Rand der Ausgangsseite und passt in die Breite
+function kGateFor(p,gates,W,H){const cs=p.cells.map(([x,y])=>[x+p.x,y+p.y]),xs=cs.map(c=>c[0]),ys=cs.map(c=>c[1]);
+ for(const g of gates){if(g.color!==p.color||g.ice>0)continue;
+  if(g.side==='N'&&Math.min(...ys)===0&&xs.every(x=>x>=g.pos&&x<g.pos+g.len))return g;
+  if(g.side==='S'&&Math.max(...ys)===H-1&&xs.every(x=>x>=g.pos&&x<g.pos+g.len))return g;
+  if(g.side==='W'&&Math.min(...xs)===0&&ys.every(y=>y>=g.pos&&y<g.pos+g.len))return g;
+  if(g.side==='E'&&Math.max(...xs)===W-1&&ys.every(y=>y>=g.pos&&y<g.pos+g.len))return g}
+ return null}
+function kGen(l){const P=kParams(l),{W,H}=P,rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+ for(let att=0;att<80;att++){
+  const mask=new Uint8Array(W*H).fill(1);
+  if(P.walls){// Ecken abschneiden und ein paar Pfeiler – das Feld wird verwinkelt
+   const cut=1+rnd(Math.min(3,Math.floor(Math.min(W,H)/3)));for(const [cx,cy] of [[0,0],[W-1,0],[0,H-1],[W-1,H-1]])if(Math.random()<.7)for(let i=0;i<cut;i++)for(let j=0;j<cut-i;j++)mask[(cy?H-1-j:j)*W+(cx?W-1-i:i)]=0;
+   for(let k=rnd(3)+(l>70?1:0);k>0;k--){const x=1+rnd(W-2),y=1+rnd(H-2);mask[y*W+x]=0}}
+  const M=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&mask[y*W+x]===1;
+  // Ausgänge: jede Farbe bekommt 1–2 Ausgänge an freien Randstücken
+  const gates=[],used=new Set();
+  const edgeOk=(side,pos,len)=>{for(let i=pos;i<pos+len;i++){const key=side+i;if(used.has(key))return false;
+   if(side==='N'&&!M(i,0))return false;if(side==='S'&&!M(i,H-1))return false;if(side==='W'&&!M(0,i))return false;if(side==='E'&&!M(W-1,i))return false}return true};
+  for(let c=0;c<P.colors;c++)for(let n=0;n<(P.colors<=3?2:1+(Math.random()<.4?1:0));n++){for(let t=0;t<30;t++){const side=pick('NSWE'),max=side==='N'||side==='S'?W:H,len=1+rnd(P.gateMax),pos=rnd(max-len+1);
+   if(!edgeOk(side,pos,len))continue;for(let i=pos-1;i<=pos+len;i++)used.add(side+i);gates.push({side,pos,len,color:c,ice:0});break}}
+  if(new Set(gates.map(g=>g.color)).size<P.colors)continue;
+  const occ=new Int16Array(W*H).fill(-1),pieces=[],area=[...mask].filter(Boolean).length,target=Math.round(area*P.fill);let filled=0,fails=0;
+  const fits=(cells,x,y)=>cells.every(([a,b])=>M(x+a,y+b)&&occ[(y+b)*W+x+a]<0);
+  while(filled<target&&fails<60){const g=pick(gates);let shape=pick(KSHAPES.slice(0,P.maxShape));const vars=kShapeVariants(shape).filter(c=>{const w=1+Math.max(...c.map(p=>g.side==='N'||g.side==='S'?p[0]:p[1]));return w<=g.len});
+   if(!vars.length){fails++;continue}const cells=pick(vars),cw=1+Math.max(...cells.map(p=>p[0])),ch=1+Math.max(...cells.map(p=>p[1]));
+   // Startpunkte direkt am Ausgang
+   const starts=[];for(let i=g.pos;i<=g.pos+g.len-(g.side==='N'||g.side==='S'?cw:ch);i++){const s=g.side==='N'?[i,0]:g.side==='S'?[i,H-ch]:g.side==='W'?[0,i]:[W-cw,i];if(fits(cells,s[0],s[1]))starts.push(s)}
+   if(!starts.length){fails++;continue}
+   // vom Ausgang aus hineinrutschen: alle erreichbaren Plätze
+   const s0=pick(starts),seen=new Map([[s0.join(','),0]]),q=[s0];while(q.length){const [x,y]=q.shift(),d=seen.get(x+','+y);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+','+(y+dy);if(seen.has(k)||!fits(cells,x+dx,y+dy))continue;seen.set(k,d+1);q.push([x+dx,y+dy])}}
+   const cand=[...seen.entries()].map(([k,d])=>({p:k.split(',').map(Number),d})).filter(o=>!kGateFor({cells,x:o.p[0],y:o.p[1],color:g.color},gates,W,H));
+   if(!cand.length){fails++;continue}cand.sort((a,b)=>b.d-a.d);const ch2=cand[rnd(Math.max(1,Math.ceil(cand.length*.45)))];
+   const id=pieces.length;pieces.push({id,gate:gates.indexOf(g),color:g.color,cells,x:ch2.p[0],y:ch2.p[1],frozen:0,lock:false,key:false});cells.forEach(([a,b])=>occ[(ch2.p[1]+b)*W+ch2.p[0]+a]=id);filled+=cells.length;fails=0}
+  if(filled<target*.75||pieces.length<3)continue;
+  // Reihenfolge beim Lösen = umgekehrt zum Hineinlegen
+  const n=pieces.length,ex=i=>n-1-i;
+  // Eis: ein Ausgang taut erst nach so vielen rausgeschobenen Klötzen auf, wie vor dem ersten Klotz, der ihn braucht, rausgehen
+  if(P.ice)for(const g of gates){if(Math.random()>.5)continue;const gi=gates.indexOf(g),mine=pieces.filter(p=>p.gate===gi).map(p=>ex(p.id));const first=mine.length?Math.min(...mine):n-1;if(first>=1)g.ice=1+rnd(Math.min(first,9))}
+  if(P.frozen){const fz=pieces.filter(p=>ex(p.id)>=2);for(let k=0;k<Math.min(fz.length,1+Math.floor(l/35));k++){const p=fz.splice(rnd(fz.length),1)[0];p.frozen=1+rnd(Math.min(ex(p.id),5))}}
+  if(P.lock&&n>=4){const a=rnd(n-1),b=a+1+rnd(n-1-a);// a wird später gelegt = früher gelöst
+   const keyP=pieces[Math.max(a,b)],lockP=pieces[Math.min(a,b)];if(!keyP.frozen&&!lockP.frozen){keyP.key=true;lockP.lock=true}}
+  // Durchmischen: Klötze rutschen ein paar Mal hin und her – das bleibt lösbar (jeder Zug lässt sich zurückschieben), aber man muss mehr Platz machen
+  const mv=l<12?0:Math.min(60,Math.floor(l*.6));for(let k=0;k<mv;k++){const p=pick(pieces);if(p.frozen||p.lock)continue;
+   occ.fill(-1);pieces.forEach(q=>{if(q!==p)q.cells.forEach(([a,b])=>occ[(q.y+b)*W+q.x+a]=q.id)});const [dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]);let steps=1+rnd(3);
+   while(steps--&&fits(p.cells,p.x+dx,p.y+dy)&&!kGateFor({...p,x:p.x+dx,y:p.y+dy},gates,W,H)){p.x+=dx;p.y+=dy}}
+  return {W,H,mask,gates,pieces}}
+ return null}
+function kRenderLevels(){let h='';for(let l=1;l<=KLV;l++){const P=kParams(l),d=l<=kBest,n=l===kBest+1;const tag=P.lock?' · 🔒':P.frozen?' · ❄':P.ice?' · 🧊':'';
+ h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>kBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${P.colors} Farben${tag}</small></button>`}$('klevels').innerHTML=h}
+$('gBlocks').onclick=()=>{kRenderLevels();scr('kl')};
+$('klBack').onclick=()=>scr('home');
+$('kqBack').onclick=()=>{kRenderLevels();scr('kl')};
+$('klevels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)kStart(+b.dataset.l)});
+const kSnap=()=>({pieces:K.pieces.map(p=>({...p})),gates:K.gates.map(g=>({...g})),out:K.out});
+function kStart(l){$('kqWin').hidden=true;$('kqTitle').textContent='Level '+l;scr('kq');$('kBoard').innerHTML='<p class="bload">Klötze werden gelegt …</p>';
+ setTimeout(()=>{let g=null;for(let t=0;t<6&&!g;t++)g=kGen(l);if(!g){$('kBoard').innerHTML='<p class="bload">Hoppla, bitte nochmal tippen.</p>';return}
+  K={l,...g,start:null,hist:[],out:0,rocket:l>60?2:1,gun:g.gates.some(x=>x.ice)||g.pieces.some(p=>p.frozen)?1:0,mode:null,busy:false};K.start=kSnap();kDraw()},40)}
+function kCell(){const b=$('kqBody'),w=b.clientWidth-24,h=b.clientHeight-130;return Math.max(24,Math.min(58,Math.floor(Math.min(w/(K.W+1),h/(K.H+1)))))}
+function kDraw(){const c=kCell(),F=Math.round(c*.5),bd=$('kBoard');K.c=c;K.F=F;
+ bd.style.width=(K.W*c+2*F)+'px';bd.style.height=(K.H*c+2*F)+'px';bd.style.setProperty('--c',c+'px');
+ let h='';for(let y=0;y<K.H;y++)for(let x=0;x<K.W;x++)if(K.mask[y*K.W+x])h+=`<i class="kf" style="left:${F+x*c}px;top:${F+y*c}px"></i>`;
+ for(const g of K.gates){const hor=g.side==='N'||g.side==='S',L=g.len*c,x=hor?F+g.pos*c:g.side==='W'?0:F+K.W*c,y=hor?(g.side==='N'?0:F+K.H*c):F+g.pos*c;
+  const arrow={N:'▲',S:'▼',W:'◀',E:'▶'}[g.side];
+  h+=`<div class="kg${g.ice>0?' ice':''}" data-g="${K.gates.indexOf(g)}" style="left:${x}px;top:${y}px;width:${hor?L:F}px;height:${hor?F:L}px;--g:${KCOL[g.color]}">${g.ice>0?`<b>${g.ice}</b>`:`<span>${arrow}</span>`}</div>`}
+ for(const p of K.pieces)h+=kPieceHTML(p);
+ bd.innerHTML=h;$('kUndo').disabled=!K.hist.length;
+ $('kRocket').querySelector('b').textContent=K.rocket;$('kRocket').disabled=!K.rocket;$('kGun').hidden=!K.start.gates.some(g=>g.ice)&&!K.start.pieces.some(p=>p.frozen);$('kGun').querySelector('b').textContent=K.gun;$('kGun').disabled=!K.gun;
+ $('kRocket').classList.toggle('on',K.mode==='rocket')}
+function kPieceHTML(p){const c=K.c,F=K.F,cw=1+Math.max(...p.cells.map(q=>q[0])),ch=1+Math.max(...p.cells.map(q=>q[1]));
+ const has=(a,b)=>p.cells.some(q=>q[0]===a&&q[1]===b);
+ // Rand um den ganzen Klotz, damit gleichfarbige Klötze nebeneinander unterscheidbar bleiben
+ const cells=p.cells.map(([a,b])=>{const sh=[];if(!has(a,b-1))sh.push('inset 0 3px 0 #ffffff55');if(!has(a,b+1))sh.push('inset 0 -5px 0 #00000038');if(!has(a-1,b))sh.push('inset 3px 0 0 #00000022');if(!has(a+1,b))sh.push('inset -3px 0 0 #00000030');
+  const r=[!has(a,b-1)&&!has(a-1,b)?'7px':'0',!has(a,b-1)&&!has(a+1,b)?'7px':'0',!has(a,b+1)&&!has(a+1,b)?'7px':'0',!has(a,b+1)&&!has(a-1,b)?'7px':'0'].join(' ');
+  return `<i style="left:${a*c}px;top:${b*c}px;box-shadow:${sh.join(',')||'none'};border-radius:${r}"></i>`}).join('');
+ const mid=p.cells[Math.floor(p.cells.length/2)];const badge=(p.frozen>0?`<b class="kfz" style="left:${mid[0]*c}px;top:${mid[1]*c}px">${p.frozen}</b>`:'')+(p.lock&&p.frozen<=0?`<span class="kic" style="left:${mid[0]*c}px;top:${mid[1]*c}px">${LOCKSVG}</span>`:'')+(p.key?`<span class="kic" style="left:${mid[0]*c}px;top:${mid[1]*c}px">${KEYSVG}</span>`:'');
+ return `<div class="kp${p.frozen>0?' frozen':''}${p.lock?' locked':''}" data-p="${p.id}" style="width:${cw*c}px;height:${ch*c}px;transform:translate(${F+p.x*c}px,${F+p.y*c}px);--k:${KCOL[p.color]};--kl:${KLIGHT[p.color]}">${cells}${badge}</div>`}
+function kOcc(skip){const o=new Int16Array(K.W*K.H).fill(-1);for(const p of K.pieces)if(p.id!==skip)p.cells.forEach(([a,b])=>o[(p.y+b)*K.W+p.x+a]=p.id);return o}
+function kFits(p,x,y,o){return p.cells.every(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&Y>=0&&X<K.W&&Y<K.H&&K.mask[Y*K.W+X]&&o[Y*K.W+X]<0})}
+let kDrag=null;
+$('kBoard').addEventListener('pointerdown',e=>{if(!K||K.busy)return;const el=e.target.closest('.kp');if(!el)return;const p=K.pieces.find(q=>q.id===+el.dataset.p);if(!p)return;
+ if(K.mode==='rocket'){kRemove(p,'rocket');K.rocket--;K.mode=null;return}
+ if(p.frozen>0||p.lock){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope');return}
+ el.setPointerCapture(e.pointerId);kDrag={p,el,sx:e.clientX,sy:e.clientY,ox:p.x,oy:p.y,snap:kSnap(),moved:false,o:kOcc(p.id),bumped:false};el.classList.add('drag')});
+$('kBoard').addEventListener('pointermove',e=>{if(!kDrag)return;const d=kDrag,p=d.p,c=K.c;const tx=d.ox+Math.round((e.clientX-d.sx)/c),ty=d.oy+Math.round((e.clientY-d.sy)/c);
+ for(let i=0;i<30&&(p.x!==tx||p.y!==ty);i++){const ax=Math.abs(tx-p.x)>=Math.abs(ty-p.y);const tries=ax?[[Math.sign(tx-p.x),0],[0,Math.sign(ty-p.y)]]:[[0,Math.sign(ty-p.y)],[Math.sign(tx-p.x),0]];
+  let ok=false;for(const [dx,dy] of tries){if(!dx&&!dy)continue;if(kFits(p,p.x+dx,p.y+dy,d.o)){p.x+=dx;p.y+=dy;ok=true;d.moved=true;break}}
+  if(!ok){if(!d.bumped){d.bumped=true;d.el.classList.remove('bump');void d.el.offsetWidth;d.el.classList.add('bump')}break}}
+ d.el.style.transform=`translate(${K.F+p.x*c}px,${K.F+p.y*c}px)`});
+const kUp=()=>{if(!kDrag)return;const d=kDrag;kDrag=null;d.el.classList.remove('drag');if(!d.moved)return;K.hist.push(d.snap);if(K.hist.length>40)K.hist.shift();$('kUndo').disabled=false;
+ const g=kGateFor(d.p,K.gates,K.W,K.H);if(g)kRemove(d.p,g)};
+$('kBoard').addEventListener('pointerup',kUp);$('kBoard').addEventListener('pointercancel',kUp);
+// Klotz verlässt das Feld: rutscht durch den Ausgang (oder fliegt mit der Rakete weg), danach taut Eis um 1, Schlüssel öffnet Schlösser
+function kRemove(p,g){K.busy=true;const el=$('kBoard').querySelector(`.kp[data-p="${p.id}"]`),c=K.c,F=K.F;
+ if(g==='rocket'){K.hist.push(kSnap());el.classList.add('fly')}
+ else{const dx=g.side==='E'?K.W:g.side==='W'?-K.W:0,dy=g.side==='S'?K.H:g.side==='N'?-K.H:0;el.classList.add('out');el.style.transform=`translate(${F+(p.x+dx*.6)*c}px,${F+(p.y+dy*.6)*c}px) scale(.5)`;
+  const ge=$('kBoard').querySelector(`.kg[data-g="${K.gates.indexOf(g)}"]`);if(ge){ge.classList.remove('flash');void ge.offsetWidth;ge.classList.add('flash')}}
+ setTimeout(()=>{K.pieces=K.pieces.filter(q=>q!==p);K.out++;const thawed=[];
+  K.gates.forEach((x,i)=>{if(x.ice>0){x.ice--;if(!x.ice)thawed.push('g'+i)}});K.pieces.forEach(q=>{if(q.frozen>0){q.frozen--;if(!q.frozen)thawed.push('p'+q.id)}});
+  if(p.key)K.pieces.forEach(q=>{if(q.lock){q.lock=false;thawed.push('p'+q.id)}});
+  K.busy=false;kDraw();thawed.forEach(t=>{const e2=t[0]==='g'?$('kBoard').querySelector(`.kg[data-g="${t.slice(1)}"]`):$('kBoard').querySelector(`.kp[data-p="${t.slice(1)}"]`);if(e2)e2.classList.add('thaw')});
+  if(!K.pieces.length)setTimeout(kWon,350)},330)}
+$('kUndo').onclick=()=>{if(!K||!K.hist.length||K.busy)return;const h=K.hist.pop();K.pieces=h.pieces;K.gates=h.gates;K.out=h.out;kDraw()};
+$('kReset').onclick=()=>{if(!K||K.busy)return;K.pieces=K.start.pieces.map(p=>({...p}));K.gates=K.start.gates.map(g=>({...g}));K.out=0;K.hist=[];K.rocket=K.l>60?2:1;K.gun=K.start.gates.some(x=>x.ice)||K.start.pieces.some(p=>p.frozen)?1:0;K.mode=null;kDraw()};
+$('kRocket').onclick=()=>{if(!K||!K.rocket)return;K.mode=K.mode==='rocket'?null:'rocket';kDraw();if(K.mode)$('kHint').textContent='Tippe auf den Klotz, den die Rakete rausholen soll';else $('kHint').textContent=''};
+$('kGun').onclick=()=>{if(!K||!K.gun||K.busy)return;K.hist.push(kSnap());K.gun--;K.gates.forEach(g=>g.ice=0);K.pieces.forEach(p=>p.frozen=0);kDraw();$('kBoard').querySelectorAll('.kg,.kp').forEach(e=>e.classList.add('thaw'))};
+function kWon(){const l=K.l,first=l>kBest,got=first?2+Math.floor(l/10):1;addStars(got);if(first){kBest=l;try{localStorage.setItem('kBest',kBest)}catch(e){}}
+ $('kqWinText').textContent=`Level ${l} geschafft! +${got} ${got>1?'Sterne':'Stern'}`;$('kqNext').hidden=l>=KLV;
+ $('kqConf').innerHTML=Array.from({length:50},(_,i)=>`<i style="left:${(i*37)%100}%;background:${KCOL[i%6]};animation-duration:${2+(i%7)*.35}s;animation-delay:${(i%10)*.1}s"></i>`).join('');
+ setTimeout(()=>{$('kqWin').hidden=false},300)}
+$('kqNext').onclick=()=>kStart(K.l+1);
+$('kqAgain').onclick=()=>kStart(K.l);
+$('kqLv').onclick=()=>{$('kqWin').hidden=true;kRenderLevels();scr('kl')};
+new ResizeObserver(()=>{if(K&&!$('kq').hidden&&!K.busy&&!kDrag)kDraw()}).observe($('kqBody'));
 
 /* ---------- Malbuch ---------- */
 const MBPAL=['#ff5a5f','#ff8c42','#ffd23f','#b5e48c','#52b788','#2d6a4f','#48cae4','#3a86ff','#1d3557','#8b6cff','#ff8fd0','#ffcfa8','#8d5524','#adb5bd','#2b2340','#ffffff'];
