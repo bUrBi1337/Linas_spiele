@@ -42,6 +42,8 @@ main{flex:1;position:relative;overflow:hidden}
 .tools b{position:absolute;right:-4px;bottom:-4px;background:#8b6cff;color:#fff;font-size:12px;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
 .tools button.act{background:#8b6cff;color:#fff;box-shadow:0 0 0 3px #fff,0 4px 12px #2b234040}
 .tools button[disabled]{opacity:.35}
+#stage.row .tools{flex-direction:row;bottom:10px;gap:6px}
+#stage.row .tools button{width:min(44px,calc((100vw - 64px) / 7));height:min(44px,calc((100vw - 64px) / 7))}
 .tools .thick{background:var(--sun);color:#2b2340}
 footer{background:var(--bar);margin-bottom:calc(-1*env(safe-area-inset-bottom,0px));padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px #2b234014}
 .swatches{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}
@@ -731,11 +733,18 @@ $('pal').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b&&S&&!
 
 /* ---------- Zeichnen ---------- */
 function req(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+// Knöpfe dürfen nicht vor dem Bild hängen (Papa 22.12.2026): Rand für die Knöpfe freihalten –
+// je nach Bildform Knopfreihen unten (quer) oder Knopfspalten seitlich (hoch), was das Bild größer lässt
+let pad={t:0,r:0,b:0,l:0};
 function fit(){const W=cv.clientWidth,H=cv.clientHeight;if(!S||!W)return;const M=S.M;
- fitS=Math.min(W/M.w,H/M.h);view.s=fitS;view.ox=(W-M.w*fitS)/2;view.oy=(H-M.h*fitS)/2;req()}
+ const T=52,B=64,SIDE=70;
+ const sRow=Math.min(W/M.w,(H-T-B)/M.h),sCol=Math.min((W-2*SIDE)/M.w,(H-T)/M.h);
+ const row=sRow>=sCol;$('stage').classList.toggle('row',row);
+ pad=row?{t:T,r:0,b:B,l:0}:{t:T,r:SIDE,b:0,l:SIDE};
+ fitS=Math.max(.1,row?sRow:sCol);view.s=fitS;view.ox=pad.l+(W-pad.l-pad.r-M.w*fitS)/2;view.oy=pad.t+(H-pad.t-pad.b-M.h*fitS)/2;req()}
 const clampS=s=>Math.max(fitS,Math.min(12,s));
-function clampView(){const W=cv.clientWidth,H=cv.clientHeight,M=S.M,iw=M.w*view.s,ih=M.h*view.s;
- view.ox=iw<=W?(W-iw)/2:Math.min(0,Math.max(W-iw,view.ox));view.oy=ih<=H?(H-ih)/2:Math.min(0,Math.max(H-ih,view.oy))}
+function clampView(){const W=cv.clientWidth-pad.l-pad.r,H=cv.clientHeight-pad.t-pad.b,M=S.M,iw=M.w*view.s,ih=M.h*view.s;
+ view.ox=pad.l+(iw<=W?(W-iw)/2:Math.min(0,Math.max(W-iw,view.ox-pad.l)));view.oy=pad.t+(ih<=H?(H-ih)/2:Math.min(0,Math.max(H-ih,view.oy-pad.t)))}
 function zoomAt(x,y,k){const s=clampS(view.s*k);k=s/view.s;view.ox=x-(x-view.ox)*k;view.oy=y-(y-view.oy)*k;view.s=s;req()}
 function draw(){const W=cv.clientWidth,H=cv.clientHeight;if(!W||!S)return;clampView();const M=S.M,s=view.s,ox=view.ox,oy=view.oy;
  if(offDirty){offCtx.putImageData(offImg,0,0);offDirty=false}
