@@ -208,6 +208,26 @@ header .back{background:#ffffff99}
 .bt.done{box-shadow:0 0 0 4px #52b788}
 .bt i{display:block;height:22.5%;background:var(--c);transition:height .25s;flex:none}
 .bt i:first-child{border-radius:0 0 calc(var(--bw)/2) calc(var(--bw)/2)}
+.bottles{position:relative}
+.bload{font-size:18px;opacity:.7;padding:40px 0}
+.bt.lift{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));transition:transform .26s cubic-bezier(.3,.7,.3,1);z-index:5}
+.stream{position:absolute;width:6px;border-radius:3px;z-index:4;transform-origin:top;animation:stream .42s ease-out forwards;pointer-events:none}
+@keyframes stream{0%{transform:scaleY(0)}25%{transform:scaleY(1)}80%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(30%);opacity:0}}
+.bt i.in{transform-origin:bottom;animation:fillin .34s ease-out both}
+@keyframes fillin{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.bt.cork::after{content:"";position:absolute;top:0;left:14%;right:14%;height:9%;background:linear-gradient(#e6b36b,#b07a3e);border-radius:3px 3px 6px 6px;box-shadow:inset 0 -3px 0 #8a5a2b}
+.bt.cork{box-shadow:0 0 0 3px #52b78855}
+.bt.corknew::after{animation:corkin .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes corkin{0%{transform:translateY(-160%) scale(1.3)}100%{transform:none}}
+.spark{position:absolute;width:7px;height:7px;border-radius:2px;z-index:6;pointer-events:none;animation:spark .65s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(180deg) scale(.4);opacity:0}}
+.bt.stone{background:radial-gradient(circle at 30% 25%,#e8e2d8,#bdb5a8 55%,#9a9286);border-color:#6f6a63}
+.bt.stone .crack{position:absolute;inset:0;background:linear-gradient(115deg,transparent 46%,#7f786e 47%,#7f786e 50%,transparent 51%),linear-gradient(60deg,transparent 60%,#8c857b 61%,#8c857b 63%,transparent 64%),linear-gradient(160deg,transparent 30%,#8c857b 31%,#8c857b 33%,transparent 34%)}
+.bt.crumble{animation:crumble .55s ease-out}
+@keyframes crumble{0%{filter:grayscale(1) brightness(1.4);transform:scale(1.12)}100%{filter:none;transform:none}}
+.bt.crate{background:repeating-linear-gradient(90deg,#e7a96a 0 30%,#d48c4a 30% 33%,#f0bd83 33% 63%,#d48c4a 63% 66%,#e9ad70 66% 100%);border-color:#8a4f1d}
+.bt.crate .lock{inset:auto 0 40%}
+.bt.unlock{animation:pop .6s}
 .bt.pour{animation:pour .45s ease-in-out}
 @keyframes pour{50%{transform:translate(var(--dx),-40px) rotate(var(--rot))}}
 .bt.nope{animation:shake .35s}
@@ -1138,85 +1158,128 @@ $('uqAgain').onclick=()=>startU(U.i);
 $('uqNext').onclick=()=>startU(U.i+1);
 $('uqList').onclick=()=>{$('uqWin').hidden=true;renderUStages();scr('ul')};
 
-/* ---------- Farben sortieren ---------- */
-const BCOL=['#ff5a5f','#ffd23f','#3a86ff','#52b788','#8b6cff','#ff8c42','#ff8fd0','#48cae4','#8d5524','#b5e48c','#1d3557','#adb5bd'];
+/* ---------- Farben sortieren ----------
+   Papa 22.12.2026: Korken auf volle Flaschen ab Level 1 (dann zu), Schlossflasche mit Farben (11–72),
+   ab Level 73 Holzkiste über mehreren Flaschen (Schlüssel unten in einer Flasche) und Steinflaschen
+   (zerbröseln, wenn eine Nachbarflasche fertig wird), mehr Farben und Flaschen Stück für Stück, 150 Level. */
+const BCOL=['#ff5a5f','#ffd23f','#3a86ff','#52b788','#8b6cff','#ff8c42','#ff8fd0','#48cae4','#8d5524','#b5e48c','#1d3557','#adb5bd','#2a9d8f','#9d0208','#e9c89b','#cdb4db'];
 const CAP=4,BLV=150;
 const LOCKSVG='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#ffb703" stroke="#2b2340" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2b2340" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.8" fill="#2b2340"/></svg>';
 const KEYSVG='<svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" fill="#ffb703" stroke="#2b2340" stroke-width="1.8"/><path d="M11 12h10M17 12v3M20 12v2.5" stroke="#2b2340" stroke-width="2.2" stroke-linecap="round"/></svg>';
 let bBest=0;try{bBest=+localStorage.getItem('bBest')||0}catch(e){}
 let B=null;
-// 150 Level (Papa 22.12.2026: „viel mehr Level, komplexer“): Farben steigen langsamer, Schloss ab Level 40 jedes zweite Mal
-const bCols=l=>Math.min(12,3+Math.floor((l-1)/8)),bHidden=l=>l>=6,bLock=l=>l>=11&&(l<40?l%3===0:l<90?l%2===0:true);
-const isLocked=(st,lk)=>lk&&lk.on&&st[lk.key].length>0;
-function canPour(st,a,b,lk){const A=st[a],T=st[b];if(a===b||!A.length||T.length>=CAP)return false;
- if(isLocked(st,lk)&&(a===lk.idx||b===lk.idx))return false;return !T.length||T[T.length-1]===A[A.length-1]}
-// hid = verdeckte Schichten unten in der Flasche: die werden nicht mitgekippt, auch wenn sie dieselbe Farbe haben (Papa 22.12.2026)
+const bCols=l=>l<73?Math.min(12,3+Math.floor((l-1)/8)):Math.min(16,12+Math.floor((l-73)/20));
+const bHidden=l=>l>=6;
+const bLock=l=>l>=11&&(l<40?l%3===0:l<73?l%2===0:l%2===0);
+const bCrate=l=>l>=73&&l%2===1;
+const bStones=l=>l<73?0:Math.min(3,1+Math.floor((l-73)/30));
+const bPer=n=>n<=7?n:n<=14?Math.ceil(n/2):Math.ceil(n/3);
+
+/* Spielzustand G: st (Schichten je Flasche), stone (Stein drum), lk {idx,key} Schlossflasche, cr {cells,key} Kiste, nb Nachbarn */
+const keyOf=G=>G.lk?G.lk.key:G.cr?G.cr.key:-1;
+const isClosed=G=>{const k=keyOf(G);return k>=0&&G.st[k].length>0};
+const isLocked=(st,lk)=>!!lk&&st[lk.key].length>0;
+const uniform=t=>t.length===CAP&&t.every(c=>c===t[0]);
+const corked=(G,i)=>uniform(G.st[i])&&!(i===keyOf(G)&&isClosed(G))&&!(G.hid&&G.hid[i]);
+function blocked(G,i){if(G.stone[i])return true;if(!isClosed(G))return false;return (G.lk&&i===G.lk.idx)||(G.cr&&G.cr.cells.includes(i))}
+function canPourG(G,a,b){const A=G.st[a],T=G.st[b];if(a===b||!A.length||T.length>=CAP||blocked(G,a)||blocked(G,b)||corked(G,a))return false;return !T.length||T[T.length-1]===A[A.length-1]}
+// hid = verdeckte Schichten unten: die werden nicht mitgekippt, auch bei gleicher Farbe
 function doPour(st,a,b,hid){const A=st[a],T=st[b],c=A[A.length-1],keep=hid||0;let n=0;while(A.length>keep&&A[A.length-1]===c&&T.length<CAP){T.push(A.pop());n++}return n}
-const solved=st=>st.every(t=>!t.length||(t.length===CAP&&t.every(c=>c===t[0])));
-// fertig erst, wenn auch die Schlossflasche auf ist (Papa 22.12.2026: Level war fertig, obwohl die Flasche noch zu war)
-const solvedL=(st,lk)=>solved(st)&&!isLocked(st,lk);
-function solveState(start,lk,limit){const seen=new Set();let nodes=0,cut=false;
- const key=st=>lk?st.map(t=>t.join('')).join('|')+(isLocked(st,lk)?'L':''):st.map(t=>t.join('')).sort().join('|');
- const dfs=st=>{if(solvedL(st,lk))return true;if(++nodes>limit){cut=true;return false}const k=key(st);if(seen.has(k))return false;seen.add(k);
-  for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;const A=st[a];
-   if(A.every(c=>c===A[0])&&!st[b].length&&!(isLocked(st,lk)&&a===lk.key))continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true;if(cut)return false}return false};
- const r=dfs(start);return r?1:cut?-1:0}
-function solvable(start,lk,limit){const seen=new Set();let nodes=0;limit=limit||80000;
- const key=st=>lk?st.map(t=>t.join('')).join('|')+(isLocked(st,lk)?'L':''):st.map(t=>t.join('')).sort().join('|');
- const dfs=st=>{if(solvedL(st,lk))return true;if(++nodes>limit)return false;const k=key(st);if(seen.has(k))return false;seen.add(k);
-  for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;const A=st[a];
-   if(A.every(c=>c===A[0])&&!st[b].length&&!(isLocked(st,lk)&&a===lk.key))continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true}return false};
- return dfs(start)}
-function lessThanTwoWays(st,lk){let ways=0;
- for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;if(!st[b].length&&st.some((x,i)=>i<b&&!x.length))continue;
-  const n=st.map(x=>x.slice());doPour(n,a,b);if(solvable(n,lk,15000)&&++ways>=2)return false}
+// nach einem Zug: wird eine Flasche fertig, zerbröseln Steine daneben
+function breakStones(G,b){const out=[];if(corked(G,b))for(const j of G.nb[b])if(G.stone[j]){G.stone[j]=false;out.push(j)}return out}
+const solvedG=G=>!isClosed(G)&&!G.stone.some(Boolean)&&G.st.every(t=>!t.length||uniform(t));
+function solveG(G0,limit){const seen=new Set();let nodes=0,cut=false;
+ const key=G=>G.st.map(t=>t.join('')).join('|')+G.stone.map(s=>s?1:0).join('')+(isClosed(G)?'L':'');
+ const dfs=G=>{if(solvedG(G))return true;if(++nodes>limit){cut=true;return false}const k=key(G);if(seen.has(k))return false;seen.add(k);
+  const K=keyOf(G);
+  for(let a=0;a<G.st.length;a++)for(let b=0;b<G.st.length;b++){if(!canPourG(G,a,b))continue;const A=G.st[a];
+   if(A.every(c=>c===A[0])&&!G.st[b].length&&!(a===K&&isClosed(G)))continue;
+   const N={...G,st:G.st.map(t=>t.slice()),stone:G.stone.slice(),hid:null};doPour(N.st,a,b);breakStones(N,b);if(dfs(N))return true;if(cut)return false}return false};
+ const r=dfs({...G0,st:G0.st.map(t=>t.slice()),stone:G0.stone.slice(),hid:null});return r?1:cut?-1:0}
+function neighbours(N,per){return Array.from({length:N},(_,i)=>{const r=Math.floor(i/per),o=[];if(i>0&&Math.floor((i-1)/per)===r)o.push(i-1);if(i<N-1&&Math.floor((i+1)/per)===r)o.push(i+1);return o})}
+function lessThanTwoWays(G){let ways=0;
+ for(let a=0;a<G.st.length;a++)for(let b=0;b<G.st.length;b++){if(!canPourG(G,a,b))continue;if(!G.st[b].length&&G.st.some((x,i)=>i<b&&!x.length&&!blocked(G,i)))continue;
+  const N={...G,st:G.st.map(x=>x.slice()),stone:G.stone.slice()};doPour(N.st,a,b);breakStones(N,b);if(solveG(N,12000)===1&&++ways>=2)return false}
  return true}
-function makeBottles(l){const n=bCols(l);
+function makeBottles(l){const n=bCols(l),N=n+2,per=bPer(N),big=n>=12;
  for(let t=0;t<40;t++){const pool=[];for(let c=0;c<n;c++)for(let k=0;k<CAP;k++)pool.push(c);
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  // die beiden leeren Flaschen kommen ans Ende (unterste Reihe)
   const st=[];for(let c=0;c<n;c++)st.push(pool.slice(c*CAP,c*CAP+CAP));st.push([],[]);
   if(st.some(b=>b.length&&b.every(x=>x===b[0])))continue;
-  // Schlossflasche ist eine der vollen Farbflaschen (nicht nur eine leere Reserve) – Papa 22.12.2026
-  let lk=null;if(bLock(l)){const idx=Math.floor(Math.random()*n);let key=Math.floor(Math.random()*(n-1));if(key>=idx)key++;lk={on:true,idx,key}}
-  if(t<35&&!solvable(st.map(b=>b.slice()),lk))continue;
-  // mehrere Lösungswege: ab Level 8 müssen mindestens zwei verschiedene erste Züge zum Ziel führen
-  if(t<30&&l>=8&&lessThanTwoWays(st,lk))continue;
+  const G={st,stone:Array(N).fill(false),lk:null,cr:null,nb:neighbours(N,per)};
+  const free=Array.from({length:n},(_,i)=>i);const take=arr=>arr.splice(Math.floor(Math.random()*arr.length),1)[0];
+  if(bCrate(l)){const k=Math.min(per-1,l<110?3:4),cells=Array.from({length:k},(_,i)=>i);cells.forEach(c=>free.splice(free.indexOf(c),1));G.cr={cells,key:take(free)}}
+  else if(bLock(l)){const idx=take(free);G.lk={on:true,idx,key:take(free)}}
+  for(let s=0;s<bStones(l)&&free.length;s++){const j=take(free);if(G.nb[j].length)G.stone[j]=true}
+  const easy=t>=32;
+  if(!easy){const r=solveG(G,big?40000:80000);if(r!==1)continue}
+  if(!easy&&t<28&&l>=8&&lessThanTwoWays(G))continue;
   const hid=st.map(b=>bHidden(l)?Math.max(0,b.length-1):0);
-  return {st,hid,lk}}
- return null}
+  return {...G,hid,per}}
+ // Notlösung: ohne Stein und Kiste
+ const st=[];const pool=[];for(let c=0;c<n;c++)for(let k=0;k<CAP;k++)pool.push(c);pool.sort(()=>Math.random()-.5);for(let c=0;c<n;c++)st.push(pool.slice(c*CAP,c*CAP+CAP));st.push([],[]);
+ return {st,stone:Array(N).fill(false),lk:null,cr:null,nb:neighbours(N,per),hid:st.map(b=>bHidden(l)?Math.max(0,b.length-1):0),per}}
 function renderBLevels(){let h='';for(let l=1;l<=BLV;l++){const d=l<=bBest,n=l===bBest+1;
- h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>bBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${bCols(l)} Farben${bLock(l)?' · 🔒':bHidden(l)?' · ?':''}</small></button>`}$('blevels').innerHTML=h}
+ const tag=bCrate(l)?' · 📦':bLock(l)?' · 🔒':bHidden(l)?' · ?':'';
+ h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>bBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${bCols(l)} Farben${tag}</small></button>`}$('blevels').innerHTML=h}
 $('gBottles').onclick=()=>{renderBLevels();scr('bl')};
 $('blBack').onclick=()=>scr('home');
 $('bqBack').onclick=()=>{renderBLevels();scr('bl')};
 $('blevels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)startB(+b.dataset.l)});
-const snapB=()=>({st:B.st.map(t=>t.slice()),hid:B.hid.slice(),extra:B.extra});
-function startB(l){const g=makeBottles(l);B={l,start:{st:g.st.map(t=>t.slice()),hid:g.hid.slice(),extra:0},st:g.st.map(t=>t.slice()),hid:g.hid.slice(),lk:g.lk,sel:-1,hist:[],extra:0,usedExtra:0,busy:false};
+const snapB=()=>({st:B.st.map(t=>t.slice()),hid:B.hid.slice(),stone:B.stone.slice(),extra:B.extra});
+function startB(l){$('bqWin').hidden=true;$('bqStuck').hidden=true;$('bqTitle').textContent='Level '+l;scr('bq');$('bqBottles').innerHTML='<p class="bload">Flaschen werden gemischt …</p>';B=null;setTimeout(()=>startB2(l),40)}
+function startB2(l){const g=makeBottles(l);
+ B={l,lk:g.lk,cr:g.cr,nb:g.nb,per:g.per,start:{st:g.st.map(t=>t.slice()),hid:g.hid.slice(),stone:g.stone.slice()},st:g.st.map(t=>t.slice()),hid:g.hid.slice(),stone:g.stone.slice(),sel:-1,hist:[],extra:0,usedExtra:0,busy:false,corks:new Set()};
+ B.corks=new Set(B.st.map((_,i)=>i).filter(i=>corked(B,i)));
  $('bqWin').hidden=true;$('bqStuck').hidden=true;$('bqTitle').textContent='Level '+l;scr('bq');renderB()}
 function reveal(){B.st.forEach((t,i)=>{if(B.hid[i]>t.length-1)B.hid[i]=Math.max(0,t.length-1)})}
-function renderB(){const el=$('bqBottles'),n=B.st.length,per=n<=6?n:Math.ceil(n/2),locked=isLocked(B.st,B.lk);el.style.setProperty('--per',per);
- el.innerHTML=B.st.map((t,i)=>{const lockHere=locked&&i===B.lk.idx,keyHere=locked&&i===B.lk.key;
-  return `<button class="bt${i===B.sel?' sel':''}${t.length===CAP&&t.every(c=>c===t[0])&&!(B.hid[i])?' done':''}${lockHere?' locked':''}" data-i="${i}" aria-label="Flasche ${i+1}${lockHere?', abgeschlossen':''}${keyHere?', Schlüssel unten':''}">${t.map((c,k)=>k<B.hid[i]?'<i class="h">?</i>':`<i style="--c:${BCOL[c]}"></i>`).join('')}${lockHere?`<span class="lock">${LOCKSVG}</span>`:''}${keyHere?`<span class="key">${KEYSVG}</span>`:''}</button>`}).join('');
+function bottleCls(i){const t=B.st[i],cl=isClosed(B),crate=cl&&B.cr&&B.cr.cells.includes(i),lockHere=cl&&B.lk&&i===B.lk.idx;
+ return 'bt'+(i===B.sel?' sel':'')+(corked(B,i)?' cork':'')+(lockHere?' locked':'')+(B.stone[i]?' stone':'')+(crate?' crate':'')}
+function bottleInner(i){const t=B.st[i],cl=isClosed(B),crate=cl&&B.cr&&B.cr.cells.includes(i);
+ if(crate){const mid=B.cr.cells[Math.floor(B.cr.cells.length/2)];return i===mid?`<span class="lock">${LOCKSVG}</span>`:''}
+ if(B.stone[i])return '<span class="crack"></span>';
+ const lockHere=cl&&B.lk&&i===B.lk.idx,keyHere=cl&&i===keyOf(B);
+ return t.map((c,k)=>k<B.hid[i]?'<i class="h">?</i>':`<i style="--c:${BCOL[c]}"></i>`).join('')+(lockHere?`<span class="lock">${LOCKSVG}</span>`:'')+(keyHere?`<span class="key">${KEYSVG}</span>`:'')}
+function bottleLabel(i){return `Flasche ${i+1}${B.stone[i]?', aus Stein':''}${corked(B,i)?', fertig':''}`}
+function renderB(){const el=$('bqBottles'),n=B.st.length;el.style.setProperty('--per',Math.max(B.per,bPer(n)));
+ el.innerHTML=B.st.map((t,i)=>`<button class="${bottleCls(i)}" data-i="${i}" aria-label="${bottleLabel(i)}">${bottleInner(i)}</button>`).join('');
  $('bqUndo').disabled=!B.hist.length}
-let stuckT=0;function checkStuck(){clearTimeout(stuckT);$('bqStuck').hidden=true;stuckT=setTimeout(()=>{if(!B||solvedL(B.st,B.lk))return;
- // nur melden, wenn wirklich gar kein Zug mehr geht (Papa 22.12.2026: nicht schon vorher aufgeben)
- const any=B.st.some((_,a)=>B.st.some((_,b)=>canPour(B.st,a,b,B.lk)));
- if(!any){$('bqStuck').hidden=false;if(B.extra<2){$('bqStuckT').textContent=any?'So geht es leider nicht mehr auf. Möchtest du eine Extra-Flasche?':'Keine Züge mehr. Möchtest du eine Extra-Flasche?';$('bqExtra').hidden=false}else{$('bqStuckT').textContent='Hier geht es nicht mehr weiter. Geh ein paar Schritte zurück oder starte neu.';$('bqExtra').hidden=true}}},80)}
+// nur eine Flasche neu zeichnen (die Kipp-Bewegung der anderen bleibt erhalten)
+function patchB(i,keep){const el=$('bqBottles').children[i];if(!el)return;el.className=bottleCls(i)+(keep?' '+keep:'');el.innerHTML=bottleInner(i);el.setAttribute('aria-label',bottleLabel(i))}
+let stuckT=0;function checkStuck(){clearTimeout(stuckT);$('bqStuck').hidden=true;stuckT=setTimeout(()=>{if(!B||solvedG(B))return;
+ // nur melden, wenn wirklich gar kein Zug mehr geht
+ const any=B.st.some((_,a)=>B.st.some((_,b)=>canPourG(B,a,b)));
+ if(!any){$('bqStuck').hidden=false;if(B.extra<2){$('bqStuckT').textContent='Keine Züge mehr. Möchtest du eine Extra-Flasche?';$('bqExtra').hidden=false}else{$('bqStuckT').textContent='Hier geht es nicht mehr weiter. Geh ein paar Schritte zurück oder starte neu.';$('bqExtra').hidden=true}}},80)}
 $('bqStuckUndo').onclick=()=>$('bqUndo').onclick();
+function sparkle(el,cols){const r=el.getBoundingClientRect(),box=$('bqBottles').getBoundingClientRect();for(let k=0;k<10;k++){const s=document.createElement('b');s.className='spark';s.style.left=(r.left-box.left+r.width/2)+'px';s.style.top=(r.top-box.top+4)+'px';s.style.background=cols[k%cols.length];
+ const a=k/10*Math.PI*2,d=28+Math.random()*22;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d-14+'px');$('bqBottles').appendChild(s);setTimeout(()=>s.remove(),700)}}
 $('bqBottles').addEventListener('click',e=>{const b=e.target.closest('.bt');if(!b||!B||B.busy)return;const i=+b.dataset.i,nope=()=>{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')};
- if(isLocked(B.st,B.lk)&&i===B.lk.idx){nope();return}
+ if(blocked(B,i)||(B.sel<0&&corked(B,i))){nope();return}
  if(B.sel<0){if(B.st[i].length){B.sel=i;renderB()}return}
  if(B.sel===i){B.sel=-1;renderB();return}
- const a=B.sel;if(!canPour(B.st,a,i,B.lk)){nope();if(B.st[i].length){B.sel=i;renderB()}return}
- const src=$('bqBottles').children[a],r1=src.getBoundingClientRect(),r2=b.getBoundingClientRect(),dx=r2.left-r1.left;
- src.style.setProperty('--dx',(dx-(dx>0?r1.width*.6:-r1.width*.6))+'px');src.style.setProperty('--rot',(dx>0?60:-60)+'deg');src.classList.add('pour');B.busy=true;
- const wasLocked=isLocked(B.st,B.lk);
- setTimeout(()=>{B.hist.push(snapB());doPour(B.st,a,i,B.hid[a]);reveal();B.sel=-1;B.busy=false;renderB();checkStuck();
-  if(wasLocked&&!isLocked(B.st,B.lk)){const lb=$('bqBottles').children[B.lk.idx];lb.classList.add('unlock')}
-  if(solvedL(B.st,B.lk)&&B.hid.every(h=>!h))wonB()},300)});
-$('bqUndo').onclick=()=>{if(!B.hist.length)return;const h=B.hist.pop();B.st=h.st;B.hid=h.hid;if(h.extra<B.extra){B.st=B.st.concat(Array(B.extra-h.extra).fill(0).map(()=>[]))}B.sel=-1;renderB();checkStuck()};
-$('bqReset').onclick=()=>{B.st=B.start.st.map(t=>t.slice());B.hid=B.start.hid.slice();for(let k=0;k<B.extra;k++){B.st.push([]);B.hid.push(0)}B.hist=[];B.sel=-1;renderB();checkStuck()};
-$('bqExtra').onclick=()=>{if(B.extra>=2)return;B.extra++;B.usedExtra++;B.st.push([]);B.hid.push(0);B.hist=B.hist.map(h=>({st:h.st.concat([[]]),hid:h.hid.concat([0]),extra:B.extra}));renderB();checkStuck()};
+ const a=B.sel;if(!canPourG(B,a,i)){nope();if(B.st[i].length&&!corked(B,i)){B.sel=i;renderB()}return}
+ pourAnim(a,i)});
+// Kippen: Flasche hebt sich, fliegt über die Zielflasche, neigt sich, ein Farbstrahl läuft hinein, der Füllstand steigt
+function pourAnim(a,i){B.busy=true;B.sel=-1;const box=$('bqBottles'),src=box.children[a],dst=box.children[i],r0=box.getBoundingClientRect(),r1=src.getBoundingClientRect(),r2=dst.getBoundingClientRect();
+ const right=r2.left>=r1.left,dx=r2.left-r1.left+(right?-r1.width*.55:r1.width*.55),dy=r2.top-r1.top-r1.height*.42;
+ const col=BCOL[B.st[a][B.st[a].length-1]];src.style.setProperty('--dx',dx+'px');src.style.setProperty('--dy',dy+'px');src.style.setProperty('--rot',(right?72:-72)+'deg');src.classList.remove('sel');src.classList.add('lift');
+ const wasClosed=isClosed(B);B.hist.push(snapB());
+ setTimeout(()=>{const s=document.createElement('div');s.className='stream';s.style.background=col;
+  const lipX=r2.left-r0.left+r2.width/2,lipY=r2.top-r0.top-14;s.style.left=(lipX-3)+'px';s.style.top=lipY+'px';
+  const fillTop=r2.top-r0.top+r2.height*(1-(B.st[i].length+1)*.225);s.style.height=Math.max(10,fillTop-lipY)+'px';box.appendChild(s);
+  const before=B.st[i].length;doPour(B.st,a,i,B.hid[a]);reveal();const broke=breakStones(B,i);
+  patchB(a,'lift');patchB(i);const kids=dst.querySelectorAll('i');for(let k=before;k<kids.length;k++){kids[k].classList.add('in');kids[k].style.animationDelay=((k-before)*90)+'ms'}
+  setTimeout(()=>{s.remove();src.classList.remove('lift');B.sel=-1;B.busy=false;renderB();
+   const bx=$('bqBottles').children;
+   if(corked(B,i)&&!B.corks.has(i)){B.corks.add(i);bx[i].classList.add('corknew');sparkle(bx[i],[col,'#ffd23f','#fff'])}
+   broke.forEach(j=>{bx[j].classList.add('crumble');sparkle(bx[j],['#9a948c','#c9c2b8','#6f6a63'])});
+   if(wasClosed&&!isClosed(B)){(B.cr?B.cr.cells:[B.lk.idx]).forEach(j=>bx[j].classList.add('unlock'))}
+   checkStuck();if(solvedG(B)&&B.hid.every(h=>!h))setTimeout(wonB,450)},420)},260)}
+$('bqUndo').onclick=()=>{if(!B.hist.length||B.busy)return;const h=B.hist.pop();B.st=h.st;B.hid=h.hid;B.stone=h.stone;if(h.extra<B.extra){B.st=B.st.concat(Array(B.extra-h.extra).fill(0).map(()=>[]));B.hid=B.hid.concat(Array(B.extra-h.extra).fill(0));B.stone=B.stone.concat(Array(B.extra-h.extra).fill(false))}
+ B.corks=new Set(B.st.map((_,i)=>i).filter(i=>corked(B,i)));B.sel=-1;renderB();checkStuck()};
+$('bqReset').onclick=()=>{if(B.busy)return;B.st=B.start.st.map(t=>t.slice());B.hid=B.start.hid.slice();B.stone=B.start.stone.slice();for(let k=0;k<B.extra;k++){B.st.push([]);B.hid.push(0);B.stone.push(false)}B.hist=[];B.sel=-1;B.corks=new Set(B.st.map((_,i)=>i).filter(i=>corked(B,i)));renderB();checkStuck()};
+$('bqExtra').onclick=()=>{if(B.extra>=2)return;B.extra++;B.usedExtra++;B.st.push([]);B.hid.push(0);B.stone.push(false);B.nb.push([]);B.hist=B.hist.map(h=>({st:h.st.concat([[]]),hid:h.hid.concat([0]),stone:h.stone.concat([false]),extra:B.extra}));renderB();checkStuck()};
 function wonB(){const l=B.l,first=l>bBest,got=first?Math.max(1,3-B.usedExtra)+Math.floor(l/6):1;addStars(got);
  if(first){bBest=l;try{localStorage.setItem('bBest',bBest)}catch(e){}}
  $('bqWinText').textContent=`Level ${l} geschafft! +${got} ${got>1?'Sterne':'Stern'}`;$('bqNext').hidden=l>=BLV;
