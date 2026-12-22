@@ -1,6 +1,6 @@
 # Spielezauber
 
-Kleine Spielesammlung für Kinder mit Sternen zum Sammeln. Enthalten: **Pixel-Malen** (24 einzelne Figuren, erst der schwarze Rand, dann die Farben), **Farbenzauber** (Malen nach Zahlen), **Malbuch** (frei ausmalen mit Füllen, Stift, Zauberstift und Radierer), **Wörtersuche** (20 Level mit je 3 Runden, 5×5 bis 8×8, ab Level 6 schräg) , **Rechnen** (8 Stufen: Plus/Minus bis 10 und 20, Zehner, bis 100, Einmaleins) und **Uhrzeit** (5 Stufen, Zeiger einstellen oder aus 4 Antworten wählen, mit Vorlesen).
+Kleine Spielesammlung für Kinder mit Sternen zum Sammeln. Enthalten: **Pixel-Malen** (93 Figuren in Reihen: Animiert, Tiere, Meer, Essen, Weihnachten, Natur & Wetter, Fahrzeuge, Niedlich; mit Schattierung, 11 bewegen sich nach dem Ausmalen), **Farbenzauber** (Malen nach Zahlen), **Malbuch** (frei ausmalen mit Füllen, Stift, Zauberstift = dicker Pinsel, der überall die richtige Farbe malt, und Radierer), **Wörtersuche** (20 Level mit je 3 Runden, 5×5 bis 8×8, ab Level 6 schräg) , **Rechnen** (8 Stufen: Plus/Minus bis 10 und 20, Zehner, bis 100, Einmaleins) und **Uhrzeit** (5 Stufen, Zeiger einstellen oder aus 4 Antworten wählen, mit Vorlesen).
 
 ## Farbenzauber
 
