@@ -468,6 +468,7 @@ header .back{background:#ffffff99}
     <img class="shot" id="shot" alt="Dein fertiges Bild">
     <p class="tip" id="tip" hidden>Bild lange drücken zum Sichern oder Teilen</p>
     <button class="go" id="dShare">Bild teilen</button>
+    <button class="ghost wide" id="dReplay">▶ Video vom Malen</button>
     <div class="row"><button class="ghost" id="dLook">Ansehen</button><button class="ghost" id="dNew">Neues Bild</button></div>
   </div>
 </div>
@@ -782,8 +783,9 @@ function mapImage(M,lines){const im=new ImageData(M.w,M.h),D=im.data;
 /* ---------- Spielzustand ---------- */
 let S=null,remain=[],total=[],view={s:1,ox:0,oy:0},fitS=1,thick=false,dpr=1,raf=0,off=document.createElement('canvas'),offCtx=off.getContext('2d'),offImg=null,offDirty=false;
 const GREY=[240,241,247],SELG=[170,172,194],LINE1=[200,202,218],LINE2=[60,54,84];
-function startPic(M,src,k,sp,pstr,sel,done,seed){
- S={M,src,k,sp,seed:seed||7,painted:new Uint8Array(M.N),sel:sel||0,done:!!done,tool:null,boosts:{bomb:3,bucket:5}};
+function startPic(M,src,k,sp,pstr,sel,done,seed,logStr){
+ S={M,src,k,sp,seed:seed||7,painted:new Uint8Array(M.N),sel:sel||0,done:!!done,tool:null,boosts:{bomb:3,bucket:5},log:[]};
+ if(typeof logStr==='string'&&logStr)S.log=logStr.split(',').map(Number).filter(v=>v>=0&&v<M.N);
  if(pstr&&pstr.length===M.N)for(let i=0;i<M.N;i++)S.painted[i]=pstr.charCodeAt(i)===49;
  total=M.pal.map(()=>0);remain=M.pal.map(()=>0);
  if(M.bg)for(let i=0;i<M.N;i++)if(M.bg[i])S.painted[i]=1;
@@ -801,10 +803,10 @@ function pix(p,id){const M=S.M,D=offImg.data,o=p*4,c=M.col[id],b=M.border[p];let
  D[o]=r;D[o+1]=g;D[o+2]=bl;D[o+3]=255}
 function renderAll(){const cid=S.M.cid;for(let p=0;p<cid.length;p++)pix(p,cid[p]);offDirty=true;req()}
 function renderCell(id){const M=S.M;for(let i=M.start[id],e=i+M.ccount[id];i<e;i++)pix(M.order[i],id);offDirty=true}
-const ser=()=>S&&{src:S.src,k:S.k,sp:S.sp,seed:S.seed,painted:Array.from(S.painted).join(''),sel:S.sel,done:S.done};
+const ser=()=>S&&{src:S.src,k:S.k,sp:S.sp,seed:S.seed,painted:Array.from(S.painted).join(''),sel:S.sel,done:S.done,log:(S.log||[]).join(',')};
 function save(){try{localStorage.setItem(S&&S.src&&S.src.t==='p'?'pm1':'fz2',JSON.stringify(ser()))}catch(e){}}
 const loadImg=u=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u});
-async function restore(o){if(o.src.t==='p'){startPic(buildFig(o.src.n,o.sp),o.src,0,o.sp,o.painted,o.sel,o.done,1);return}const img=o.src.t==='s'?mk(o.src.n):await loadImg(o.src.d);startPic(build(img,o.k,o.sp,0,o.seed||7),o.src,o.k,o.sp,o.painted,o.sel,o.done,o.seed||7)}
+async function restore(o){if(o.src.t==='p'){startPic(buildFig(o.src.n,o.sp),o.src,0,o.sp,o.painted,o.sel,o.done,1,o.log);return}const img=o.src.t==='s'?mk(o.src.n):await loadImg(o.src.d);startPic(build(img,o.k,o.sp,0,o.seed||7),o.src,o.k,o.sp,o.painted,o.sel,o.done,o.seed||7,o.log)}
 function small(img){const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,f=Math.min(1,640/Math.max(w,h)),c=document.createElement('canvas');
  c.width=Math.round(w*f);c.height=Math.round(h*f);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
 
@@ -857,7 +859,7 @@ function size(){dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(cv.clien
 const ro=new ResizeObserver(size);ro.observe(stage);
 
 /* ---------- Malen mit dem Finger ---------- */
-function paintCell(id){if(!S.painted[id]&&S.M.col[id]===S.sel){S.painted[id]=1;remain[S.sel]--;renderCell(id);return 1}return 0}
+function paintCell(id){if(!S.painted[id]&&S.M.col[id]===S.sel){S.painted[id]=1;S.log.push(id);remain[S.sel]--;renderCell(id);return 1}return 0}
 function useTool(X,Y){const M=S.M,mx=(X-view.ox)/view.s,my=(Y-view.oy)/view.s;if(mx<0||my<0||mx>=M.w||my>=M.h)return;const id0=M.cid[Math.floor(my)*M.w+Math.floor(mx)];let n=0;
  if(S.tool==='bucket'){if(M.col[id0]!==S.sel){$('hint').innerHTML='Tippe mit dem Eimer auf ein Feld mit der <b>'+(S.sel+1)+'</b>';$('hint').style.opacity=1;return}
   const q=[id0],seen=new Set([id0]);while(q.length){const a=q.pop();n+=paintCell(a);for(const b of M.adj[a])if(!seen.has(b)&&M.col[b]===S.sel&&!S.painted[b]){seen.add(b);q.push(b)}}if(n)S.boosts.bucket--}
@@ -873,7 +875,7 @@ $('tBulb').onclick=()=>{if(!S||S.done)return;const M=S.M,W=cv.clientWidth,H=cv.c
 let flash=-1;
 function paintAt(X,Y){if(!S||S.done)return;const M=S.M,s=view.s,mx=(X-view.ox)/s,my=(Y-view.oy)/s,rad=Math.max(1.5,(thick?28:13)/s),st=Math.max(1,rad/6);let n=0;
  const hit=(x,y)=>{if(x<0||y<0||x>=M.w||y>=M.h)return;const id=M.cid[Math.floor(y)*M.w+Math.floor(x)];
-  if(!S.painted[id]&&M.col[id]===S.sel){S.painted[id]=1;remain[S.sel]--;renderCell(id);n++}};
+  if(!S.painted[id]&&M.col[id]===S.sel){S.painted[id]=1;S.log.push(id);remain[S.sel]--;renderCell(id);n++}};
  hit(mx,my);
  for(let y=-rad;y<=rad;y+=st)for(let x=-rad;x<=rad;x+=st)if(x*x+y*y<=rad*rad)hit(mx+x,my+y);
  if(n){updSw();req()}}
@@ -922,7 +924,7 @@ function finish(){S.done=true;hint();renderPal();renderAll();fit();save();
 function picCanvas(){const M=S.M,f=2,pad=24,c=document.createElement('canvas');c.width=M.w*f+pad*2;c.height=M.h*f+pad*2;
  const t=document.createElement('canvas');t.width=M.w;t.height=M.h;t.getContext('2d').putImageData(mapImage(M,true),0,0);
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(t,pad,pad,M.w*f,M.h*f);return c}
-function showDone(){$('doneText').textContent='Du hast das ganze Bild ausgemalt. Super!';$('done').hidden=false;$('tip').hidden=true;$('shot').src=picCanvas().toDataURL('image/png');
+function showDone(){$('doneText').textContent='Du hast das ganze Bild ausgemalt. Super!';$('done').hidden=false;$('tip').hidden=true;$('shot').src=picCanvas().toDataURL('image/png');$('dReplay').hidden=false;$('dReplay').textContent='▶ Video vom Malen';{const r=$('shotReplay');if(r)r.remove()}
  const old=$('shotAnim');if(old)old.remove();$('shot').hidden=false;
  if(S.src&&S.src.t==='p'&&ANIM[S.src.n]){$('doneText').textContent='Super! Schau mal, dein Bild bewegt sich!';const fr=animFrames(S.src.n,S.sp).map(c=>{c.style.width='100%';c.style.imageRendering='pixelated';return c});
   const sp=document.createElement('div');sp.id='shotAnim';sp.className='shot';sp.dataset.frames=1;sp._fr=fr;sp.style.cssText='width:min(260px,70vw);margin:0 auto;background:#fff;border-radius:14px;padding:14px';sp.appendChild(fr[0]);$('shot').after(sp);$('shot').hidden=true;animLoop()}
@@ -941,6 +943,22 @@ $('dShare').onclick=async()=>{try{const blob=await new Promise(r=>(!$('mb').hidd
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Mein Farbenzauber-Bild'});return}}catch(e){if(e&&e.name==='AbortError')return}
  $('tip').hidden=false};
 $('dLook').onclick=()=>{$('done').hidden=true};
+let replayRun=0;
+$('dReplay').onclick=()=>{if(!S||!S.M)return;const M=S.M,seen=new Uint8Array(M.N),log=[];
+ for(const id of S.log||[])if(!seen[id]&&!(M.bg&&M.bg[id])){seen[id]=1;log.push(id)}
+ for(let id=0;id<M.N;id++)if(!seen[id]&&!(M.bg&&M.bg[id]))log.push(id);
+ const c=document.createElement('canvas');c.width=M.w;c.height=M.h;const x=c.getContext('2d'),im=x.createImageData(M.w,M.h),D=im.data;
+ for(let p=0;p<M.cid.length;p++){const id=M.cid[p],o=p*4;if(M.bg&&M.bg[id]){D[o]=D[o+1]=D[o+2]=255}else if(M.border[p]){D[o]=D[o+1]=214;D[o+2]=224}else{D[o]=D[o+1]=240;D[o+2]=246}D[o+3]=255}
+ x.putImageData(im,0,0);
+ let r=$('shotReplay');if(r)r.remove();const old=$('shotAnim');if(old)old.hidden=true;$('shot').hidden=true;
+ r=document.createElement('div');r.id='shotReplay';r.className='shot';r.style.cssText='width:min(260px,70vw);margin:16px auto 0;background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 18px #2b234033';
+ c.style.cssText='width:100%;display:block;'+(M.px?'image-rendering:pixelated':'');r.appendChild(c);$('shot').after(r);
+ const dur=Math.min(9000,Math.max(3500,log.length*8)),t0=performance.now(),run=++replayRun;let done=0;
+ const paint=id=>{const q=M.pal[M.col[id]];for(let i=M.start[id],e=i+M.ccount[id];i<e;i++){const p=M.order[i],o=p*4,f=M.border[p]?.88:1;D[o]=q[0]*f;D[o+1]=q[1]*f;D[o+2]=q[2]*f}};
+ const step=now=>{if(run!==replayRun||$('done').hidden)return;const k=Math.min(log.length,Math.floor((now-t0)/dur*log.length));for(;done<k;done++)paint(log[done]);x.putImageData(im,0,0);
+  if(done<log.length)requestAnimationFrame(step);else $('dReplay').textContent='▶ Nochmal ansehen'};
+ $('dReplay').textContent='Läuft …';requestAnimationFrame(step)};
+
 $('dNew').onclick=()=>{$('done').hidden=true;if(!$('mb').hidden){renderMbCats();scr('mbl')}else if(S&&S.src&&S.src.t==='p'){renderPx();scr('pxl')}else openSheet()};
 
 /* ---------- Neues Bild ---------- */
@@ -1552,7 +1570,7 @@ function mbPic(){const M=MB.M,f=2,pad=24,c=document.createElement('canvas');c.wi
  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(MB.fill,pad,pad,M.w*f,M.h*f);x.drawImage(MB.pen,pad,pad,M.w*f,M.h*f);x.drawImage(MB.line,pad,pad,M.w*f,M.h*f);return c}
 $('mbDone').onclick=()=>{if(!MB)return;S&&0;const colored=MB.cols.filter((c,i)=>c||(MB.touched&&MB.touched[i])).length/MB.M.N;
  if(!MB.done&&colored>.5){MB.done=true;addStars(3);$('paintStars').textContent='+3 Sterne für dich!'}else $('paintStars').textContent='';
- $('doneText').textContent='Was für ein schönes Bild!';$('done').hidden=false;$('tip').hidden=true;$('shot').src=mbPic().toDataURL('image/png');MB.sharing=true;
+ $('doneText').textContent='Was für ein schönes Bild!';$('dReplay').hidden=true;{const r=$('shotReplay');if(r)r.remove()}$('shot').hidden=false;$('done').hidden=false;$('tip').hidden=true;$('shot').src=mbPic().toDataURL('image/png');MB.sharing=true;
  if(MB.done&&colored>.5)fireworksMB()};
 function fireworksMB(){const keep=S;try{fireworks()}catch(e){}}
 
@@ -2043,6 +2061,7 @@ window.__pxAdded3=added3;
 
 const figCache={};
 const figData=(name,f)=>{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d');FIG[name](x,f||0);return x.getImageData(0,0,300,300).data};
+const colorOutline=n=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%997;return h%3===0};
 function buildFig(name,cols,frame){frame=frame||0;const key=name+cols+'_'+frame;if(figCache[key])return figCache[key];const shade=true;
  const d=figData(name,frame);
  // Rahmen: bei bewegten Bildern über alle Bilder, damit jedes Bild dasselbe Raster hat
@@ -2060,18 +2079,22 @@ function buildFig(name,cols,frame){frame=frame||0;const key=name+cols+'_'+frame;
  // Rand: Kästchen am Übergang zum Hintergrund werden schwarz
  const out=new Uint8Array(NC);for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const t=j*gw+i;if(!fg[t])continue;
   if(i===0||j===0||i===gw-1||j===gh-1||!fg[t-1]||!fg[t+1]||!fg[t-gw]||!fg[t+gw])out[t]=1}
- for(let t=0;t<NC;t++)if(out[t])col[t]=0;
+ // farbiger Rand (Papa 22.12.2026): bei manchen Motiven ist der Rand eine dunklere Nuance der Farbe daneben statt schwarz
+ const colorOut=colorOutline(name),outMap={};
+ if(colorOut){for(let t=0;t<NC;t++){if(!out[t])continue;let k=col[t];if(!k){const i=t%gw;for(const o of [t-gw,t+gw,i>0?t-1:-1,i<gw-1?t+1:-1])if(o>=0&&o<NC&&fg[o]&&!out[o]&&col[o]){k=col[o];break}}
+   if(!k){col[t]=0;continue}if(outMap[k]===undefined){const q=pal[k],f=lum(q)>.8?.62:.55;outMap[k]=pal.length;pal.push(q.map(v=>v*f));cnt.push(0)}col[t]=outMap[k]}}
+ else for(let t=0;t<NC;t++)if(out[t])col[t]=0;
  for(let t=0;t<NC;t++)if(fg[t])cnt[col[t]]++;
  // seltene Farben (unter RARE Kästchen) bekommen die Nachbarfarbe – kein Kästchen mit eigener Farbe
  {const isBg=new Uint8Array(NC);for(let t=0;t<NC;t++)isBg[t]=fg[t]?0:1;rareMerge(col,gw,gh,pal.length,0,isBg)}
  // Schattierung wie bei echter Pixel-Kunst (Papa 22.12.2026: „mehrfarbig, kleine Details“):
  // große Flächen bekommen unten/rechts einen dunkleren und oben/links einen helleren Ton
  if(shade){const reg=new Int32Array(NC).fill(-1),rsz=[];
-  for(let t=0;t<NC;t++){if(!fg[t]||col[t]===0||reg[t]>=0)continue;const id=rsz.length;let n=0;const st=[t];reg[t]=id;
+  for(let t=0;t<NC;t++){if(!fg[t]||col[t]===0||out[t]||reg[t]>=0)continue;const id=rsz.length;let n=0;const st=[t];reg[t]=id;
    while(st.length){const a=st.pop();n++;const i=a%gw;for(const o of [i>0?a-1:-1,i<gw-1?a+1:-1,a>=gw?a-gw:-1,a<NC-gw?a+gw:-1])if(o>=0&&fg[o]&&reg[o]<0&&col[o]===col[t]){reg[o]=id;st.push(o)}}rsz.push(n)}
   const dark={},light={},nc=col.slice(),same=(a,o)=>o>=0&&fg[o]&&reg[o]===reg[a];
   const tone=(base,f,map)=>{if(map[base]===undefined){const p=pal[base];map[base]=pal.length;pal.push(f<1?p.map(v=>v*f):p.map(v=>v+(255-v)*(f-1)))}return map[base]};
-  for(let t=0;t<NC;t++){if(!fg[t]||col[t]===0)continue;const sz=rsz[reg[t]],i=t%gw,c=col[t];if(sz<Math.max(18,gw*gh*.012))continue;
+  for(let t=0;t<NC;t++){if(!fg[t]||col[t]===0||out[t])continue;const sz=rsz[reg[t]],i=t%gw,c=col[t];if(sz<Math.max(18,gw*gh*.012))continue;
    const L=i>0?t-1:-1,R=i<gw-1?t+1:-1,U=t>=gw?t-gw:-1,D=t<NC-gw?t+gw:-1,R2=i<gw-2?t+2:-1,D2=t<NC-2*gw?t+2*gw:-1;
    const lc=lum(pal[c]);
    if((!same(t,R)&&same(t,L))||(!same(t,D)&&same(t,U))||(sz>gw*gh*.05&&same(t,R)&&!same(t,R2)&&same(t,D)&&!same(t,D2)))nc[t]=tone(c,lc>.85?.86:.74,dark);
@@ -2082,7 +2105,7 @@ function buildFig(name,cols,frame){frame=frame||0;const key=name+cols+'_'+frame;
   for(const map of [dark,light])for(const b in map){const k=map[b];if(cnt[k]<RARE){for(let t=0;t<NC;t++)if(col[t]===k)col[t]=+b;cnt[+b]+=cnt[k];cnt[k]=0}}}
  cnt.fill(0);while(cnt.length<pal.length)cnt.push(0);for(let t=0;t<NC;t++)if(fg[t])cnt[col[t]]++;
  for(let k=1;k<pal.length;k++)if(cnt[k]>0&&cnt[k]<RARE){let bi=-1,bd=1e9;for(let m=1;m<pal.length;m++){if(m===k||cnt[m]<RARE)continue;const dd=dist(pal[k],pal[m]);if(dd<bd){bd=dd;bi=m}}if(bi<0)bi=0;for(let t=0;t<NC;t++)if(fg[t]&&col[t]===k)col[t]=bi;cnt[bi]+=cnt[k];cnt[k]=0}
- const used=pal.map((p,k)=>({p,k})).filter(o=>cnt[o.k]>0||o.k===0);const rest=used.filter(o=>o.k).sort((a,b)=>lum(b.p)-lum(a.p));const ord=[used.find(o=>o.k===0)].concat(rest);const pm={};ord.forEach((o,i)=>pm[o.k]=i);
+ const outIdx=new Set(Object.values(outMap));const used=pal.map((p,k)=>({p,k})).filter(o=>cnt[o.k]>0||(o.k===0&&!colorOut));const outs=used.filter(o=>outIdx.has(o.k)).sort((a,b)=>lum(a.p)-lum(b.p));const rest=used.filter(o=>o.k&&!outIdx.has(o.k)).sort((a,b)=>lum(b.p)-lum(a.p));const k0=used.find(o=>o.k===0);const ord=(k0?[k0]:[]).concat(outs,rest);const pm={};ord.forEach((o,i)=>pm[o.k]=i);
  for(let t=0;t<NC;t++)if(fg[t])col[t]=pm[col[t]];
  // Karte im Engine-Format
  const cs=16,w=gw*cs,h=gh*cs,n=w*h,cid=new Int32Array(n),bg=new Uint8Array(NC);
@@ -2093,12 +2116,12 @@ function buildFig(name,cols,frame){frame=frame||0;const key=name+cols+'_'+frame;
  const border=new Uint8Array(n);for(let y=0;y<h;y++)for(let q=0;q<w;q++){const p=y*w+q,a=cid[p];if(bg[a])continue;if((q%cs===cs-1)||(y%cs===cs-1)||q%cs===0||y%cs===0)border[p]=1}
  const cx=new Float32Array(NC),cy=new Float32Array(NC),crr=new Float32Array(NC);for(let t=0;t<NC;t++){cx[t]=(t%gw)*cs+cs/2-.5;cy[t]=Math.floor(t/gw)*cs+cs/2-.5;crr[t]=bg[t]?0:cs/2}
  const adj=Array.from({length:NC},()=>new Set());for(let t=0;t<NC;t++){const i=t%gw;if(i<gw-1){adj[t].add(t+1);adj[t+1].add(t)}if(t+gw<NC){adj[t].add(t+gw);adj[t+gw].add(t)}}
- const M={px:cols,cs,adj,w,h,N:NC,cid,col,start,ccount,order,border,cx,cy,cr:crr,byR:Array.from({length:NC},(_,i)=>i),bg,pal:ord.map(o=>o.p.map(Math.round)),gw,gh};
+ const M={px:cols,cs,adj,w,h,N:NC,cid,col,start,ccount,order,border,cx,cy,cr:crr,byR:Array.from({length:NC},(_,i)=>i),bg,pal:ord.map(o=>o.p.map(Math.round)),gw,gh,outSet:new Set(ord.map((o,i)=>outIdx.has(o.k)||o.k===0?i:-1).filter(i=>i>=0))};
  figCache[key]=M;return M}
 let pxCols=32;try{pxCols=+localStorage.getItem('pxCols')||32}catch(e){}
 let pxDone={};try{pxDone=JSON.parse(localStorage.getItem('pxDone')||'{}')}catch(e){}
 function figThumb(M){const c=document.createElement('canvas');c.width=M.gw;c.height=M.gh;const x=c.getContext('2d'),im=x.createImageData(M.gw,M.gh);
- for(let t=0;t<M.N;t++){const o=t*4;if(M.bg[t]){im.data[o+3]=0;continue}const p=M.pal[M.col[t]],v=150+lum(p)*95;im.data[o]=im.data[o+1]=M.col[t]===0?60:v;im.data[o+2]=M.col[t]===0?70:Math.min(255,v+6);im.data[o+3]=255}
+ for(let t=0;t<M.N;t++){const o=t*4;if(M.bg[t]){im.data[o+3]=0;continue}const p=M.pal[M.col[t]],v=150+lum(p)*95;const dk=M.outSet&&M.outSet.has(M.col[t]);im.data[o]=im.data[o+1]=dk?60:v;im.data[o+2]=dk?70:Math.min(255,v+6);im.data[o+3]=255}
  x.putImageData(im,0,0);c.style.width='100%';return c}
 function figThumbColor(M){const c=document.createElement('canvas');c.width=M.gw;c.height=M.gh;const x=c.getContext('2d'),im=x.createImageData(M.gw,M.gh);
  for(let t=0;t<M.N;t++){const o=t*4;if(M.bg[t])continue;const p=M.pal[M.col[t]];im.data[o]=p[0];im.data[o+1]=p[1];im.data[o+2]=p[2];im.data[o+3]=255}x.putImageData(im,0,0);c.style.width='100%';return c}
