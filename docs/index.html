@@ -213,6 +213,7 @@ header .back{background:#ffffff99}
 .bt.nope{animation:shake .35s}
 .bt i.h{background:#6c6f85;color:#fff;font-weight:700;display:grid;place-items:center;font-size:calc(var(--bw)*.42)}
 .bt.locked{background:#e9e6f5}
+.bt.locked i{opacity:.6}
 .bt .lock{position:absolute;inset:auto 0 30%;display:grid;place-items:center}
 .bt .lock svg{width:calc(var(--bw)*.8)}
 .bt .key{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:calc(var(--bw)*.6);height:calc(var(--bw)*.6);background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px #2b2340}
@@ -333,7 +334,7 @@ header .back{background:#ffffff99}
 </section>
 <section class="screen" id="bl" hidden>
   <div class="band"><button class="back" id="blBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Farben sortieren</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
-  <p class="sub">Tippe eine Flasche an und dann die, in die du kippen willst. Oben müssen die Farben gleich sein. Am Ende hat jede Flasche nur eine Farbe. Ab Level 6 gibt es versteckte Farben, ab Level 11 Flaschen mit Schloss. Wenn es nicht mehr weitergeht, bekommst du bis zu zwei Extra-Flaschen.</p>
+  <p class="sub">Tippe eine Flasche an und dann die, in die du kippen willst. Oben müssen die Farben gleich sein. Am Ende hat jede Flasche nur eine Farbe. Ab Level 6 gibt es versteckte Farben, ab Level 11 Flaschen mit Schloss 🔒 – die gehen erst auf, wenn die Flasche mit dem Schlüssel leer ist. Wenn es nicht mehr weitergeht, bekommst du bis zu zwei Extra-Flaschen.</p>
   <div class="levels" id="blevels"></div>
 </section>
 <section class="screen" id="bq" hidden>
@@ -1139,12 +1140,13 @@ $('uqList').onclick=()=>{$('uqWin').hidden=true;renderUStages();scr('ul')};
 
 /* ---------- Farben sortieren ---------- */
 const BCOL=['#ff5a5f','#ffd23f','#3a86ff','#52b788','#8b6cff','#ff8c42','#ff8fd0','#48cae4','#8d5524','#b5e48c','#1d3557','#adb5bd'];
-const CAP=4,BLV=60;
+const CAP=4,BLV=150;
 const LOCKSVG='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#ffb703" stroke="#2b2340" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#2b2340" stroke-width="2.2"/><circle cx="12" cy="15.5" r="1.8" fill="#2b2340"/></svg>';
 const KEYSVG='<svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" fill="#ffb703" stroke="#2b2340" stroke-width="1.8"/><path d="M11 12h10M17 12v3M20 12v2.5" stroke="#2b2340" stroke-width="2.2" stroke-linecap="round"/></svg>';
 let bBest=0;try{bBest=+localStorage.getItem('bBest')||0}catch(e){}
 let B=null;
-const bCols=l=>Math.min(12,3+Math.floor((l-1)/5)),bHidden=l=>l>=6,bLock=l=>l>=11&&l%3===0;
+// 150 Level (Papa 22.12.2026: „viel mehr Level, komplexer“): Farben steigen langsamer, Schloss ab Level 40 jedes zweite Mal
+const bCols=l=>Math.min(12,3+Math.floor((l-1)/8)),bHidden=l=>l>=6,bLock=l=>l>=11&&(l<40?l%3===0:l<90?l%2===0:true);
 const isLocked=(st,lk)=>lk&&lk.on&&st[lk.key].length>0;
 function canPour(st,a,b,lk){const A=st[a],T=st[b];if(a===b||!A.length||T.length>=CAP)return false;
  if(isLocked(st,lk)&&(a===lk.idx||b===lk.idx))return false;return !T.length||T[T.length-1]===A[A.length-1]}
@@ -1159,24 +1161,31 @@ function solveState(start,lk,limit){const seen=new Set();let nodes=0,cut=false;
   for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;const A=st[a];
    if(A.every(c=>c===A[0])&&!st[b].length&&!(isLocked(st,lk)&&a===lk.key))continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true;if(cut)return false}return false};
  const r=dfs(start);return r?1:cut?-1:0}
-function solvable(start,lk){const seen=new Set();let nodes=0;
+function solvable(start,lk,limit){const seen=new Set();let nodes=0;limit=limit||80000;
  const key=st=>lk?st.map(t=>t.join('')).join('|')+(isLocked(st,lk)?'L':''):st.map(t=>t.join('')).sort().join('|');
- const dfs=st=>{if(solvedL(st,lk))return true;if(++nodes>80000)return false;const k=key(st);if(seen.has(k))return false;seen.add(k);
+ const dfs=st=>{if(solvedL(st,lk))return true;if(++nodes>limit)return false;const k=key(st);if(seen.has(k))return false;seen.add(k);
   for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;const A=st[a];
    if(A.every(c=>c===A[0])&&!st[b].length&&!(isLocked(st,lk)&&a===lk.key))continue;const n=st.map(t=>t.slice());doPour(n,a,b);if(dfs(n))return true}return false};
  return dfs(start)}
+function lessThanTwoWays(st,lk){let ways=0;
+ for(let a=0;a<st.length;a++)for(let b=0;b<st.length;b++){if(!canPour(st,a,b,lk))continue;if(!st[b].length&&st.some((x,i)=>i<b&&!x.length))continue;
+  const n=st.map(x=>x.slice());doPour(n,a,b);if(solvable(n,lk,15000)&&++ways>=2)return false}
+ return true}
 function makeBottles(l){const n=bCols(l);
  for(let t=0;t<40;t++){const pool=[];for(let c=0;c<n;c++)for(let k=0;k<CAP;k++)pool.push(c);
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   const st=[];for(let c=0;c<n;c++)st.push(pool.slice(c*CAP,c*CAP+CAP));st.push([],[]);
   if(st.some(b=>b.length&&b.every(x=>x===b[0])))continue;
-  const lk=bLock(l)?{on:true,idx:n+1,key:Math.floor(Math.random()*n)}:null;
+  // Schlossflasche ist eine der vollen Farbflaschen (nicht nur eine leere Reserve) – Papa 22.12.2026
+  let lk=null;if(bLock(l)){const idx=Math.floor(Math.random()*n);let key=Math.floor(Math.random()*(n-1));if(key>=idx)key++;lk={on:true,idx,key}}
   if(t<35&&!solvable(st.map(b=>b.slice()),lk))continue;
+  // mehrere Lösungswege: ab Level 8 müssen mindestens zwei verschiedene erste Züge zum Ziel führen
+  if(t<30&&l>=8&&lessThanTwoWays(st,lk))continue;
   const hid=st.map(b=>bHidden(l)?Math.max(0,b.length-1):0);
   return {st,hid,lk}}
  return null}
 function renderBLevels(){let h='';for(let l=1;l<=BLV;l++){const d=l<=bBest,n=l===bBest+1;
- h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>bBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${bCols(l)} Farben${bLock(l)?' · Schloss':bHidden(l)?' · ?':''}</small></button>`}$('blevels').innerHTML=h}
+ h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>bBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${bCols(l)} Farben${bLock(l)?' · 🔒':bHidden(l)?' · ?':''}</small></button>`}$('blevels').innerHTML=h}
 $('gBottles').onclick=()=>{renderBLevels();scr('bl')};
 $('blBack').onclick=()=>scr('home');
 $('bqBack').onclick=()=>{renderBLevels();scr('bl')};
@@ -1190,8 +1199,9 @@ function renderB(){const el=$('bqBottles'),n=B.st.length,per=n<=6?n:Math.ceil(n/
   return `<button class="bt${i===B.sel?' sel':''}${t.length===CAP&&t.every(c=>c===t[0])&&!(B.hid[i])?' done':''}${lockHere?' locked':''}" data-i="${i}" aria-label="Flasche ${i+1}${lockHere?', abgeschlossen':''}${keyHere?', Schlüssel unten':''}">${t.map((c,k)=>k<B.hid[i]?'<i class="h">?</i>':`<i style="--c:${BCOL[c]}"></i>`).join('')}${lockHere?`<span class="lock">${LOCKSVG}</span>`:''}${keyHere?`<span class="key">${KEYSVG}</span>`:''}</button>`}).join('');
  $('bqUndo').disabled=!B.hist.length}
 let stuckT=0;function checkStuck(){clearTimeout(stuckT);$('bqStuck').hidden=true;stuckT=setTimeout(()=>{if(!B||solvedL(B.st,B.lk))return;
- const any=B.st.some((_,a)=>B.st.some((_,b)=>canPour(B.st,a,b,B.lk)));const r=any?solveState(B.st.map(t=>t.slice()),B.lk,25000):0;
- if(r===0){$('bqStuck').hidden=false;if(B.extra<2){$('bqStuckT').textContent=any?'So geht es leider nicht mehr auf. Möchtest du eine Extra-Flasche?':'Keine Züge mehr. Möchtest du eine Extra-Flasche?';$('bqExtra').hidden=false}else{$('bqStuckT').textContent='Hier geht es nicht mehr weiter. Geh ein paar Schritte zurück oder starte neu.';$('bqExtra').hidden=true}}},80)}
+ // nur melden, wenn wirklich gar kein Zug mehr geht (Papa 22.12.2026: nicht schon vorher aufgeben)
+ const any=B.st.some((_,a)=>B.st.some((_,b)=>canPour(B.st,a,b,B.lk)));
+ if(!any){$('bqStuck').hidden=false;if(B.extra<2){$('bqStuckT').textContent=any?'So geht es leider nicht mehr auf. Möchtest du eine Extra-Flasche?':'Keine Züge mehr. Möchtest du eine Extra-Flasche?';$('bqExtra').hidden=false}else{$('bqStuckT').textContent='Hier geht es nicht mehr weiter. Geh ein paar Schritte zurück oder starte neu.';$('bqExtra').hidden=true}}},80)}
 $('bqStuckUndo').onclick=()=>$('bqUndo').onclick();
 $('bqBottles').addEventListener('click',e=>{const b=e.target.closest('.bt');if(!b||!B||B.busy)return;const i=+b.dataset.i,nope=()=>{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')};
  if(isLocked(B.st,B.lk)&&i===B.lk.idx){nope();return}
