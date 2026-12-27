@@ -75,7 +75,8 @@ h2{margin:0;font-size:30px;font-weight:700;line-height:1.05}
 .pxsize button{font-size:14px}
 .pxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));max-width:900px;width:100%;margin:0 auto}
 .pxgrid button,.pxcont button{aspect-ratio:1;border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--line);padding:10px;display:grid;place-items:center;position:relative}
-.pxgrid canvas,.pxcont canvas{max-width:100%;max-height:100%;image-rendering:pixelated}
+.pxgrid canvas,.pxcont canvas,.pxgrid img{max-width:100%;max-height:100%;image-rendering:pixelated;pointer-events:none}
+.pxgrid img{width:100%;height:auto;-webkit-user-drag:none;user-select:none}
 .pxsecs{width:100%;max-width:900px;margin:0 auto;padding-bottom:24px}
 .pxsecs h3{font-size:22px;margin:18px max(16px,env(safe-area-inset-left,0px)) 0}
 .pxsecs .pxgrid{padding-top:10px;padding-bottom:6px}
@@ -2498,8 +2499,8 @@ window.__pxAdded7=added7;
 }
 
 
-const figCache={};
-const figData=(name,f)=>{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d');FIG[name](x,f||0);return x.getImageData(0,0,300,300).data};
+const figCache={},figKeys=[];
+let _fdc=null;const figData=(name,f)=>{if(!_fdc){_fdc=document.createElement('canvas');_fdc.width=_fdc.height=300}const x=_fdc.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,300,300);x.save();FIG[name](x,f||0);x.restore();return x.getImageData(0,0,300,300).data};
 const colorOutline=n=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%997;return h%3===0};
 function buildFig(name,cols,frame){frame=frame||0;const key=name+cols+'_'+frame;if(figCache[key])return figCache[key];const shade=true;
  const d=figData(name,frame);
@@ -2556,7 +2557,7 @@ function buildFig(name,cols,frame){frame=frame||0;const key=name+cols+'_'+frame;
  const cx=new Float32Array(NC),cy=new Float32Array(NC),crr=new Float32Array(NC);for(let t=0;t<NC;t++){cx[t]=(t%gw)*cs+cs/2-.5;cy[t]=Math.floor(t/gw)*cs+cs/2-.5;crr[t]=bg[t]?0:cs/2}
  const adj=Array.from({length:NC},()=>new Set());for(let t=0;t<NC;t++){const i=t%gw;if(i<gw-1){adj[t].add(t+1);adj[t+1].add(t)}if(t+gw<NC){adj[t].add(t+gw);adj[t+gw].add(t)}}
  const M={px:cols,cs,adj,w,h,N:NC,cid,col,start,ccount,order,border,cx,cy,cr:crr,byR:Array.from({length:NC},(_,i)=>i),bg,pal:ord.map(o=>o.p.map(Math.round)),gw,gh,outSet:new Set(ord.map((o,i)=>outIdx.has(o.k)||o.k===0?i:-1).filter(i=>i>=0))};
- figCache[key]=M;return M}
+ figCache[key]=M;figKeys.push(key);while(figKeys.length>6)delete figCache[figKeys.shift()];return M}
 let pxCols=32;try{pxCols=+localStorage.getItem('pxCols')||32}catch(e){}
 let pxDone={};try{pxDone=JSON.parse(localStorage.getItem('pxDone')||'{}')}catch(e){}
 function figThumb(M){const c=document.createElement('canvas');c.width=M.gw;c.height=M.gh;const x=c.getContext('2d'),im=x.createImageData(M.gw,M.gh);
@@ -2568,14 +2569,27 @@ function figThumbColor(M){const c=document.createElement('canvas');c.width=M.gw;
 let animTimer=0,animTick=0;
 function animFrames(n,cols){return Array.from({length:ANIM[n]},(_,f)=>figThumbColor(buildFig(n,cols,f)))}
 function animLoop(){clearInterval(animTimer);animTimer=setInterval(()=>{animTick++;document.querySelectorAll('[data-frames]').forEach(el=>{const fr=el._fr;if(!fr)return;const c=fr[animTick%fr.length];if(el.firstChild!==c){el.replaceChildren(c)}})},420)}
+// Vorschaubilder: nur kleine Bilder merken, nie das ganze Malbild (sonst läuft am iPhone der Speicher voll)
+const thumbURLs={};let _tc=null;
+function thumbURL(n,cols,done,f){f=f||0;const k=n+'|'+cols+'|'+(done?1:0)+'|'+f;if(thumbURLs[k])return thumbURLs[k];
+ const key=n+cols+'_'+f,had=!!figCache[key],M=buildFig(n,cols,f);const c=done?figThumbColor(M):figThumb(M);
+ if(!had){delete figCache[key];const i=figKeys.indexOf(key);if(i>=0)figKeys.splice(i,1)}
+ const u=c.toDataURL('image/png');c.width=c.height=0;return thumbURLs[k]=u}
+function thumbImg(u){const im=new Image();im.src=u;im.alt='';im.draggable=false;return im}
+let pxObs=null;
 function renderPx(){$('pxSize').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.c===pxCols));
  $('pxGrid').innerHTML=PXCATS.map(([t,list])=>`<h3>${t}</h3><div class="pxgrid">`+list.filter(n=>FIG[n]).map(n=>`<button data-n="${n}" class="${pxDone[n]?'ok':''}${ANIM[n]?' anim':''}" aria-label="Bild ${n}"></button>`).join('')+'</div>').join('');
- // Vorschaubilder nach und nach bauen, damit die Seite sofort da ist
- const btns=[...$('pxGrid').querySelectorAll('button')];let i=0;const cols=pxCols;
- const step=()=>{const t0=performance.now();while(i<btns.length&&performance.now()-t0<30){const b=btns[i++],n=b.dataset.n;if(cols!==pxCols)return;
-  if(pxDone[n]&&ANIM[n]){const sp=document.createElement('span');sp.dataset.frames=1;sp._fr=animFrames(n,cols);sp.style.display='contents';sp.appendChild(sp._fr[0]);b.appendChild(sp)}
-  else{const M=buildFig(n,cols);b.appendChild(pxDone[n]?figThumbColor(M):figThumb(M))}}
-  if(i<btns.length)requestAnimationFrame(step)};step();animLoop();
+ // Vorschaubilder erst bauen, wenn sie in die Nähe des Bildschirms kommen
+ const cols=pxCols,queue=[];let busy=false;
+ const fill=b=>{const n=b.dataset.n;if(b.firstChild)return;
+  if(pxDone[n]&&ANIM[n]){const sp=document.createElement('span');sp.dataset.frames=1;sp._fr=Array.from({length:ANIM[n]},(_,f)=>thumbImg(thumbURL(n,cols,true,f)));sp.style.display='contents';sp.appendChild(sp._fr[0]);b.appendChild(sp)}
+  else b.appendChild(thumbImg(thumbURL(n,cols,!!pxDone[n])))};
+ const run=()=>{busy=true;const t0=performance.now();while(queue.length&&performance.now()-t0<24){if(cols!==pxCols){queue.length=0;break}fill(queue.shift())}if(queue.length)requestAnimationFrame(run);else busy=false};
+ if(pxObs)pxObs.disconnect();
+ const btns=[...$('pxGrid').querySelectorAll('button')];
+ if('IntersectionObserver' in window){pxObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){pxObs.unobserve(e.target);queue.push(e.target)}});if(queue.length&&!busy)requestAnimationFrame(run)},{rootMargin:'800px 0px'});btns.forEach(b=>pxObs.observe(b))}
+ else{queue.push(...btns);requestAnimationFrame(run)}
+ animLoop();
  let o=null;try{o=JSON.parse(localStorage.getItem('pm1')||'null')}catch(e){}
  const pc=$('pxCont');if(o&&!o.done&&FIG[o.src.n]){pc.hidden=false;pc.innerHTML='<button aria-label="Weitermalen"></button><b>Weitermalen</b><span class="go" role="button" id="pxGo">Los</span>';pc.firstChild.appendChild(figThumb(buildFig(o.src.n,o.sp)));pc.onclick=()=>{restore(o).then(()=>{scr(null);requestAnimationFrame(size)})}}else pc.hidden=true}
 $('gPix').onclick=()=>{renderPx();scr('pxl')};
