@@ -495,6 +495,8 @@ header .back{background:#ffffff99}
 <section class="screen" id="trl" hidden>
   <div class="band"><button class="back" id="trlBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Aufräumen</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
   <p class="sub">Tippe die Sachen an, die oben in den Kisten gesucht werden. Alles andere landet in der Ablage – sind alle 7 Plätze voll, ist das Spiel vorbei.</p>
+  <div class="modes" id="trMode"><button data-m="kind" class="on">🧒 Kind</button><button data-m="erw">🧑 Erwachsen</button></div>
+  <p class="sub" id="trModeT"></p>
   <div class="levels" id="trLevels"></div>
 </section>
 <section class="screen" id="tr" hidden style="overflow:hidden">
@@ -3184,7 +3186,9 @@ window.__pxAdded9=added9;
 {
 const TN={herz:'Herz',stern:'Stern',erdbeere:'Erdbeere',apfel:'Apfel',eis:'Eis',krone:'Krone',kuchen:'Kuchen',auto:'Spielzeugauto',rakete:'Rakete',birne:'Birne',kirsche:'Kirsche',banane:'Banane',orange:'Orange',zitrone:'Zitrone',trauben:'Trauben',ananas:'Ananas',avocado:'Avocado',donut:'Donut',lolli:'Lolli',bonbon:'Bonbon',keks:'Keks',torte:'Torte',schoko:'Schokolade',macaron:'Macaron',pizza:'Pizza',burger:'Burger',pommes:'Pommes',brezel:'Brezel',milch:'Milch',kaktus:'Kaktus',tulpe:'Tulpe',sonnenbl:'Sonnenblume',ball:'Ball',teddy:'Teddy',paket:'Paket',ballon:'Luftballon',note:'Musiknote',schirm:'Regenschirm',tasse:'Tasse',rucksack:'Rucksack',stift:'Stift',wuerfel:'Würfel',zstange:'Zuckerstange',muetze:'Mütze',glocke:'Glocke',socke:'Socke',kerze:'Kerze',zauberst:'Zauberstab',kristall:'Kristall',hufeisen:'Hufeisen',hexenhut:'Hexenhut',besen:'Besen',osterei1:'Osterei',karotte:'Karotte',partyhut:'Partyhut',fussball:'Fußball',basketball:'Basketball',tennis:'Tennisball',pokal:'Pokal',medaille:'Medaille',skateboard:'Skateboard',gitarre:'Gitarre',trommel:'Trommel',mikrofon:'Mikrofon',kopfhoerer:'Kopfhörer',buch:'Buch',globus:'Globus',radierer:'Radiergummi',tshirt:'T-Shirt',kleid:'Kleid',sneaker:'Turnschuh',gummistiefel:'Gummistiefel',sonnenbrille:'Sonnenbrille',schleife:'Schleife',giesskanne:'Gießkanne',gluehbirne:'Glühbirne',wecker:'Wecker',toaster:'Toaster',gamepad:'Controller',muenze:'Münze',schwert:'Schwert',schluessel:'Schlüssel',edelstein:'Edelstein',trank:'Zaubertrank',tannenzapfen:'Tannenzapfen',eichel:'Eichel',faeustling:'Handschuh',schal:'Schal',eimer:'Eimer',badeente:'Badeente',flipflop:'Flipflop',hammer:'Hammer',schraubenzieher:'Schraubenzieher',zange:'Zange',pinsel:'Pinsel',farbeimer:'Farbeimer',laterne:'Laterne',eierbecher:'Eierbecher',waffel:'Waffel',popcorn:'Popcorn',gummibaer:'Gummibär',croissant:'Croissant',kaese:'Käse',saft:'Saft',kreisel:'Kreisel',puppe:'Puppe',jojo:'Jo-Jo',rassel:'Rassel',handy:'Handy',laptop:'Laptop',kamera:'Kamera',lautsprecher:'Lautsprecher',zahnbuerste:'Zahnbürste',zahnpasta:'Zahnpasta',knochen:'Knochen',napf:'Napf',geige:'Geige',floete:'Flöte',tamburin:'Tamburin',boxhandschuh:'Boxhandschuh',zauberhut:'Zauberhut',ticket:'Eintrittskarte',plaetzchen:'Plätzchen',nussknacker:'Nussknacker',glasschuh:'Glasschuh',zauberbuch:'Zauberbuch',zauberspiegel:'Spiegel',flaschenpost:'Flaschenpost',thermometer:'Thermometer',schriftrolle:'Schriftrolle',wunderkerze:'Wunderkerze',nachtlicht:'Nachtlicht',schokoriegel:'Schokoriegel',bonbonglas:'Bonbonglas',tomate:'Tomate',mais:'Mais',paprika:'Paprika'};
 const TLV=80,SP=128;
-let trBest=0;try{trBest=+localStorage.getItem('trBest')||0}catch(e){}
+let trMode='kind';try{trMode=localStorage.getItem('trMode')||'kind'}catch(e){}
+const bestKey=()=>trMode==='erw'?'trBestE':'trBest';
+let trBest=0;const loadBest=()=>{try{trBest=+localStorage.getItem(bestKey())||0}catch(e){trBest=0}};loadBest();
 const el=id=>document.getElementById(id);
 const sprites={};
 function sprite(k){if(sprites[k])return sprites[k];const big=document.createElement('canvas');big.width=big.height=300;const bx=big.getContext('2d');try{FIG[k](bx,0)}catch(e){}
@@ -3192,10 +3196,10 @@ function sprite(k){if(sprites[k])return sprites[k];const big=document.createElem
  // weißer Aufkleber-Rand, damit die Sachen sich voneinander abheben
  x.shadowColor='rgba(43,35,64,.35)';x.shadowBlur=5;x.shadowOffsetY=2;x.drawImage(big,4,4,SP-8,SP-8);x.shadowColor='transparent';
  const a=x.getImageData(0,0,SP,SP).data,m=new Uint8Array(SP*SP);for(let i=0;i<SP*SP;i++)m[i]=a[i*4+3]>60?1:0;
- big.width=big.height=0;return sprites[k]={c,m,u:c.toDataURL('image/png')}}
+ big.width=big.height=0;const dk=document.createElement('canvas');dk.width=dk.height=SP;const dx=dk.getContext('2d');dx.drawImage(c,0,0);dx.globalCompositeOperation='source-atop';dx.fillStyle='rgba(35,25,55,.55)';dx.fillRect(0,0,SP,SP);return sprites[k]={c,m,dk,u:c.toDataURL('image/png')}}
 let T=null;
-function lvConf(l){const types=Math.min(34,3+l),six=l<3?0:Math.min(.6,.15+l*.012);return{types,six}}
-function renderTL(){let h='';for(let l=1;l<=TLV;l++){const d=l<=trBest,n=l===trBest+1;const c=lvConf(l);h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>trBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${c.types} Sachen</small></button>`}el('trLevels').innerHTML=h}
+function lvConf(l){const e=trMode==='erw';const types=Math.min(e?40:34,(e?6:3)+l),six=l<3&&!e?0:Math.min(e?.75:.6,(e?.3:.15)+l*.012);return{types,six}}
+function renderTL(){el('trModeT').textContent=trMode==='erw'?'Erwachsen: Verdeckte Sachen sind dunkel und gesperrt, bis das Obere weg ist. Mehr Sachen pro Level.':'Kind: Alles, was man sieht, darf man antippen.';el('trMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===trMode));let h='';for(let l=1;l<=TLV;l++){const d=l<=trBest,n=l===trBest+1;const c=lvConf(l);h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>trBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${c.types} Sachen</small></button>`}el('trLevels').innerHTML=h}
 function startT(l){el('trWin').hidden=true;el('trLose').hidden=true;scr('tr');el('trTitle').textContent='Level '+l;
  const keys=Object.keys(TN).filter(k=>FIG[k]);for(let i=keys.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]]}
  const c=lvConf(l),types=keys.slice(0,c.types).map(k=>({k,need:Math.random()<c.six?6:3}));
@@ -3278,10 +3282,11 @@ function paintRoom(x,g){const{W,H,wh,bx,bw,nx,nw,bedB}=g;
  const px=W-46,py=g.floorTop-10;x.fillStyle='rgba(80,50,30,.18)';x.beginPath();x.ellipse(px,py+30,26,7,0,0,7);x.fill();x.fillStyle='#52b788';[[-.6,-40],[0,-52],[.6,-40],[-.3,-30],[.35,-32]].forEach(([r,l])=>{x.save();x.translate(px,py);x.rotate(r);x.beginPath();x.ellipse(0,l/2,9,-l/2,0,0,7);x.fill();x.restore()});x.fillStyle='#ff8c42';x.beginPath();x.moveTo(px-20,py);x.lineTo(px+20,py);x.lineTo(px+14,py+30);x.lineTo(px-14,py+30);x.closePath();x.fill();
  // weiche Vignette
  gr=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(60,30,80,.12)');x.fillStyle=gr;x.fillRect(0,0,W,H)}
+function blockedT(it){if(trMode!=='erw')return false;const i=T.draw.indexOf(it);for(let j=i+1;j<T.draw.length;j++){const o=T.draw[j];if(o.furn||o.gone)continue;const d=Math.hypot(o.x-it.x,o.y-it.y);if(d<(it.s+o.s)*.33)return true}return false}
 function drawT(){if(!T)return;const cv=el('trC'),x=cv.getContext('2d'),d=T.dpr;x.setTransform(d,0,0,d,-T.view.x*d,-T.view.y*d);x.clearRect(T.view.x,T.view.y,T.vw,T.vh);room(x);
  for(const it of T.draw){if(it.furn){x.drawImage(it.c,it.x,it.y,it.w,it.h+16);continue}if(it.gone)continue;if(it.x+60<T.view.x||it.x-60>T.view.x+T.vw||it.y+70<T.view.y||it.y-60>T.view.y+T.vh)continue;const sp=sprite(it.k);
   x.fillStyle='rgba(70,40,30,.18)';x.beginPath();x.ellipse(it.x+3,it.y+it.s*.36,it.s*.34,it.s*.09,0,0,7);x.fill();
-  x.save();x.translate(it.x,it.y);x.rotate(it.a);x.drawImage(sp.c,-it.s/2,-it.s/2,it.s,it.s);x.restore()}
+  x.save();x.translate(it.x,it.y);x.rotate(it.a);x.drawImage(blockedT(it)?sp.dk:sp.c,-it.s/2,-it.s/2,it.s,it.s);x.restore()}
  if(T.ping){const p=T.ping,t=(performance.now()-p.t0)/1000;if(t<2.2){x.strokeStyle='#ff5a5f';x.lineWidth=5;x.beginPath();x.arc(p.x,p.y,40+12*Math.sin(t*9),0,7);x.stroke();requestAnimationFrame(drawT)}else T.ping=null}}
 function hit(px,py){for(let i=T.draw.length-1;i>=0;i--){const it=T.draw[i];if(it.furn){if(px>it.x&&px<it.x+it.w&&py>it.y+8&&py<it.y+it.h)return null;continue}if(it.gone)continue;const dx=px-it.x,dy=py-it.y;if(Math.abs(dx)>it.s*.6||Math.abs(dy)>it.s*.6)continue;const c=Math.cos(-it.a),s=Math.sin(-it.a),lx=(dx*c-dy*s)/it.s*SP+SP/2,ly=(dx*s+dy*c)/it.s*SP+SP/2;const sp=sprite(it.k),X=Math.round(lx),Y=Math.round(ly);if(X>=0&&Y>=0&&X<SP&&Y<SP&&sp.m[Y*SP+X])return it}return null}
 function hud(){el('trBoxes').innerHTML=T.boxes.map((b,i)=>`<div class="trbox${b.have>=b.need?' full':''}" data-i="${i}"><img alt="" src="${sprite(b.k).u}"><b>${TN[b.k]}</b><span>${b.have}/${b.need}</span></div>`).join('')+Array(Math.max(0,3-T.boxes.length)).fill('<div class="trbox empty"><b>✓</b></div>').join('');
@@ -3302,16 +3307,16 @@ function boxDone(bi){const el2=el('trBoxes').children[bi];el2.classList.add('don
 function pullTray(){let moved=false;T.boxes.forEach((b,bi)=>{for(let i=0;i<T.tray.length&&b.have<b.need;){if(T.tray[i].k===b.k){const slot=el('trTray').children[i].getBoundingClientRect();T.tray.splice(i,1);b.have++;moved=true;fly(b.k,[slot.left+slot.width/2,slot.top+slot.height/2],el('trBoxes').children[bi],()=>{hud();if(b.have>=b.need&&!b._done){b._done=1;boxDone(T.boxes.indexOf(b))}checkEnd()})}else i++}});if(moved)hud()}
 function checkEnd(){if(T.busy)return;const left=T.items.some(i=>!i.gone);if(!left&&!T.tray.length&&!T.boxes.some(b=>b.have<b.need)){winT();return}
  if(T.tray.length>=T.cap){el('trLoseX').hidden=T.extra>=1;el('trLose').hidden=false}}
-function winT(){if(!el('trWin').hidden)return;const l=T.l,first=l>trBest,got=first?2+Math.floor(l/5):1;addStars(got);if(first){trBest=l;try{localStorage.setItem('trBest',trBest)}catch(e){}}
+function winT(){if(!el('trWin').hidden)return;const l=T.l,first=l>trBest,got=first?2+Math.floor(l/5):1;addStars(got);if(first){trBest=l;try{localStorage.setItem(bestKey(),trBest)}catch(e){}}
  el('trWinText').textContent=`Level ${l} aufgeräumt! +${got} ${got>1?'Sterne':'Stern'}`;el('trNext').hidden=l>=TLV;
  el('trConf').innerHTML=Array.from({length:50},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ff5a5f','#ffd23f','#48cae4','#52b788','#8b6cff','#ff70a6'][i%6]};animation-duration:${2+(i%7)*.35}s;animation-delay:${(i%10)*.1}s"></i>`).join('');setTimeout(()=>el('trWin').hidden=false,350)}
 // Bedienung: ein Finger schiebt, kurzes Tippen nimmt
 let down=null;const sc=el('trC');
 sc.addEventListener('pointerdown',e=>{if(!T)return;down={x:e.clientX,y:e.clientY,vx:T.view.x,vy:T.view.y,t:Date.now(),moved:false,id:e.pointerId};sc.setPointerCapture(e.pointerId)});
 sc.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>8)down.moved=true;if(down.moved){T.view.x=Math.max(0,Math.min(T.W-T.vw,down.vx-dx));T.view.y=Math.max(0,Math.min(T.H-T.vh,down.vy-dy));requestAnimationFrame(drawT)}});
-sc.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;if(d.moved||Date.now()-d.t>700||T.busy>3)return;const r=sc.getBoundingClientRect(),it=hit(e.clientX-r.left+T.view.x,e.clientY-r.top+T.view.y);if(it)pick(it)});
+sc.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;if(d.moved||Date.now()-d.t>700||T.busy>3)return;const r=sc.getBoundingClientRect(),it=hit(e.clientX-r.left+T.view.x,e.clientY-r.top+T.view.y);if(it){if(blockedT(it)){toast('Da liegt noch was drauf!');return}pick(it)}});
 sc.addEventListener('pointercancel',()=>down=null);
-el('trHint').onclick=()=>{if(!T||!T.hints)return;const ks=T.boxes.filter(b=>b.have<b.need).map(b=>b.k);const cand=T.items.filter(i=>!i.gone&&ks.includes(i.k));if(!cand.length)return;
+el('trHint').onclick=()=>{if(!T||!T.hints)return;const ks=T.boxes.filter(b=>b.have<b.need).map(b=>b.k);const cand=T.items.filter(i=>!i.gone&&ks.includes(i.k)&&!blockedT(i));if(!cand.length)return;
  // möglichst ein gut sichtbares nehmen (am weitesten oben im Stapel)
  const it=cand[cand.length-1];T.hints--;T.view.x=Math.max(0,Math.min(T.W-T.vw,it.x-T.vw/2));T.view.y=Math.max(0,Math.min(T.H-T.vh,it.y-T.vh/2));T.ping={x:it.x,y:it.y,t0:performance.now()};hud();drawT()};
 el('trLoseX').onclick=()=>{T.extra++;T.cap++;el('trLose').hidden=true;hud()};
@@ -3320,6 +3325,7 @@ el('trNext').onclick=()=>startT(T.l+1);
 el('trLv').onclick=()=>{el('trWin').hidden=true;renderTL();scr('trl')};
 el('trBack').onclick=()=>{renderTL();scr('trl')};el('trlBack').onclick=()=>scr('home');
 el('gTidy').onclick=()=>{renderTL();scr('trl')};
+el('trMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;trMode=b.dataset.m;try{localStorage.setItem('trMode',trMode)}catch(e){}loadBest();renderTL()});
 el('trLevels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)startT(+b.dataset.l)});
 window.addEventListener('resize',()=>{if(T&&!el("tr").hidden){layoutT();T.roomC=null;T.view.x=Math.max(0,Math.min(T.W-T.vw,T.view.x));T.view.y=Math.max(0,Math.min(T.H-T.vh,T.view.y));drawT()}});
 window.__tr={get T(){return T},startT,pick,hit};
