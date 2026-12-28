@@ -1961,8 +1961,8 @@ function isDone(){const s=cur(),st=G.st;switch(s.k){
  case'cut':return st.cut>=1;case'top':return st.top>=1;case'paint':return s.opt||(cov(s.reg)>=.45);case'place':return s.opt||(st.place[s.reg]||[]).length>=4;
  case'sprinkle':return true;case'decor':return true;case'fill':return st.filled.filter(Boolean).length>=3;case'blend':return st.blend>=1;
  case'scoop':return st.scoops.length>=1;case'stack':return st.stack>=2;case'serve':return true}return true}
-function updNext(){const d=isDone(),b=el('bkNext');b.hidden=!d;b.textContent=cur().k==='serve'?'🍴 Essen':'Weiter ➜';b.classList.toggle('pulse',d)}
-el('bkNext').onclick=()=>{if(!isDone())return;if(cur().k==='serve'){G.eating=1;el('bkNext').hidden=true;el('bkTray').innerHTML='';el('bkStep').innerHTML='<b>Mmmh!</b> Tippe auf dein Werk, um es zu essen!';return}G.i++;if(G.i>=G.S.length){finish();return}showStep()};
+function updNext(){const d=isDone(),b=el('bkNext');b.hidden=!d||!!G.eating;b.textContent=cur().k==='serve'?'🍴 Essen':'Weiter ➜';b.classList.toggle('pulse',d)}
+el('bkNext').onclick=()=>{if(!isDone())return;if(cur().k==='serve'){G.eating=1;el('bkNext').hidden=true;el('bkTray').innerHTML='';el('bkStep').innerHTML=G.R.type==='drink'?'<b>Prost!</b> Tippe zum Trinken – aber nicht zu schnell! 🥶':'<b>Mmmh!</b> Tippe auf dein Werk, um es zu essen!';return}G.i++;if(G.i>=G.S.length){finish();return}showStep()};
 /* ---- Leiste unten ---- */
 function optList(s){const o=s.opts;if(s.k==='color'&&!o)return COLORS.map(c=>({c:c[1],n:c[0]})).concat(G.R.type==='drink'||G.R.type==='popsicle'?[]:[]);
  if(o==='cream')return CREAMS.map(c=>({c:c[1],n:c[0]}));if(o==='icing')return ICING.map(c=>({c:c[1],n:c[0]}));if(o==='sauce')return SAUCES.map(c=>({c:c[1],n:c[0]}));if(o==='fruit')return FRUITS.map(f=>({e:f[0],n:f[1]}));return[]}
@@ -2070,7 +2070,8 @@ function draw(){if(!G||!cx)return;const s=cur(),x=cx;const d=G.d||1;x.setTransfo
  // fliegende Zutaten
  const now=performance.now();G.fly=G.fly.filter(f=>{const p=Math.min(1,(now-f.t)/500);const r=cv.getBoundingClientRect();const sx=(f.x0-r.left-ox)/sc,sy=(f.y0-r.top-oy)/sc;const tx=180,ty=s.sc==='blender'?150:240;emo(x,f.e,sx+(tx-sx)*p,sy+(ty-sy)*p-Math.sin(p*Math.PI)*80,34);return p<1});
  if(scn==='serve'||G.eating){if(!G.conf.length)G.conf=Array.from({length:60},(_,i)=>({x:Math.random()*W,y:-Math.random()*H,v:1+Math.random()*2,c:['#ff5fa8','#48cae4','#ffd93d','#52b788','#9b6cff'][i%5],a:Math.random()*6}));G.conf.forEach(c=>{c.y+=c.v;c.a+=.05;if(c.y>H)c.y=-10;x.save();x.translate(c.x,c.y);x.rotate(c.a);x.fillStyle=c.c;x.fillRect(-4,-2,8,4);x.restore()})}
- if(G.mmh&&now-G.mmh.t<700){x.font='bold 30px Fredoka,sans-serif';x.textAlign='center';x.fillStyle='#ff5fa8';x.strokeStyle='#fff';x.lineWidth=6;x.strokeText(G.mmh.w,G.mmh.x,G.mmh.y-(now-G.mmh.t)/20);x.fillText(G.mmh.w,G.mmh.x,G.mmh.y-(now-G.mmh.t)/20)}}
+ if(G.freeze&&now-G.freeze<2200){const f=(now-G.freeze)/2200,al=Math.min(1,(1-f)*2.5);x.save();x.globalAlpha=al*.55;const fg=x.createRadialGradient(W/2,H/2,60,W/2,H/2,260);fg.addColorStop(0,'rgba(180,230,255,0)');fg.addColorStop(1,'#bfe9ff');x.fillStyle=fg;x.fillRect(0,0,W,H);x.globalAlpha=al;x.fillStyle='#fff';for(let i=0;i<14;i++){const a2=i*.45+now/900,r2=150+Math.sin(i*2.3)*30;x.font='22px sans-serif';x.textAlign='center';x.fillText('❄',W/2+Math.cos(a2)*r2,H/2+Math.sin(a2)*r2*.9)}const sh=Math.sin(now/30)*6*(1-f);x.font='64px sans-serif';x.fillText('🥶',W/2+sh,H/2-40);x.font='bold 32px Fredoka,sans-serif';x.lineWidth=7;x.strokeStyle='#fff';x.fillStyle='#2f6fe0';x.strokeText('Gehirnfrost!',W/2+sh,H/2+20);x.fillText('Gehirnfrost!',W/2+sh,H/2+20);x.font='bold 17px Fredoka,sans-serif';x.lineWidth=5;x.strokeText('Nicht so schnell trinken!',W/2,H/2+50);x.fillText('Nicht so schnell trinken!',W/2,H/2+50);x.restore()}
+ if(G.mmh&&now-G.mmh.t<700&&!(G.freeze&&now-G.freeze<2200)){x.font='bold 30px Fredoka,sans-serif';x.textAlign='center';x.fillStyle='#ff5fa8';x.strokeStyle='#fff';x.lineWidth=6;x.strokeText(G.mmh.w,G.mmh.x,G.mmh.y-(now-G.mmh.t)/20);x.fillText(G.mmh.w,G.mmh.x,G.mmh.y-(now-G.mmh.t)/20)}}
 let raf=0;function loop(){cancelAnimationFrame(raf);const f=()=>{if(!G||el('bk').hidden)return;tick();draw();raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 function tick(){const s=cur(),st=G.st;if(!s)return;let ch=false;
  if(G.holding&&s.k==='pour'&&st.pour<1){st.pour=Math.min(1,st.pour+.012);ch=st.pour>=1}
@@ -2082,7 +2083,7 @@ function tick(){const s=cur(),st=G.st;if(!s)return;let ch=false;
 const P=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox)/sc,(e.clientY-r.top-oy)/sc]};
 let drag=null,lastP=null;
 el('bkC').addEventListener('pointerdown',e=>{if(!G)return;e.preventDefault();el('bkC').setPointerCapture(e.pointerId);const[x,y]=P(e),s=cur(),st=G.st;lastP=[x,y];drag={x,y};
- if(G.eating){st.bites.push({x,y});G.eat=(G.eat||0)+1;st.eat=Math.min(1,G.eat/10);G.mmh={w:['Mmh!','Lecker!','Mjam!','Hmm!'][G.eat%4],x,y,t:performance.now()};if(G.eat>=10)setTimeout(finish,700);return}
+ if(G.eating){const tn=performance.now();if(G.freeze&&tn-G.freeze<2200)return;if(G.R.type==='drink'){G.sips=(G.sips||[]).filter(t=>tn-t<1100);G.sips.push(tn);if(G.sips.length>=3){G.freeze=tn;G.sips=[];if(navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(_){}return}}st.bites.push({x,y});G.eat=(G.eat||0)+1;st.eat=Math.min(1,G.eat/10);G.mmh={w:G.R.type==='drink'?['Schlürf!','Lecker!','Mmh!','Gluck gluck!'][G.eat%4]:['Mmh!','Lecker!','Mjam!','Hmm!'][G.eat%4],x,y,t:tn};if(G.eat>=10)setTimeout(finish,700);return}
  if(s.k==='pour'||s.k==='blend')G.holding=1;
  if(s.k==='bake'&&!G.baking&&st.bake<1)G.baking=1;
  if(s.k==='top'&&!G.topping)G.topping=1;
