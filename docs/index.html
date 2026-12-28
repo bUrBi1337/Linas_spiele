@@ -413,7 +413,7 @@ header .back{background:#ffffff99}
   <div class="bbody">
     <div class="bottles" id="bqBottles"></div>
     <div class="stuck" id="bqStuck" hidden><p id="bqStuckT">Hier geht es nicht mehr weiter.</p><div class="row"><button class="go" id="bqExtra">Extra-Flasche nehmen</button><button class="ghost" id="bqStuckUndo">Schritt zurück</button></div></div>
-    <div class="btools"><button class="ghost" id="bqUndo">Schritt zurück</button><button class="ghost" id="bqReset">Neu starten</button></div>
+    <div class="btools"><button class="ghost" id="bqUndo">Schritt zurück</button><button class="ghost" id="bqReset">Neu starten</button><button class="ghost" id="bqPlus">+ Flasche</button></div>
   </div>
   <div class="ov" id="bqWin" hidden style="align-items:center"><div class="conf" id="bqConf"></div><div class="card win"><h2>Super!</h2><p id="bqWinText"></p><button class="go" id="bqNext">Nächstes Level</button><div class="row"><button class="ghost" id="bqLv">Levels</button><button class="ghost" id="bqAgain">Nochmal</button></div></div></div>
 </section>
@@ -1302,7 +1302,7 @@ function startB2(l){const g=makeBottles(l);
  B={l,lk:g.lk,cr:g.cr,nb:g.nb,per:g.per,start:{st:g.st.map(t=>t.slice()),hid:g.hid.slice(),stone:g.stone.slice()},st:g.st.map(t=>t.slice()),hid:g.hid.slice(),stone:g.stone.slice(),sel:-1,hist:[],extra:0,usedExtra:0,busy:false,corks:new Set()};
  B.corks=new Set(B.st.map((_,i)=>i).filter(i=>corked(B,i)));
  $('bqWin').hidden=true;$('bqStuck').hidden=true;$('bqTitle').textContent='Level '+l;scr('bq');renderB()}
-function reveal(){B.st.forEach((t,i)=>{if(B.hid[i]>t.length-1)B.hid[i]=Math.max(0,t.length-1)})}
+function reveal(){B.st.forEach((t,i)=>{if(B.hid[i]>t.length-1)B.hid[i]=Math.max(0,t.length-1);if(B.hid[i]&&uniform(t))B.hid[i]=0})}
 function bottleCls(i){const t=B.st[i],cl=isClosed(B),crate=cl&&B.cr&&B.cr.cells.includes(i),lockHere=cl&&B.lk&&i===B.lk.idx;
  return 'bt'+(i===B.sel?' sel':'')+(corked(B,i)?' cork':'')+(lockHere?' locked':'')+(B.stone[i]?' stone':'')+(crate?' crate':'')}
 function bottleInner(i){const t=B.st[i],cl=isClosed(B),crate=cl&&B.cr&&B.cr.cells.includes(i);
@@ -1313,14 +1313,16 @@ function bottleInner(i){const t=B.st[i],cl=isClosed(B),crate=cl&&B.cr&&B.cr.cell
 function bottleLabel(i){return `Flasche ${i+1}${B.stone[i]?', aus Stein':''}${corked(B,i)?', fertig':''}`}
 function renderB(){const el=$('bqBottles'),n=B.st.length;el.style.setProperty('--per',Math.max(B.per,bPer(n)));
  el.innerHTML=B.st.map((t,i)=>`<button class="${bottleCls(i)}" data-i="${i}" aria-label="${bottleLabel(i)}">${bottleInner(i)}</button>`).join('');
- $('bqUndo').disabled=!B.hist.length}
+ $('bqUndo').disabled=!B.hist.length;const left=2-B.extra;$('bqPlus').disabled=left<=0;$('bqPlus').textContent=left>0?`+ Flasche (${left})`:'Keine Extra mehr'}
 // nur eine Flasche neu zeichnen (die Kipp-Bewegung der anderen bleibt erhalten)
 function patchB(i,keep){const el=$('bqBottles').children[i];if(!el)return;el.className=bottleCls(i)+(keep?' '+keep:'');el.innerHTML=bottleInner(i);el.setAttribute('aria-label',bottleLabel(i))}
 let stuckT=0;function checkStuck(){clearTimeout(stuckT);$('bqStuck').hidden=true;stuckT=setTimeout(()=>{if(!B||solvedG(B))return;
  // nur melden, wenn wirklich gar kein Zug mehr geht
  const any=B.st.some((_,a)=>B.st.some((_,b)=>canPourG(B,a,b)));
- if(!any){$('bqStuck').hidden=false;if(B.extra<2){$('bqStuckT').textContent='Keine Züge mehr. Möchtest du eine Extra-Flasche?';$('bqExtra').hidden=false}else{$('bqStuckT').textContent='Hier geht es nicht mehr weiter. Geh ein paar Schritte zurück oder starte neu.';$('bqExtra').hidden=true}}},80)}
+ const dead=any&&solveG(B,15000)===0;
+ if(!any||dead){$('bqStuck').hidden=false;if(B.extra<2){$('bqStuckT').textContent=any?'So geht es nicht mehr auf. Möchtest du eine Extra-Flasche?':'Keine Züge mehr. Möchtest du eine Extra-Flasche?';$('bqExtra').hidden=false}else{$('bqStuckT').textContent='Hier geht es nicht mehr weiter. Geh ein paar Schritte zurück oder starte neu.';$('bqExtra').hidden=true}}},80)}
 $('bqStuckUndo').onclick=()=>$('bqUndo').onclick();
+$('bqPlus').onclick=()=>{if(!B||B.busy||B.extra>=2)return;$('bqExtra').onclick()};
 function sparkle(el,cols){const r=el.getBoundingClientRect(),box=$('bqBottles').getBoundingClientRect();for(let k=0;k<10;k++){const s=document.createElement('b');s.className='spark';s.style.left=(r.left-box.left+r.width/2)+'px';s.style.top=(r.top-box.top+4)+'px';s.style.background=cols[k%cols.length];
  const a=k/10*Math.PI*2,d=28+Math.random()*22;s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d-14+'px');$('bqBottles').appendChild(s);setTimeout(()=>s.remove(),700)}}
 $('bqBottles').addEventListener('click',e=>{const b=e.target.closest('.bt');if(!b||!B||B.busy)return;const i=+b.dataset.i,nope=()=>{b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')};
@@ -1344,7 +1346,7 @@ function pourAnim(a,i){B.busy=true;B.sel=-1;const box=$('bqBottles'),src=box.chi
    if(corked(B,i)&&!B.corks.has(i)){B.corks.add(i);bx[i].classList.add('corknew');sparkle(bx[i],[col,'#ffd23f','#fff'])}
    broke.forEach(j=>{bx[j].classList.add('crumble');sparkle(bx[j],['#9a948c','#c9c2b8','#6f6a63'])});
    if(wasClosed&&!isClosed(B)){(B.cr?B.cr.cells:[B.lk.idx]).forEach(j=>bx[j].classList.add('unlock'))}
-   checkStuck();if(solvedG(B)&&B.hid.every(h=>!h))setTimeout(wonB,450)},420)},260)}
+   reveal();checkStuck();if(solvedG(B)&&B.hid.every(h=>!h))setTimeout(wonB,450)},420)},260)}
 $('bqUndo').onclick=()=>{if(!B.hist.length||B.busy)return;const h=B.hist.pop();B.st=h.st;B.hid=h.hid;B.stone=h.stone;if(h.extra<B.extra){B.st=B.st.concat(Array(B.extra-h.extra).fill(0).map(()=>[]));B.hid=B.hid.concat(Array(B.extra-h.extra).fill(0));B.stone=B.stone.concat(Array(B.extra-h.extra).fill(false))}
  B.corks=new Set(B.st.map((_,i)=>i).filter(i=>corked(B,i)));B.sel=-1;renderB();checkStuck()};
 $('bqReset').onclick=()=>{if(B.busy)return;B.st=B.start.st.map(t=>t.slice());B.hid=B.start.hid.slice();B.stone=B.start.stone.slice();for(let k=0;k<B.extra;k++){B.st.push([]);B.hid.push(0);B.stone.push(false)}B.hist=[];B.sel=-1;B.corks=new Set(B.st.map((_,i)=>i).filter(i=>corked(B,i)));renderB();checkStuck()};
@@ -1356,6 +1358,7 @@ function wonB(){const l=B.l,first=l>bBest,got=first?Math.max(1,3-B.usedExtra)+Ma
  $('bqConf').innerHTML=Array.from({length:50},(_,i)=>`<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2+(i%7)*.35}s;animation-delay:${(i%10)*.1}s"></i>`).join('');
  setTimeout(()=>{$('bqWin').hidden=false},500)}
 $('bqNext').onclick=()=>startB(B.l+1);
+window.__bq={get B(){return B},set B(v){B=v},pourAnim,checkStuck,renderB,corked};
 $('bqAgain').onclick=()=>startB(B.l);
 $('bqLv').onclick=()=>{$('bqWin').hidden=true;renderBLevels();scr('bl')};
 
