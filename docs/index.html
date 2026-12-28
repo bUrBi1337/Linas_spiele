@@ -301,6 +301,22 @@ header .back{background:#ffffff99}
 .drfin{width:min(280px,72vw);aspect-ratio:1;object-fit:contain;border-radius:16px;display:block;margin:8px auto;background:#fbfaf6;box-shadow:0 4px 14px #2b234022}
 .dragrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:16px;max-width:900px;width:100%;margin:0 auto}
 .dragrid button{background:var(--bar);border-radius:18px;padding:8px;box-shadow:0 4px 0 var(--line)}.dragrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}.dragrid small{display:block;margin-top:4px}
+.trhud{position:relative;padding:8px 10px 6px;background:linear-gradient(#cdb9f5,#e6dcfb);flex:none}
+.trboxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;margin:0 auto}
+.trbox{background:linear-gradient(#4f8cff,#2f6fe0);border:3px solid #1d4fb8;border-radius:14px;color:#fff;display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;align-items:center;padding:6px 8px;min-height:62px;box-shadow:0 4px 0 #173f93;transition:transform .2s}
+.trbox img{grid-row:span 2;width:40px;height:40px;background:#fff;border-radius:10px}
+.trbox b{font-size:12px;line-height:1.1;padding-left:6px;overflow-wrap:anywhere;hyphens:auto}.trbox span{font-size:16px;font-weight:700;padding-left:6px}
+.trbox.done{animation:trdone .5s ease}.trbox.empty{opacity:.35;display:grid;place-items:center;grid-template-columns:1fr}
+@keyframes trdone{50%{transform:scale(1.12);background:#52b788}}
+.trtray{display:flex;gap:5px;justify-content:center;margin:8px auto 0;padding:6px;background:#fff;border:3px solid #2f6fe0;border-radius:16px;max-width:520px}
+.trtray.warn{border-color:#ff5a5f;animation:trwarn 1s ease infinite}
+@keyframes trwarn{50%{box-shadow:0 0 0 4px #ff5a5f55}}
+.trslot{flex:1;max-width:52px;aspect-ratio:1;border-radius:10px;background:#f2dcdc;display:grid;place-items:center}.trslot.plus{background:#d8f3e2}.trslot img{width:90%;height:90%}
+.trtoast{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%) scale(0);background:#ff5a5f;color:#fff;border-radius:99px;padding:6px 16px;font-size:16px;white-space:nowrap;z-index:3;opacity:0;pointer-events:none}
+.trtoast.pop{animation:drpop 1.8s ease}
+.trscene{flex:1;position:relative;min-height:0;touch-action:none;overflow:hidden}.trscene canvas{position:absolute;inset:0;touch-action:none;display:block}
+.trbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bar);flex:none}.trbar span{font-size:14px;opacity:.75}.trbar .ghost{height:44px;padding:0 16px}.trbar .ghost[disabled]{opacity:.4}
+.trfly{position:fixed;width:60px;height:60px;z-index:50;pointer-events:none;transition:transform .42s cubic-bezier(.5,-0.2,.6,1)}
 .btools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .btools .ghost{height:48px;padding:0 18px}
 .btools .ghost[disabled]{opacity:.4}
@@ -355,6 +371,7 @@ header .back{background:#ffffff99}
     <button class="game" id="gPix"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#9fb7f0"/><g shape-rendering="crispEdges"><rect x="30" y="14" width="8" height="24" fill="#2b2340"/><rect x="58" y="14" width="8" height="24" fill="#2b2340"/><rect x="34" y="18" width="4" height="18" fill="#fff"/><rect x="58" y="18" width="4" height="18" fill="#fff"/><rect x="22" y="38" width="52" height="40" fill="#2b2340"/><rect x="26" y="42" width="44" height="32" fill="#fff"/><rect x="36" y="50" width="6" height="6" fill="#2b2340"/><rect x="54" y="50" width="6" height="6" fill="#2b2340"/><rect x="44" y="60" width="8" height="4" fill="#ff8fab"/><rect x="30" y="60" width="6" height="4" fill="#ffb4c8"/><rect x="60" y="60" width="6" height="4" fill="#ffb4c8"/></g></svg><b>Pixel-Malen</b><span>Wie deine Lieblings-App: erst den Rand, dann ausmalen</span></button>
     <button class="game" id="gDraw"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#6c4ab6"/><rect x="18" y="18" width="60" height="60" rx="8" fill="#fbfaf6"/><path d="M30 62c6-14 12-22 18-22s8 8 14 4" fill="none" stroke="#3a3544" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="34" r="7" fill="none" stroke="#3a3544" stroke-width="2.5"/><g transform="rotate(40 62 46)"><rect x="57" y="18" width="10" height="44" rx="2" fill="#ffd23f" stroke="#2b2340" stroke-width="2"/><path d="M57 62l5 10 5-10z" fill="#f4d5a6" stroke="#2b2340" stroke-width="2" stroke-linejoin="round"/><path d="M60.5 69l1.5 3 1.5-3z" fill="#2b2340"/><rect x="57" y="14" width="10" height="6" rx="2" fill="#ff8fab" stroke="#2b2340" stroke-width="2"/></g></svg><b>Zeichnen lernen</b><span>Schritt für Schritt zeichnen</span></button>
     <button class="game" id="gBook"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#ff8c42"/><rect x="18" y="16" width="50" height="64" rx="6" fill="#fff" stroke="#2b2340" stroke-width="3"/><circle cx="43" cy="40" r="12" fill="#ffd23f" stroke="#2b2340" stroke-width="3"/><path d="M26 70q17-18 34 0" fill="#52b788" stroke="#2b2340" stroke-width="3"/><path d="M62 70l14-40 6 2-12 40z" fill="#ff5a5f" stroke="#2b2340" stroke-width="2.5"/></svg><b>Malbuch</b><span>Frei ausmalen, mit Zauberstift</span></button>
+    <button class="game" id="gTidy"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#c9b6f7"/><rect x="14" y="16" width="20" height="18" rx="4" fill="#2f6fe0"/><rect x="38" y="16" width="20" height="18" rx="4" fill="#2f6fe0"/><rect x="62" y="16" width="20" height="18" rx="4" fill="#2f6fe0"/><rect x="12" y="40" width="72" height="12" rx="6" fill="#fff" stroke="#2f6fe0" stroke-width="2.5"/><circle cx="30" cy="70" r="9" fill="#ff5a5f"/><rect x="44" y="60" width="16" height="20" rx="3" fill="#ffd23f" transform="rotate(-15 52 70)"/><path d="M66 78l8-18 8 18z" fill="#52b788"/><circle cx="20" cy="84" r="5" fill="#48cae4"/></svg><b>Aufräumen</b><span>Finde die Sachen und räum das Zimmer auf</span></button>
     <button class="game" id="gWords"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#48cae4"/><rect x="14" y="14" width="68" height="68" rx="10" fill="#fff"/><path d="M26 30h44" stroke="#ff5a5f" stroke-width="12" stroke-linecap="round" opacity=".55"/><path d="M30 44l26 26" stroke="#ffd23f" stroke-width="12" stroke-linecap="round" opacity=".7"/><g font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#2b2340" text-anchor="middle"><text x="26" y="35">H</text><text x="40" y="35">U</text><text x="54" y="35">N</text><text x="68" y="35">D</text><text x="30" y="49">K</text><text x="44" y="63">U</text><text x="58" y="77">H</text><text x="68" y="55">E</text><text x="26" y="72">A</text></g></svg><b>Wörtersuche</b><span>Wörter im Buchstabensalat finden</span></button>
     <button class="game" id="gBottles"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#8b6cff"/><g stroke="#fff" stroke-width="3"><rect x="20" y="20" width="18" height="58" rx="9" fill="#fff"/><rect x="58" y="20" width="18" height="58" rx="9" fill="#fff"/></g><path d="M21.5 50h15v18.5a7.5 7.5 0 0 1-15 0z" fill="#ff5a5f"/><path d="M21.5 36h15v14h-15z" fill="#ffd23f"/><path d="M59.5 56h15v12.5a7.5 7.5 0 0 1-15 0z" fill="#48cae4"/><path d="M59.5 42h15v14h-15z" fill="#ff5a5f"/></svg><b>Farben sortieren</b><span>Flüssigkeiten in Flaschen umfüllen</span></button>
     <button class="game" id="gBlocks"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#2b2a6b"/><rect x="16" y="16" width="64" height="64" rx="8" fill="#4b3fa8"/><rect x="20" y="20" width="26" height="26" rx="5" fill="#ff5a5f"/><rect x="50" y="20" width="26" height="12" rx="4" fill="#3a86ff"/><rect x="50" y="34" width="12" height="12" rx="4" fill="#ffd23f"/><rect x="20" y="50" width="12" height="26" rx="4" fill="#52b788"/><rect x="36" y="64" width="40" height="12" rx="4" fill="#8b6cff"/><rect x="80" y="62" width="6" height="16" rx="2" fill="#8b6cff"/><g fill="#fff" opacity=".45"><circle cx="27" cy="27" r="3"/><circle cx="39" cy="27" r="3"/><circle cx="27" cy="39" r="3"/><circle cx="39" cy="39" r="3"/></g></svg><b>Blocks</b><span>Bunte Klötze durch den passenden Ausgang schieben</span></button>
@@ -474,6 +491,19 @@ header .back{background:#ffffff99}
   <div class="band"><button class="back" id="draBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Mein Album</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
   <div class="dragrid" id="draGrid"></div>
   <div class="ov" id="draView" hidden style="align-items:center"><div class="card win"><h2 id="draName"></h2><img id="draImg" class="drfin" alt=""><button class="go" id="draShare">Teilen</button><div class="row"><button class="ghost" id="draDel">Löschen</button><button class="ghost" id="draClose">Schließen</button></div></div></div>
+</section>
+<section class="screen" id="trl" hidden>
+  <div class="band"><button class="back" id="trlBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Aufräumen</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
+  <p class="sub">Tippe die Sachen an, die oben in den Kisten gesucht werden. Alles andere landet in der Ablage – sind alle 7 Plätze voll, ist das Spiel vorbei.</p>
+  <div class="levels" id="trLevels"></div>
+</section>
+<section class="screen" id="tr" hidden style="overflow:hidden">
+  <div class="band"><button class="back" id="trBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="trTitle">Level 1</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
+  <div class="trhud"><div class="trboxes" id="trBoxes"></div><div class="trtray" id="trTray"></div><b class="trtoast" id="trToast"></b></div>
+  <div class="trscene" id="trScene"><canvas id="trC"></canvas></div>
+  <div class="trbar"><span id="trLeft"></span><button class="ghost" id="trHint">🔍 Lupe</button></div>
+  <div class="ov" id="trWin" hidden style="align-items:center"><div class="conf" id="trConf"></div><div class="card win"><h2>Alles aufgeräumt!</h2><p id="trWinText"></p><button class="go" id="trNext">Nächstes Level</button><div class="row"><button class="ghost" id="trLv">Levels</button><button class="ghost" id="trAgain">Nochmal</button></div></div></div>
+  <div class="ov" id="trLose" hidden style="align-items:center"><div class="card win"><h2>Die Ablage ist voll!</h2><p>Kein Platz mehr für weitere Sachen.</p><button class="go" id="trLoseX">Noch ein Platz (1×)</button><div class="row"><button class="ghost" id="trLoseAgain">Nochmal versuchen</button></div></div></div>
 </section>
 <section class="screen" id="pxl" hidden>
   <div class="band"><button class="back" id="pxlBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Pixel-Malen</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
@@ -1064,7 +1094,7 @@ function addStars(n){STARS+=n;try{localStorage.setItem('stars',STARS)}catch(e){}
 showStars(false);
 
 /* ---------- Spielesammlung ---------- */
-const scr=id=>['home','wsl','ws','rl','rq','ul','uq','bl','bq','kl','kq','mbl','mb','pxl','drl','dr','dra'].forEach(k=>$(k).hidden=k!==id);
+const scr=id=>['home','wsl','ws','rl','rq','ul','uq','bl','bq','kl','kq','mbl','mb','pxl','drl','dr','dra','trl','tr'].forEach(k=>$(k).hidden=k!==id);
 $('bHome').onclick=()=>scr('home');
 $('gPaint').onclick=async()=>{if(S&&S.src&&S.src.t==='p'){let o=null;try{o=JSON.parse(localStorage.getItem('fz2')||'null')}catch(e){}try{if(o)await restore(o);else startPic(build(mk('haus'),10,spOf(14)),{t:'s',n:'haus'},10,spOf(14),null,0,false,7)}catch(e){}}scr(null);requestAnimationFrame(size)};
 $('gWords').onclick=()=>{renderLevels();scr('wsl')};
@@ -2925,6 +2955,88 @@ add7('Musik',['geige','floete','tamburin','harfe']);
 add7('Sport',['boxhandschuh','kegel','fussballtor','baseball']);
 window.__pxAdded7=added7;
 }
+/* ---------- Aufräumen (Zimmer aufräumen, 3 Kisten, 7 Ablageplätze) ---------- */
+{
+const TN={herz:'Herz',stern:'Stern',erdbeere:'Erdbeere',apfel:'Apfel',eis:'Eis',krone:'Krone',kuchen:'Kuchen',auto:'Spielzeugauto',rakete:'Rakete',birne:'Birne',kirsche:'Kirsche',banane:'Banane',orange:'Orange',zitrone:'Zitrone',trauben:'Trauben',ananas:'Ananas',avocado:'Avocado',donut:'Donut',lolli:'Lolli',bonbon:'Bonbon',keks:'Keks',torte:'Torte',schoko:'Schokolade',macaron:'Macaron',pizza:'Pizza',burger:'Burger',pommes:'Pommes',brezel:'Brezel',milch:'Milch',kaktus:'Kaktus',tulpe:'Tulpe',sonnenbl:'Sonnenblume',ball:'Ball',teddy:'Teddy',paket:'Paket',ballon:'Luftballon',note:'Musiknote',schirm:'Regenschirm',tasse:'Tasse',rucksack:'Rucksack',stift:'Stift',wuerfel:'Würfel',zstange:'Zuckerstange',muetze:'Mütze',glocke:'Glocke',socke:'Socke',kerze:'Kerze',zauberst:'Zauberstab',kristall:'Kristall',hufeisen:'Hufeisen',hexenhut:'Hexenhut',besen:'Besen',osterei1:'Osterei',karotte:'Karotte',partyhut:'Partyhut',fussball:'Fußball',basketball:'Basketball',tennis:'Tennisball',pokal:'Pokal',medaille:'Medaille',skateboard:'Skateboard',gitarre:'Gitarre',trommel:'Trommel',mikrofon:'Mikrofon',kopfhoerer:'Kopfhörer',buch:'Buch',globus:'Globus',radierer:'Radiergummi',tshirt:'T-Shirt',kleid:'Kleid',sneaker:'Turnschuh',gummistiefel:'Gummistiefel',sonnenbrille:'Sonnenbrille',schleife:'Schleife',giesskanne:'Gießkanne',gluehbirne:'Glühbirne',wecker:'Wecker',toaster:'Toaster',gamepad:'Controller',muenze:'Münze',schwert:'Schwert',schluessel:'Schlüssel',edelstein:'Edelstein',trank:'Zaubertrank',tannenzapfen:'Tannenzapfen',eichel:'Eichel',faeustling:'Handschuh',schal:'Schal',eimer:'Eimer',badeente:'Badeente',flipflop:'Flipflop',hammer:'Hammer',schraubenzieher:'Schraubenzieher',zange:'Zange',pinsel:'Pinsel',farbeimer:'Farbeimer',laterne:'Laterne',eierbecher:'Eierbecher',waffel:'Waffel',popcorn:'Popcorn',gummibaer:'Gummibär',croissant:'Croissant',kaese:'Käse',saft:'Saft',kreisel:'Kreisel',puppe:'Puppe',jojo:'Jo-Jo',rassel:'Rassel',handy:'Handy',laptop:'Laptop',kamera:'Kamera',lautsprecher:'Lautsprecher',zahnbuerste:'Zahnbürste',zahnpasta:'Zahnpasta',knochen:'Knochen',napf:'Napf',geige:'Geige',floete:'Flöte',tamburin:'Tamburin',boxhandschuh:'Boxhandschuh',zauberhut:'Zauberhut',ticket:'Eintrittskarte',plaetzchen:'Plätzchen',nussknacker:'Nussknacker',glasschuh:'Glasschuh',zauberbuch:'Zauberbuch',zauberspiegel:'Spiegel',flaschenpost:'Flaschenpost',thermometer:'Thermometer',schriftrolle:'Schriftrolle',wunderkerze:'Wunderkerze',nachtlicht:'Nachtlicht',schokoriegel:'Schokoriegel',bonbonglas:'Bonbonglas',tomate:'Tomate',mais:'Mais',paprika:'Paprika'};
+const TLV=80,SP=128;
+let trBest=0;try{trBest=+localStorage.getItem('trBest')||0}catch(e){}
+const el=id=>document.getElementById(id);
+const sprites={};
+function sprite(k){if(sprites[k])return sprites[k];const big=document.createElement('canvas');big.width=big.height=300;const bx=big.getContext('2d');try{FIG[k](bx,0)}catch(e){}
+ const c=document.createElement('canvas');c.width=c.height=SP;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+ // weißer Aufkleber-Rand, damit die Sachen sich voneinander abheben
+ x.shadowColor='rgba(43,35,64,.35)';x.shadowBlur=5;x.shadowOffsetY=2;x.drawImage(big,4,4,SP-8,SP-8);x.shadowColor='transparent';
+ const a=x.getImageData(0,0,SP,SP).data,m=new Uint8Array(SP*SP);for(let i=0;i<SP*SP;i++)m[i]=a[i*4+3]>60?1:0;
+ big.width=big.height=0;return sprites[k]={c,m,u:c.toDataURL('image/png')}}
+let T=null;
+function lvConf(l){const types=Math.min(34,3+l),six=l<3?0:Math.min(.6,.15+l*.012);return{types,six}}
+function renderTL(){let h='';for(let l=1;l<=TLV;l++){const d=l<=trBest,n=l===trBest+1;const c=lvConf(l);h+=`<button class="lv${d?' done':n?' next':''}" data-l="${l}" ${l>trBest+1?'disabled':''} aria-label="Level ${l}">${l}<small>${c.types} Sachen</small></button>`}el('trLevels').innerHTML=h}
+function startT(l){el('trWin').hidden=true;el('trLose').hidden=true;scr('tr');el('trTitle').textContent='Level '+l;
+ const keys=Object.keys(TN).filter(k=>FIG[k]);for(let i=keys.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]]}
+ const c=lvConf(l),types=keys.slice(0,c.types).map(k=>({k,need:Math.random()<c.six?6:3}));
+ const items=[];types.forEach(t=>{for(let i=0;i<t.need;i++)items.push({k:t.k})});
+ T={l,types,queue:types.slice(),boxes:[],tray:[],cap:7,extra:0,hints:3,items,busy:0,view:{x:0,y:0},W:0,H:0};
+ for(let i=0;i<3&&T.queue.length;i++)T.boxes.push({...T.queue.shift(),have:0});
+ requestAnimationFrame(()=>{layoutT();placeItems();hud();drawT()})}
+function layoutT(){const cv=el('trC'),r=el('trScene').getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cv.style.width=r.width+'px';cv.style.height=r.height+'px';T.vw=r.width;T.vh=r.height;T.dpr=dpr}
+function placeItems(){const n=T.items.length,cell=58,W=Math.max(T.vw,Math.min(T.vw*1.6,Math.sqrt(n*cell*cell*1.6))),cols=Math.max(4,Math.floor((W-40)/cell)),rows=Math.ceil(n/cols),H=Math.max(T.vh,rows*cell+190);
+ T.W=W;T.H=H;const cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);for(let i=cells.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}
+ const ox=(W-cols*cell)/2+cell/2,oy=150;
+ T.items.forEach((it,i)=>{const[c,r]=cells[i];it.x=ox+c*cell+(Math.random()-.5)*cell*.7;it.y=oy+r*cell+(Math.random()-.5)*cell*.7;it.s=(70+Math.random()*26);it.a=(Math.random()-.5)*.9;it.id=i});
+ T.items.sort((a,b)=>a.y-b.y);T.view={x:(W-T.vw)/2,y:0};
+ // Deko im Hintergrund (Bett, Schrank, Teppich) einmal zufällig festlegen
+ T.deco={rug:[W*(.3+Math.random()*.4),H*(.45+Math.random()*.2)],bed:Math.random()<.5?0:1}}
+function room(x){const W=T.W,H=T.H;x.fillStyle='#e6dcfb';x.fillRect(0,0,W,130);x.fillStyle='#d6c7f6';for(let yy=18;yy<130;yy+=34)for(let xx=(yy/34%2)*20;xx<W;xx+=40){x.beginPath();x.arc(xx,yy,3.5,0,7);x.fill()}
+ x.fillStyle='#fff7ec';x.fillRect(0,122,W,10);x.fillStyle='#f3d9b1';x.fillRect(0,132,W,H-132);x.strokeStyle='#e5c494';x.lineWidth=2;for(let yy=170;yy<H;yy+=38){x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke();for(let xx=((yy/38)%2)*90;xx<W;xx+=180){x.beginPath();x.moveTo(xx,yy-38);x.lineTo(xx,yy);x.stroke()}}
+ const[rx,ry]=T.deco.rug;x.fillStyle='#ffc9de';x.beginPath();x.ellipse(rx,ry,Math.min(W*.4,260),Math.min(H*.18,160),0,0,7);x.fill();x.strokeStyle='#ff9fc2';x.lineWidth=6;x.setLineDash([12,10]);x.beginPath();x.ellipse(rx,ry,Math.min(W*.4,260)-16,Math.min(H*.18,160)-14,0,0,7);x.stroke();x.setLineDash([]);
+ // Fenster und Schrank an der Wand
+ x.fillStyle='#fff';x.fillRect(30,24,90,80);x.fillStyle='#bfe6ff';x.fillRect(38,32,74,64);x.fillStyle='#fff';x.fillRect(73,32,4,64);x.fillRect(38,62,74,4);
+ x.fillStyle='#fff3df';x.fillRect(W-130,10,110,150);x.strokeStyle='#e8d2ad';x.lineWidth=3;x.strokeRect(W-130,10,110,150);x.beginPath();x.moveTo(W-75,10);x.lineTo(W-75,160);x.stroke();x.fillStyle='#c9a26b';x.fillRect(W-84,80,5,16);x.fillRect(W-71,80,5,16)}
+function drawT(){if(!T)return;const cv=el('trC'),x=cv.getContext('2d'),d=T.dpr;x.setTransform(d,0,0,d,-T.view.x*d,-T.view.y*d);x.clearRect(T.view.x,T.view.y,T.vw,T.vh);room(x);
+ for(const it of T.items){if(it.gone)continue;if(it.x+60<T.view.x||it.x-60>T.view.x+T.vw||it.y+60<T.view.y||it.y-60>T.view.y+T.vh)continue;const sp=sprite(it.k);x.save();x.translate(it.x,it.y);x.rotate(it.a);x.drawImage(sp.c,-it.s/2,-it.s/2,it.s,it.s);x.restore()}
+ if(T.ping){const p=T.ping,t=(performance.now()-p.t0)/1000;if(t<2.2){x.strokeStyle='#ff5a5f';x.lineWidth=5;x.beginPath();x.arc(p.x,p.y,40+12*Math.sin(t*9),0,7);x.stroke();requestAnimationFrame(drawT)}else T.ping=null}}
+function hit(px,py){for(let i=T.items.length-1;i>=0;i--){const it=T.items[i];if(it.gone)continue;const dx=px-it.x,dy=py-it.y;if(Math.abs(dx)>it.s*.6||Math.abs(dy)>it.s*.6)continue;const c=Math.cos(-it.a),s=Math.sin(-it.a),lx=(dx*c-dy*s)/it.s*SP+SP/2,ly=(dx*s+dy*c)/it.s*SP+SP/2;const sp=sprite(it.k),X=Math.round(lx),Y=Math.round(ly);if(X>=0&&Y>=0&&X<SP&&Y<SP&&sp.m[Y*SP+X])return it}return null}
+function hud(){el('trBoxes').innerHTML=T.boxes.map((b,i)=>`<div class="trbox${b.have>=b.need?' full':''}" data-i="${i}"><img alt="" src="${sprite(b.k).u}"><b>${TN[b.k]}</b><span>${b.have}/${b.need}</span></div>`).join('')+Array(Math.max(0,3-T.boxes.length)).fill('<div class="trbox empty"><b>✓</b></div>').join('');
+ el('trTray').innerHTML=Array.from({length:T.cap},(_,i)=>{const t=T.tray[i];return `<div class="trslot${i>=7?' plus':''}">${t?`<img alt="" src="${sprite(t.k).u}">`:''}</div>`}).join('');
+ el('trTray').classList.toggle('warn',T.tray.length>=T.cap-1);el('trHint').textContent=`🔍 Lupe (${T.hints})`;el('trHint').disabled=!T.hints;
+ const left=T.items.filter(i=>!i.gone).length+T.tray.length;el('trLeft').textContent=`Noch ${left} Sachen aufräumen`}
+// Flug-Animation vom Zimmer in Kiste oder Ablage
+function fly(k,from,toEl,done){const im=document.createElement('img');im.src=sprite(k).u;im.className='trfly';const r=toEl.getBoundingClientRect();im.style.left=(from[0]-30)+'px';im.style.top=(from[1]-30)+'px';document.body.appendChild(im);
+ requestAnimationFrame(()=>{im.style.transform=`translate(${r.left+r.width/2-from[0]}px,${r.top+r.height/2-from[1]}px) scale(.6)`});T.busy++;setTimeout(()=>{im.remove();T.busy--;done&&done()},430)}
+function toast(t){const b=el('trToast');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function pick(it){const r=el('trC').getBoundingClientRect(),from=[r.left+it.x-T.view.x,r.top+it.y-T.view.y];const bi=T.boxes.findIndex(b=>b.k===it.k&&b.have<b.need);it.gone=true;drawT();
+ if(bi>=0){const b=T.boxes[bi];b.have++;const tgt=el('trBoxes').children[bi];fly(it.k,from,tgt,()=>{hud();if(b.have>=b.need&&!b._done){b._done=1;boxDone(T.boxes.indexOf(b))}checkEnd()});hud();el('trBoxes').children[bi].querySelector('span').textContent=`${b.have}/${b.need}`;return}
+ if(T.tray.length>=T.cap){it.gone=false;drawT();return}
+ // in die Ablage, gleiche Sachen nebeneinander
+ let pos=T.tray.length;for(let i=T.tray.length-1;i>=0;i--)if(T.tray[i].k===it.k){pos=i+1;break}T.tray.splice(pos,0,{k:it.k});hud();
+ fly(it.k,from,el('trTray').children[pos],()=>{if(T.tray.length===T.cap-1)toast('Nur noch ein Platz!');checkEnd()})}
+function boxDone(bi){const el2=el('trBoxes').children[bi];el2.classList.add('done');setTimeout(()=>{T.boxes.splice(bi,1);if(T.queue.length)T.boxes.splice(bi,0,{...T.queue.shift(),have:0});hud();pullTray();checkEnd()},500)}
+function pullTray(){let moved=false;T.boxes.forEach((b,bi)=>{for(let i=0;i<T.tray.length&&b.have<b.need;){if(T.tray[i].k===b.k){const slot=el('trTray').children[i].getBoundingClientRect();T.tray.splice(i,1);b.have++;moved=true;fly(b.k,[slot.left+slot.width/2,slot.top+slot.height/2],el('trBoxes').children[bi],()=>{hud();if(b.have>=b.need&&!b._done){b._done=1;boxDone(T.boxes.indexOf(b))}checkEnd()})}else i++}});if(moved)hud()}
+function checkEnd(){if(T.busy)return;const left=T.items.some(i=>!i.gone);if(!left&&!T.tray.length&&!T.boxes.some(b=>b.have<b.need)){winT();return}
+ if(T.tray.length>=T.cap){el('trLoseX').hidden=T.extra>=1;el('trLose').hidden=false}}
+function winT(){if(!el('trWin').hidden)return;const l=T.l,first=l>trBest,got=first?2+Math.floor(l/5):1;addStars(got);if(first){trBest=l;try{localStorage.setItem('trBest',trBest)}catch(e){}}
+ el('trWinText').textContent=`Level ${l} aufgeräumt! +${got} ${got>1?'Sterne':'Stern'}`;el('trNext').hidden=l>=TLV;
+ el('trConf').innerHTML=Array.from({length:50},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ff5a5f','#ffd23f','#48cae4','#52b788','#8b6cff','#ff70a6'][i%6]};animation-duration:${2+(i%7)*.35}s;animation-delay:${(i%10)*.1}s"></i>`).join('');setTimeout(()=>el('trWin').hidden=false,350)}
+// Bedienung: ein Finger schiebt, kurzes Tippen nimmt
+let down=null;const sc=el('trC');
+sc.addEventListener('pointerdown',e=>{if(!T)return;down={x:e.clientX,y:e.clientY,vx:T.view.x,vy:T.view.y,t:Date.now(),moved:false,id:e.pointerId};sc.setPointerCapture(e.pointerId)});
+sc.addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>8)down.moved=true;if(down.moved){T.view.x=Math.max(0,Math.min(T.W-T.vw,down.vx-dx));T.view.y=Math.max(0,Math.min(T.H-T.vh,down.vy-dy));requestAnimationFrame(drawT)}});
+sc.addEventListener('pointerup',e=>{if(!down||e.pointerId!==down.id)return;const d=down;down=null;if(d.moved||Date.now()-d.t>700||T.busy>3)return;const r=sc.getBoundingClientRect(),it=hit(e.clientX-r.left+T.view.x,e.clientY-r.top+T.view.y);if(it)pick(it)});
+sc.addEventListener('pointercancel',()=>down=null);
+el('trHint').onclick=()=>{if(!T||!T.hints)return;const ks=T.boxes.filter(b=>b.have<b.need).map(b=>b.k);const cand=T.items.filter(i=>!i.gone&&ks.includes(i.k));if(!cand.length)return;
+ // möglichst ein gut sichtbares nehmen (am weitesten oben im Stapel)
+ const it=cand[cand.length-1];T.hints--;T.view.x=Math.max(0,Math.min(T.W-T.vw,it.x-T.vw/2));T.view.y=Math.max(0,Math.min(T.H-T.vh,it.y-T.vh/2));T.ping={x:it.x,y:it.y,t0:performance.now()};hud();drawT()};
+el('trLoseX').onclick=()=>{T.extra++;T.cap++;el('trLose').hidden=true;hud()};
+el('trLoseAgain').onclick=()=>startT(T.l);el('trAgain').onclick=()=>startT(T.l);
+el('trNext').onclick=()=>startT(T.l+1);
+el('trLv').onclick=()=>{el('trWin').hidden=true;renderTL();scr('trl')};
+el('trBack').onclick=()=>{renderTL();scr('trl')};el('trlBack').onclick=()=>scr('home');
+el('gTidy').onclick=()=>{renderTL();scr('trl')};
+el('trLevels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)startT(+b.dataset.l)});
+window.addEventListener('resize',()=>{if(T&&!el('tr').hidden){layoutT();T.view.x=Math.max(0,Math.min(T.W-T.vw,T.view.x));T.view.y=Math.max(0,Math.min(T.H-T.vh,T.view.y));drawT()}});
+window.__tr={get T(){return T},startT,pick,hit};
+}
+
 
 
 const figCache={},figKeys=[];
