@@ -3093,19 +3093,37 @@ function placeItems(){const n=T.items.length,cell=54,W=Math.max(560,Math.round(T
  const bedZ=[[bx+30,wh+28],[bx+bw-30,wh+28],[bx+bw-10,bedB-22],[bx+10,bedB-22]];
  const nsZ=[[nx+8,wh+14],[nx+nw-8,wh+14],[nx+nw-4,wh+44],[nx+4,wh+44]];
  const bedCap=Math.floor((bw-40)*(bedB-wh-50)/(cell*cell)*.95),nsCap=Math.max(2,Math.floor(nw/48));
- const rem=Math.max(0,n-bedCap-nsCap),floorTop=bedB+48,sideW=W-20-(nx-10),
+ const hasShelf=T.l>=4,hasKom=T.l>=12,sw=Math.min(200,W*.33),shelfCap=hasShelf?3*Math.floor((sw-24)/50):0,kw=Math.min(220,W*.38),komCap=hasKom?Math.floor((kw-24)/54):0;
+ const rem=Math.max(0,n-bedCap-nsCap-shelfCap-komCap),floorTop=bedB+48,sideW=W-20-(nx-10),
   floorH=Math.max(230,(rem*cell*cell*1.05-sideW*(floorTop-(wh+175)))/(W-40));
- const H=Math.round(floorTop+floorH+40);T.W=W;T.H=H;
+ const H=Math.round(floorTop+floorH+40+(hasKom?60:0)+(hasShelf?40:0));T.W=W;T.H=H;
+ const furn=[];
+ if(hasShelf){const sh=250,sx=W-18-sw,sb=Math.max(floorTop+70,wh+175+sh);furn.push({kind:'shelf',x:sx,y:sb-sh,w:sw,h:sh,z:sb})}
+ if(hasKom){const kh=130,kb=H-36;furn.push({kind:'kom',x:22,y:kb-kh,w:kw,h:kh,z:kb})}
+ T.furn=furn;
  const flZ=[[20,floorTop],[W-20,floorTop],[W-20,H-34],[20,H-34]],sideZ=[[nx-6,wh+178],[W-20,wh+178],[W-20,floorTop],[nx-6,floorTop]];
  const cand=[];const grid=(Z,c,surf)=>{for(let y=Math.min(...Z.map(p=>p[1]));y<Math.max(...Z.map(p=>p[1]));y+=c*.86)for(let x=Math.min(...Z.map(p=>p[0]));x<Math.max(...Z.map(p=>p[0]));x+=c){const px=x+(Math.random()-.5)*c*.6,py=y+(Math.random()-.5)*c*.5;if(inPoly(px,py,Z))cand.push({x:px,y:py,surf})}};
  grid(bedZ,cell,'bed');grid(nsZ,46,'ns');grid(sideZ,cell,'floor');grid(flZ,cell,'floor');
+ // nichts hinter oder unter den Möbeln verstecken
+ for(let i=cand.length-1;i>=0;i--){const c=cand[i];if(c.surf==='floor'&&furn.some(f=>c.x>f.x-34&&c.x<f.x+f.w+34&&c.y>f.y-30&&c.y<f.z+26))cand.splice(i,1)}
+ furn.forEach(f=>{if(f.kind==='shelf'){const ch=(f.h-24)/3;for(let k=0;k<3;k++){const by=f.y+14+(k+1)*ch;for(let xx=f.x+34;xx<f.x+f.w-20;xx+=50)cand.push({x:xx+(Math.random()-.5)*8,y:by-24,surf:'shelf',z:f.z+1})}}
+  else{for(let xx=f.x+34;xx<f.x+f.w-20;xx+=54)cand.push({x:xx+(Math.random()-.5)*10,y:f.y+6+Math.random()*10,surf:'kom',z:f.z+1})}});
  for(let i=cand.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
  // Bett und Nachttisch zuerst gut füllen, Rest auf den Boden
  const pri=c=>c.surf==='floor'?1:0;cand.sort((a,b)=>pri(a)-pri(b));
  for(let i=T.items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[T.items[i],T.items[j]]=[T.items[j],T.items[i]]}
- T.items.forEach((it,i)=>{const c=cand[i%cand.length];it.x=c.x;it.y=c.y;it.surf=c.surf;it.s=c.surf==='ns'?58+Math.random()*14:(68+Math.random()*26);it.a=(Math.random()-.5)*(c.surf==='floor'?1.1:.7);it.id=i});
- T.items.sort((a,b)=>a.y-b.y);T.view={x:Math.max(0,(W-T.vw)/2-W*.12),y:Math.max(0,Math.min(H-T.vh,wh-120))};
+ T.items.forEach((it,i)=>{const c=cand[i%cand.length];it.x=c.x;it.y=c.y;it.surf=c.surf;it.z=c.z||c.y;const up=c.surf==='shelf'||c.surf==='kom';it.s=c.surf==='ns'||up?54+Math.random()*12:(68+Math.random()*26);it.a=(Math.random()-.5)*(c.surf==='floor'?1.1:up?.25:.7);it.id=i});
+ T.furn.forEach(f=>f.c=furnCanvas(f));T.draw=T.items.concat(T.furn.map(f=>({...f,furn:1}))).sort((a,b)=>a.z-b.z);T.view={x:Math.max(0,(W-T.vw)/2-W*.12),y:Math.max(0,Math.min(H-T.vh,wh-120))};
  T.geo={W,H,wh,bx,bw,nx,nw,bedB,floorTop};T.roomC=null}
+function furnCanvas(f){const d=Math.min(2,window.devicePixelRatio||1),c=document.createElement('canvas');c.width=Math.round(f.w*d);c.height=Math.round((f.h+16)*d);const x=c.getContext('2d');x.scale(d,d);const w=f.w,h=f.h;
+ x.fillStyle='rgba(80,50,30,.2)';x.beginPath();x.ellipse(w/2,h+4,w*.55,10,0,0,7);x.fill();
+ if(f.kind==='shelf'){x.fillStyle='#b97a44';rr2(x,0,0,w,h,10);x.fill();x.fillStyle='#f3d9b8';x.fillRect(12,12,w-24,h-24);const ch=(h-24)/3;
+  for(let k=0;k<3;k++){const by=14+(k+1)*ch;x.fillStyle='#e8c79f';x.fillRect(12,by-ch+2,w-24,8);x.fillStyle='#c98b52';x.fillRect(6,by-4,w-12,12);x.fillStyle='#a96d3b';x.fillRect(6,by+6,w-12,3)}
+  x.fillStyle='#a96d3b';x.fillRect(4,h-6,12,8);x.fillRect(w-16,h-6,12,8);x.fillStyle='#d99a5f';rr2(x,-4,-6,w+8,14,6);x.fill()}
+ else{x.fillStyle='#e0a26a';x.beginPath();x.moveTo(6,0);x.lineTo(w-6,0);x.lineTo(w,30);x.lineTo(0,30);x.closePath();x.fill();x.fillStyle='#c98b52';x.fillRect(0,30,w,h-42);
+  for(let k=0;k<3;k++){const y=38+k*((h-56)/3);x.strokeStyle='#a96d3b';x.lineWidth=3;x.strokeRect(10,y,w-20,(h-56)/3-6);x.fillStyle='#f3d27a';[w*.35,w*.65].forEach(X=>{x.beginPath();x.arc(X,y+((h-56)/3-6)/2,4.5,0,7);x.fill()})}
+  x.fillStyle='#a96d3b';x.fillRect(6,h-12,12,12);x.fillRect(w-18,h-12,12,12)}
+ return c}
 function rr2(x,X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r)}
 function room(x){const g=T.geo;if(!T.roomC){const d=T.dpr,c=document.createElement('canvas');c.width=Math.round(g.W*d);c.height=Math.round(g.H*d);const q=c.getContext('2d');q.scale(d,d);paintRoom(q,g);T.roomC=c}x.drawImage(T.roomC,0,0,g.W,g.H)}
 function paintRoom(x,g){const{W,H,wh,bx,bw,nx,nw,bedB}=g;
@@ -3144,11 +3162,11 @@ function paintRoom(x,g){const{W,H,wh,bx,bw,nx,nw,bedB}=g;
  // weiche Vignette
  gr=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(60,30,80,.12)');x.fillStyle=gr;x.fillRect(0,0,W,H)}
 function drawT(){if(!T)return;const cv=el('trC'),x=cv.getContext('2d'),d=T.dpr;x.setTransform(d,0,0,d,-T.view.x*d,-T.view.y*d);x.clearRect(T.view.x,T.view.y,T.vw,T.vh);room(x);
- for(const it of T.items){if(it.gone)continue;if(it.x+60<T.view.x||it.x-60>T.view.x+T.vw||it.y+70<T.view.y||it.y-60>T.view.y+T.vh)continue;const sp=sprite(it.k);
+ for(const it of T.draw){if(it.furn){x.drawImage(it.c,it.x,it.y,it.w,it.h+16);continue}if(it.gone)continue;if(it.x+60<T.view.x||it.x-60>T.view.x+T.vw||it.y+70<T.view.y||it.y-60>T.view.y+T.vh)continue;const sp=sprite(it.k);
   x.fillStyle='rgba(70,40,30,.18)';x.beginPath();x.ellipse(it.x+3,it.y+it.s*.36,it.s*.34,it.s*.09,0,0,7);x.fill();
   x.save();x.translate(it.x,it.y);x.rotate(it.a);x.drawImage(sp.c,-it.s/2,-it.s/2,it.s,it.s);x.restore()}
  if(T.ping){const p=T.ping,t=(performance.now()-p.t0)/1000;if(t<2.2){x.strokeStyle='#ff5a5f';x.lineWidth=5;x.beginPath();x.arc(p.x,p.y,40+12*Math.sin(t*9),0,7);x.stroke();requestAnimationFrame(drawT)}else T.ping=null}}
-function hit(px,py){for(let i=T.items.length-1;i>=0;i--){const it=T.items[i];if(it.gone)continue;const dx=px-it.x,dy=py-it.y;if(Math.abs(dx)>it.s*.6||Math.abs(dy)>it.s*.6)continue;const c=Math.cos(-it.a),s=Math.sin(-it.a),lx=(dx*c-dy*s)/it.s*SP+SP/2,ly=(dx*s+dy*c)/it.s*SP+SP/2;const sp=sprite(it.k),X=Math.round(lx),Y=Math.round(ly);if(X>=0&&Y>=0&&X<SP&&Y<SP&&sp.m[Y*SP+X])return it}return null}
+function hit(px,py){for(let i=T.draw.length-1;i>=0;i--){const it=T.draw[i];if(it.furn){if(px>it.x&&px<it.x+it.w&&py>it.y+8&&py<it.y+it.h)return null;continue}if(it.gone)continue;const dx=px-it.x,dy=py-it.y;if(Math.abs(dx)>it.s*.6||Math.abs(dy)>it.s*.6)continue;const c=Math.cos(-it.a),s=Math.sin(-it.a),lx=(dx*c-dy*s)/it.s*SP+SP/2,ly=(dx*s+dy*c)/it.s*SP+SP/2;const sp=sprite(it.k),X=Math.round(lx),Y=Math.round(ly);if(X>=0&&Y>=0&&X<SP&&Y<SP&&sp.m[Y*SP+X])return it}return null}
 function hud(){el('trBoxes').innerHTML=T.boxes.map((b,i)=>`<div class="trbox${b.have>=b.need?' full':''}" data-i="${i}"><img alt="" src="${sprite(b.k).u}"><b>${TN[b.k]}</b><span>${b.have}/${b.need}</span></div>`).join('')+Array(Math.max(0,3-T.boxes.length)).fill('<div class="trbox empty"><b>✓</b></div>').join('');
  el('trTray').innerHTML=Array.from({length:T.cap},(_,i)=>{const t=T.tray[i];return `<div class="trslot${i>=7?' plus':''}">${t?`<img alt="" src="${sprite(t.k).u}">`:''}</div>`}).join('');
  el('trTray').classList.toggle('warn',T.tray.length>=T.cap-1);el('trHint').textContent=`🔍 Lupe (${T.hints})`;el('trHint').disabled=!T.hints;
