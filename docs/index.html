@@ -280,6 +280,27 @@ header .back{background:#ffffff99}
 .stuck .row{margin-top:0}
 .stuck .go{height:50px;font-size:17px}
 .stuck .ghost{height:50px}
+.dralb{display:flex;justify-content:center;margin:10px 0 0}.dralb .ghost{height:46px;padding:0 20px}
+.drgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));max-width:900px;width:100%;margin:0 auto}
+.drgrid button{background:var(--bar);border-radius:20px;padding:8px 8px 10px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.drgrid img{width:100%;aspect-ratio:1;border-radius:14px;display:block}.drgrid b{font-size:16px;margin-top:4px}.drgrid small{font-size:12px;opacity:.6}
+.drgrid button.ok::after{content:"✓";position:absolute;top:12px;right:12px;background:#52b788;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:15px;font-weight:700}
+.drdots{display:flex;gap:6px;justify-content:center;margin:12px 0 0}.drdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.drdots i.on{background:#8b6cff;transform:scale(1.3)}.drdots i.ok{background:#52b788}
+.drstep{text-align:center;margin:8px auto 6px;padding:0 16px;font-size:17px;max-width:560px;min-height:46px}.drstep b{display:block;font-size:13px;opacity:.6;font-weight:600}
+.drbar{width:min(300px,70%);height:6px;border-radius:9px;background:var(--line);margin:0 auto 10px;overflow:hidden}.drbar i{display:block;height:100%;width:0;background:#52b788;transition:width .3s}
+.drwrap{position:relative;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #2b234022;flex:none;touch-action:none}
+.drwrap canvas{position:absolute;inset:0;display:block;touch-action:none}
+.drcheer{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(0);background:#52b788;color:#fff;border-radius:99px;padding:8px 18px;font-size:20px;pointer-events:none;opacity:0}
+.drcheer.pop{animation:drpop 1.1s ease}
+@keyframes drpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1);opacity:1}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+.drtools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.drtools button{height:46px;padding:0 14px;border-radius:99px;background:var(--bar);box-shadow:0 3px 0 var(--line);font-size:15px}
+.drtools button.on{background:var(--ink);color:var(--bar)}.drtools button[disabled]{opacity:.4}
+.drtools .go{background:var(--coral);color:#fff;padding:0 20px}.drtools .go.ready{background:#52b788;animation:drpulse 1s ease infinite}
+@keyframes drpulse{50%{transform:scale(1.07)}}
+.drfin{width:min(280px,72vw);aspect-ratio:1;object-fit:contain;border-radius:16px;display:block;margin:8px auto;background:#fbfaf6;box-shadow:0 4px 14px #2b234022}
+.dragrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:16px;max-width:900px;width:100%;margin:0 auto}
+.dragrid button{background:var(--bar);border-radius:18px;padding:8px;box-shadow:0 4px 0 var(--line)}.dragrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}.dragrid small{display:block;margin-top:4px}
 .btools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .btools .ghost{height:48px;padding:0 18px}
 .btools .ghost[disabled]{opacity:.4}
@@ -332,6 +353,7 @@ header .back{background:#ffffff99}
   <div class="games">
     <button class="game" id="gPaint"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#ffd23f"/><path d="M20 70c-6-26 12-50 36-48 18 2 26 16 20 26-4 7-14 2-16 10-2 9 8 12 2 18-10 8-38 6-42-6z" fill="#fff" stroke="#2b2340" stroke-width="3"/><circle cx="36" cy="40" r="7" fill="#ff5a5f"/><circle cx="54" cy="34" r="7" fill="#48cae4"/><circle cx="32" cy="58" r="7" fill="#52b788"/><circle cx="46" cy="72" r="6" fill="#8b6cff"/></svg><b>Farbenzauber</b><span>Malen nach Zahlen</span></button>
     <button class="game" id="gPix"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#9fb7f0"/><g shape-rendering="crispEdges"><rect x="30" y="14" width="8" height="24" fill="#2b2340"/><rect x="58" y="14" width="8" height="24" fill="#2b2340"/><rect x="34" y="18" width="4" height="18" fill="#fff"/><rect x="58" y="18" width="4" height="18" fill="#fff"/><rect x="22" y="38" width="52" height="40" fill="#2b2340"/><rect x="26" y="42" width="44" height="32" fill="#fff"/><rect x="36" y="50" width="6" height="6" fill="#2b2340"/><rect x="54" y="50" width="6" height="6" fill="#2b2340"/><rect x="44" y="60" width="8" height="4" fill="#ff8fab"/><rect x="30" y="60" width="6" height="4" fill="#ffb4c8"/><rect x="60" y="60" width="6" height="4" fill="#ffb4c8"/></g></svg><b>Pixel-Malen</b><span>Wie deine Lieblings-App: erst den Rand, dann ausmalen</span></button>
+    <button class="game" id="gDraw"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#6c4ab6"/><rect x="18" y="18" width="60" height="60" rx="8" fill="#fbfaf6"/><path d="M30 62c6-14 12-22 18-22s8 8 14 4" fill="none" stroke="#3a3544" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="34" r="7" fill="none" stroke="#3a3544" stroke-width="2.5"/><g transform="rotate(40 62 46)"><rect x="57" y="18" width="10" height="44" rx="2" fill="#ffd23f" stroke="#2b2340" stroke-width="2"/><path d="M57 62l5 10 5-10z" fill="#f4d5a6" stroke="#2b2340" stroke-width="2" stroke-linejoin="round"/><path d="M60.5 69l1.5 3 1.5-3z" fill="#2b2340"/><rect x="57" y="14" width="10" height="6" rx="2" fill="#ff8fab" stroke="#2b2340" stroke-width="2"/></g></svg><b>Zeichnen lernen</b><span>Schritt für Schritt zeichnen</span></button>
     <button class="game" id="gBook"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#ff8c42"/><rect x="18" y="16" width="50" height="64" rx="6" fill="#fff" stroke="#2b2340" stroke-width="3"/><circle cx="43" cy="40" r="12" fill="#ffd23f" stroke="#2b2340" stroke-width="3"/><path d="M26 70q17-18 34 0" fill="#52b788" stroke="#2b2340" stroke-width="3"/><path d="M62 70l14-40 6 2-12 40z" fill="#ff5a5f" stroke="#2b2340" stroke-width="2.5"/></svg><b>Malbuch</b><span>Frei ausmalen, mit Zauberstift</span></button>
     <button class="game" id="gWords"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#48cae4"/><rect x="14" y="14" width="68" height="68" rx="10" fill="#fff"/><path d="M26 30h44" stroke="#ff5a5f" stroke-width="12" stroke-linecap="round" opacity=".55"/><path d="M30 44l26 26" stroke="#ffd23f" stroke-width="12" stroke-linecap="round" opacity=".7"/><g font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#2b2340" text-anchor="middle"><text x="26" y="35">H</text><text x="40" y="35">U</text><text x="54" y="35">N</text><text x="68" y="35">D</text><text x="30" y="49">K</text><text x="44" y="63">U</text><text x="58" y="77">H</text><text x="68" y="55">E</text><text x="26" y="72">A</text></g></svg><b>Wörtersuche</b><span>Wörter im Buchstabensalat finden</span></button>
     <button class="game" id="gBottles"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#8b6cff"/><g stroke="#fff" stroke-width="3"><rect x="20" y="20" width="18" height="58" rx="9" fill="#fff"/><rect x="58" y="20" width="18" height="58" rx="9" fill="#fff"/></g><path d="M21.5 50h15v18.5a7.5 7.5 0 0 1-15 0z" fill="#ff5a5f"/><path d="M21.5 36h15v14h-15z" fill="#ffd23f"/><path d="M59.5 56h15v12.5a7.5 7.5 0 0 1-15 0z" fill="#48cae4"/><path d="M59.5 42h15v14h-15z" fill="#ff5a5f"/></svg><b>Farben sortieren</b><span>Flüssigkeiten in Flaschen umfüllen</span></button>
@@ -429,6 +451,29 @@ header .back{background:#ffffff99}
     <div class="tools2" id="mbTools"><button class="tool on" data-t="fill" aria-label="Füllen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7-7 7z" fill="currentColor" opacity=".3"/><path d="M5 11l7-7 7 7-7 7zM19 15c1 2 2 3 2 4a2 2 0 0 1-4 0c0-1 1-2 2-4z"/></svg><span>Füllen</span></button><button class="tool" data-t="pen" aria-label="Stift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span>Stift</span></button><button class="tool" data-t="wand" aria-label="Zauberstift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L15 9"/><path d="M17 3v4M15 5h4M20 10v2M19 11h2M11 3v2M10 4h2"/></svg><span>Zauberstift</span></button><button class="tool" data-t="erase" aria-label="Radierer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h12M5 14l8-8 6 6-6 6H9z"/></svg><span>Radierer</span></button><button class="tool" data-t="size" id="mbSize" aria-label="Stiftgröße"><svg viewBox="0 0 24 24"><circle id="mbDot" cx="12" cy="12" r="4" fill="currentColor"/></svg><span>Größe</span></button></div>
     <div class="swatches mbpal" id="mbPal"></div>
   </div>
+</section>
+<section class="screen" id="drl" hidden>
+  <div class="band"><button class="back" id="drlBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Zeichnen lernen</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
+  <div class="modes" id="drMode"><button data-m="phone" class="on">✏️ Auf dem Handy</button><button data-m="paper">📝 Auf Papier</button></div>
+  <div class="dralb"><button class="ghost" id="drAlbumBtn">🖼 Mein Album</button></div>
+  <div class="pxsecs" id="drList"></div>
+</section>
+<section class="screen" id="dr" hidden>
+  <div class="band"><button class="back" id="drBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="drTitle">Zeichnen</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
+  <div class="drdots" id="drDots"></div>
+  <p class="drstep" id="drStep"></p>
+  <div class="drbar"><i id="drBar"></i></div>
+  <div class="drwrap" id="drWrap"><canvas id="drG" width="600" height="600"></canvas><canvas id="drI" width="600" height="600"></canvas><b class="drcheer" id="drCheer"></b></div>
+  <div class="drtools" id="drTools"><button data-t="pencil" class="on">✏️ Stift</button><button data-t="soft">🖍 Schattieren</button><button data-t="erase">🧽 Radierer</button><button id="drUndo">↶</button><button id="drShow">👀 Zeig mir</button><button class="go" id="drNext">Weiter ›</button></div>
+  <div class="drtools" id="drPaperNav" hidden><button id="drPrev">‹ Zurück</button><button id="drPShow">👀 Nochmal zeigen</button><button class="go" id="drPNext">Weiter ›</button></div>
+  <div class="ov" id="drFin" hidden style="align-items:center"><div class="conf" id="drConf"></div><div class="card win"><h2>Super!</h2><p id="drFinT"></p><img id="drFinImg" class="drfin" alt=""><p class="sub" id="drFinNote"></p>
+   <button class="go" id="drShare">Teilen</button><button class="go" id="drPhoto">📷 Foto von meinem Bild</button><input type="file" id="drFile" accept="image/*" capture="environment" hidden>
+   <div class="row"><button class="ghost" id="drMore">Andere Zeichnung</button><button class="ghost" id="drAgain">Nochmal</button></div></div></div>
+</section>
+<section class="screen" id="dra" hidden>
+  <div class="band"><button class="back" id="draBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Mein Album</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
+  <div class="dragrid" id="draGrid"></div>
+  <div class="ov" id="draView" hidden style="align-items:center"><div class="card win"><h2 id="draName"></h2><img id="draImg" class="drfin" alt=""><button class="go" id="draShare">Teilen</button><div class="row"><button class="ghost" id="draDel">Löschen</button><button class="ghost" id="draClose">Schließen</button></div></div></div>
 </section>
 <section class="screen" id="pxl" hidden>
   <div class="band"><button class="back" id="pxlBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Pixel-Malen</h2><span class="stars sc" aria-label="Sterne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z" fill="#ffb703" stroke="#e09200" stroke-width="1"/></svg><span>0</span></span></div>
@@ -1019,7 +1064,7 @@ function addStars(n){STARS+=n;try{localStorage.setItem('stars',STARS)}catch(e){}
 showStars(false);
 
 /* ---------- Spielesammlung ---------- */
-const scr=id=>['home','wsl','ws','rl','rq','ul','uq','bl','bq','kl','kq','mbl','mb','pxl'].forEach(k=>$(k).hidden=k!==id);
+const scr=id=>['home','wsl','ws','rl','rq','ul','uq','bl','bq','kl','kq','mbl','mb','pxl','drl','dr','dra'].forEach(k=>$(k).hidden=k!==id);
 $('bHome').onclick=()=>scr('home');
 $('gPaint').onclick=async()=>{if(S&&S.src&&S.src.t==='p'){let o=null;try{o=JSON.parse(localStorage.getItem('fz2')||'null')}catch(e){}try{if(o)await restore(o);else startPic(build(mk('haus'),10,spOf(14)),{t:'s',n:'haus'},10,spOf(14),null,0,false,7)}catch(e){}}scr(null);requestAnimationFrame(size)};
 $('gWords').onclick=()=>{renderLevels();scr('wsl')};
@@ -1358,6 +1403,386 @@ function wonB(){const l=B.l,first=l>bBest,got=first?Math.max(1,3-B.usedExtra)+Ma
  $('bqConf').innerHTML=Array.from({length:50},(_,i)=>`<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2+(i%7)*.35}s;animation-delay:${(i%10)*.1}s"></i>`).join('');
  setTimeout(()=>{$('bqWin').hidden=false},500)}
 $('bqNext').onclick=()=>startB(B.l+1);
+/* ---------- Zeichnen lernen: Lektionen (eigene Motive, 300×300) ---------- */
+const DRH=(()=>{
+ const R=Math.PI/180;
+ const arc=(cx,cy,rx,ry,a0,a1,rot)=>{rot=(rot||0)*R;const n=Math.max(8,Math.ceil(Math.abs(a1-a0)/360*2*Math.PI*Math.max(rx,ry)/4)),o=[];
+  for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*R,x=rx*Math.cos(a),y=ry*Math.sin(a);o.push([cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot)])}return o};
+ const C=(cx,cy,r,a0,a1)=>arc(cx,cy,r,r,a0||0,a1==null?360:a1);
+ const ell=(cx,cy,rx,ry,rot)=>arc(cx,cy,rx,ry,0,360,rot);
+ const L=(...a)=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+ const Q=(x0,y0,cx,cy,x1,y1)=>{const o=[],n=24;for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*x0+2*u*t*cx+t*t*x1,u*u*y0+2*u*t*cy+t*t*y1])}return o};
+ const S=(p,closed)=>{const P=closed?[p[p.length-1],...p,p[0],p[1]]:[p[0],...p,p[p.length-1]],o=[];
+  for(let i=1;i<P.length-2;i++){const[a,b,c,d]=[P[i-1],P[i],P[i+1],P[i+2]];for(let k=0;k<10;k++){const t=k/10,t2=t*t,t3=t2*t;
+   o.push([.5*(2*b[0]+(-a[0]+c[0])*t+(2*a[0]-5*b[0]+4*c[0]-d[0])*t2+(-a[0]+3*b[0]-3*c[0]+d[0])*t3),.5*(2*b[1]+(-a[1]+c[1])*t+(2*a[1]-5*b[1]+4*c[1]-d[1])*t2+(-a[1]+3*b[1]-3*c[1]+d[1])*t3)])}}
+  o.push(closed?p[0]:p[p.length-1]);return o};
+ const side=(x0,y0,x1,y1,w,sg)=>{const mx=(x0+x1)/2,my=(y0+y1)/2,dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy);return Q(x0,y0,mx-dy/l*w*sg*2,my+dx/l*w*sg*2,x1,y1)};
+ const leaf=(x0,y0,x1,y1,w)=>side(x0,y0,x1,y1,w,1).concat(side(x0,y0,x1,y1,w,-1).reverse());
+ const cres=(cx,cy,r,ang,w)=>{const o=[];for(let a=-90;a<=90;a+=6)o.push([cx+r*Math.cos((ang+a)*R),cy+r*Math.sin((ang+a)*R)]);for(let a=90;a>=-90;a-=6){const rr=r-w*Math.cos(a*R);o.push([cx+rr*Math.cos((ang+a)*R),cy+rr*Math.sin((ang+a)*R)])}return o};
+ const band=(cx,cy,rx,ry,a0,a1,k)=>arc(cx,cy,rx,ry,a0,a1).concat(arc(cx,cy,rx*k,ry*k,a1,a0));
+ const sc=(pl,cx,cy,k)=>pl.map(([x,y])=>[cx+(x-cx)*k,cy+(y-cy)*k]);
+ const heart=(cx,cy,s,rot)=>{rot=(rot||0)*R;const o=[];for(let i=0;i<=60;i++){const t=i/60*2*Math.PI,x=16*Math.pow(Math.sin(t),3),y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));o.push([cx+s*(x*Math.cos(rot)-y*Math.sin(rot)),cy+s*(x*Math.sin(rot)+y*Math.cos(rot))])}return o};
+ const star=(cx,cy,r,k)=>{const o=[];for(let i=0;i<=10;i++){const a=(-90+i*36)*R,rr=i%2?r*(k||.45):r;o.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}return o};
+ const hex=(cx,cy,r)=>{const o=[];for(let i=0;i<=6;i++){const a=(i*60)*R;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return o};
+ const spiral=(cx,cy,r,turns)=>{const o=[],n=turns*40;for(let i=0;i<=n;i++){const t=i/n,a=t*turns*2*Math.PI;o.push([cx+r*(1-t*.92)*Math.cos(a+Math.PI),cy+r*(1-t*.92)*Math.sin(a+Math.PI)])}return o};
+ return {arc,C,ell,L,Q,S,leaf,cres,band,sc,heart,star,hex,spiral,side};
+})();
+const DRAW=(()=>{const {arc,C,ell,L,Q,S,leaf,cres,band,sc,heart,star,hex,spiral}=DRH;
+ const ln=(t,...l)=>({t,l}),hl=(t,...l)=>({t,l,g:1}),sh=(t,...p)=>({t,sh:p.map(x=>Array.isArray(x[0][0])?x:[x])});
+ const rows=(xs,ys,f)=>{const o=[];ys.forEach((y,j)=>xs.forEach((x,i)=>{const r=f(x,y,i,j);if(r)o.push(r)}));return o};
+ const LS=[
+ /* ---------- Natur ---------- */
+ {id:'eichel',n:'Eichel',cat:'Natur',s:[
+  ln('Zeichne den Hut der Eichel – eine flache Kuppel.',arc(150,130,62,42,180,360),Q(88,130,150,148,212,130)),
+  ln('Jetzt die Nuss darunter, unten etwas spitz.',S([[96,134],[100,180],[125,222],[150,236],[175,222],[200,180],[204,134]])),
+  ln('Oben kommt ein kleiner Stiel dazu.',S([[146,89],[150,74],[160,62]])),
+  ln('Male das Muster auf den Hut: kleine Bögen.',...rows([105,123,141,159,177,195],[104],(x,y)=>arc(x,y,8,6,0,180)),...rows([114,132,150,168,186],[118],(x,y)=>arc(x,y,8,6,0,180))),
+  sh('Schattiere den Hut am unteren Rand.',Q(88,130,150,148,212,130).concat(Q(212,118,150,134,88,118))),
+  sh('Schattiere die rechte Seite der Nuss.',S([[178,140],[201,140],[198,185],[175,222],[156,232],[180,192],[186,160]],true))]},
+ {id:'kirschen',n:'Kirschen',cat:'Natur',s:[
+  ln('Zeichne zwei Kreise für die Kirschen.',C(110,205,36),C(192,210,36)),
+  ln('Die Stiele: zwei Bögen, die sich oben treffen.',Q(112,170,120,110,168,72),Q(190,175,185,120,168,72)),
+  ln('Ein Blatt am Stiel.',leaf(168,72,238,44,16)),
+  ln('Mittelader im Blatt und kleine Glanzbögen.',L(172,71,232,47),arc(110,205,24,24,200,250),arc(192,210,24,24,200,250)),
+  sh('Schattiere die Kirschen rechts unten.',cres(110,205,36,45,15),cres(192,210,36,45,15)),
+  sh('Ein leichter Schatten auf dem Boden.',ell(150,250,82,8))]},
+ {id:'blatt',n:'Blatt',cat:'Natur',s:[
+  ln('Zeichne die Form vom Blatt.',leaf(80,230,225,70,60)),
+  ln('Die Mittelader von unten nach oben.',L(80,230,225,70)),
+  ln('Seitenadern schräg zur Spitze.',...[.25,.4,.55,.7,.85].flatMap(t=>{const x=80+145*t,y=230-160*t;return[L(x,y,x+(t<.8?-8:-4)-34*(1-t),y-38*(1-t)-14),L(x,y,x+44*(1-t)+16,y+6*(1-t)-6)]})),
+  ln('Ein kurzer Stiel unten.',Q(80,230,70,248,58,256)),
+  sh('Schattiere eine Hälfte vom Blatt.',DRH.side(80,230,225,70,60,-1).concat([[225,70],[80,230]]))]},
+ {id:'pilz',n:'Pilz',cat:'Natur',s:[
+  ln('Der Hut: ein großer Halbkreis.',arc(150,150,100,78,180,360),Q(50,150,150,176,250,150)),
+  ln('Der Stiel darunter.',S([[118,166],[112,210],[108,248],[150,256],[192,248],[188,210],[182,166]])),
+  ln('Runde Flecken auf dem Hut.',C(108,118,13),C(162,96,16),C(207,128,11),C(140,138,9)),
+  ln('Ein paar Grashalme.',L(78,258,86,238,94,258),L(204,258,211,236,217,258),L(226,258,231,244,237,258)),
+  sh('Schatten unter dem Hut, oben am Stiel.',[[116,168],[184,168],[187,190],[150,196],[113,190]]),
+  sh('Schattiere die rechte Seite vom Hut.',DRH.band(150,150,100,78,290,360,.72))]},
+ {id:'erdbeere',n:'Erdbeere',cat:'Natur',s:[
+  ln('Die Form: wie ein rundes Dreieck.',S([[150,96],[200,92],[230,120],[220,175],[185,225],[150,250],[115,225],[80,175],[70,120],[100,92]],true)),
+  ln('Oben die Blätter wie ein Stern und der Stiel.',L(150,100,118,80,134,99,104,106,138,110,150,128,162,110,196,106,166,99,182,80,150,100),L(150,98,153,66)),
+  ln('Viele kleine Kerne als Striche.',...rows([110,140,170,200],[140,190],(x,y)=>L(x,y,x+3,y+7)),...rows([95,125,155,185],[165,213],(x,y)=>x>100||y<200?L(x+10,y,x+13,y+7):null)),
+  sh('Schattiere die rechte Seite.',S([[198,112],[226,126],[216,176],[183,221],[160,240],[182,190],[194,150]],true)),
+  sh('Ein Schatten unter der Erdbeere.',ell(150,262,60,7))]},
+ {id:'kaktus',n:'Kaktus',cat:'Natur',s:[
+  ln('Der Stamm: lang mit runder Spitze.',L(125,232,125,92).concat(arc(150,92,25,25,180,360)).concat(L(175,92,175,232))),
+  ln('Zwei Arme an der Seite.',S([[125,188],[92,188],[80,172],[80,124]]),arc(92,124,12,12,180,360),S([[104,124],[104,162],[125,162]]),S([[175,154],[208,154],[220,140],[220,106]]),arc(208,106,12,12,180,360),S([[196,106],[196,130],[175,130]])),
+  ln('Der Topf mit Rand.',L(95,230,205,230,205,246,95,246,95,230),L(102,246,112,282,188,282,198,246)),
+  ln('Rillen und kleine Stacheln.',L(150,72,150,228),...rows([136,164],[100,130,160,190,215],(x,y)=>L(x,y,x+(x<150?-7:7),y-5))),
+  sh('Schattiere die rechte Seite.',[[162,76],[175,92],[175,228],[162,228]],[[178,246],[198,246],[188,282],[172,282]])]},
+ {id:'tulpe',n:'Tulpe',cat:'Natur',s:[
+  ln('Die Blüte: wie eine Tasse mit Spitzen.',S([[110,88],[108,140],[125,170],[150,177],[175,170],[192,140],[190,88]]),L(110,88,130,112,150,80,170,112,190,88)),
+  ln('Zwei Linien für das mittlere Blütenblatt.',Q(130,112,138,150,150,177),Q(170,112,162,150,150,177)),
+  ln('Der Stiel nach unten.',Q(150,177,144,230,152,282)),
+  ln('Ein langes Blatt am Stiel.',leaf(150,272,206,168,20)),
+  sh('Schattiere die Blüte rechts.',S([[170,112],[190,92],[192,140],[175,170],[156,175],[165,140]],true)),
+  sh('Und eine Seite vom Blatt.',DRH.side(150,272,206,168,20,-1).concat([[206,168],[150,272]]))]},
+ {id:'klee',n:'Kleeblatt',cat:'Natur',s:[
+  ln('Das erste Herzblatt oben.',heart(150,95,2.6,0)),
+  ln('Zwei weitere Herzblätter links und rechts.',heart(108,160,2.6,-115),heart(192,160,2.6,115)),
+  ln('Der Stiel, leicht gebogen.',Q(150,150,166,215,138,278)),
+  ln('Feine Adern in jedem Blatt.',L(150,140,150,90),L(150,140,112,162),L(150,140,188,162)),
+  sh('Schattiere die Herzblätter leicht.',heart(150,95,2.6,0),heart(108,160,2.6,-115),heart(192,160,2.6,115))]},
+ {id:'bluemchen',n:'Gänseblümchen',cat:'Natur',s:[
+  ln('Ein kleiner Kreis in der Mitte.',C(150,130,22)),
+  ln('Blütenblätter rundherum.',...Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return ell(150+50*Math.cos(a),130+50*Math.sin(a),26,10,i*30)})),
+  ln('Der Stiel und ein Blatt.',Q(150,178,140,230,150,286),leaf(146,244,104,216,13)),
+  ln('Kleine Punkte in der Mitte.',...rows([140,150,160],[122,132,142],(x,y)=>C(x,y,2.5))),
+  sh('Schattiere die Mitte.',C(150,130,22))]},
+ {id:'avocado',n:'Avocado',cat:'Natur',s:[
+  ln('Die Form: wie eine Birne.',S([[150,45],[180,60],[195,110],[225,170],[220,225],[185,258],[150,265],[115,258],[80,225],[75,170],[105,110],[120,60]],true)),
+  ln('Eine zweite Linie innen.',sc(S([[150,45],[180,60],[195,110],[225,170],[220,225],[185,258],[150,265],[115,258],[80,225],[75,170],[105,110],[120,60]],true),150,170,.86)),
+  ln('Der große runde Kern.',C(150,188,38)),
+  ln('Ein Glanzbogen auf dem Kern.',arc(150,188,26,26,200,260)),
+  sh('Schattiere den Kern rechts unten.',cres(150,188,38,45,26)),
+  sh('Schattiere den Rand.',[S([[150,45],[180,60],[195,110],[225,170],[220,225],[185,258],[150,265],[115,258],[80,225],[75,170],[105,110],[120,60]],true),sc(S([[150,45],[180,60],[195,110],[225,170],[220,225],[185,258],[150,265],[115,258],[80,225],[75,170],[105,110],[120,60]],true),150,170,.86)])]},
+ {id:'apfel',n:'Apfel',cat:'Natur',s:[
+  ln('Der Apfel: rund, oben mit einer Delle.',S([[150,96],[182,80],[222,96],[240,140],[228,200],[195,240],[170,236],[150,242],[130,236],[105,240],[72,200],[60,140],[78,96],[118,80]],true)),
+  ln('Der Stiel.',Q(150,96,147,74,160,54)),
+  ln('Ein Blatt mit Ader.',leaf(157,74,212,52,15),L(160,73,208,54)),
+  ln('Ein Glanzbogen links.',arc(112,150,26,42,190,250)),
+  sh('Schattiere die rechte Seite.',S([[206,100],[238,140],[228,200],[195,238],[178,232],[204,190],[214,140]],true)),
+  sh('Ein Schatten auf dem Boden.',ell(150,252,80,8))]},
+ /* ---------- Tiere ---------- */
+ {id:'katze',n:'Katze',cat:'Tiere',s:[
+  ln('Der Kopf: ein Kreis.',C(150,105,50)),
+  ln('Zwei spitze Ohren.',L(112,76,108,34,140,58),L(160,58,192,34,188,76)),
+  ln('Der Körper: ein großes Oval.',S([[118,150],[95,200],[92,250],[150,262],[208,250],[205,200],[182,150]])),
+  ln('Augen, Nase und Mund.',C(132,100,7),C(168,100,7),L(144,115,156,115,150,122,144,115),Q(150,122,143,132,136,128),Q(150,122,157,132,164,128)),
+  ln('Barthaare.',L(122,116,92,110),L(122,122,92,128),L(178,116,208,110),L(178,122,208,128)),
+  ln('Schwanz und Pfoten.',S([[206,245],[240,240],[252,205],[236,180]]),arc(130,262,14,10,180,360),arc(170,262,14,10,180,360)),
+  sh('Schattiere die rechte Seite vom Körper.',S([[184,156],[205,200],[208,250],[186,258],[194,210]],true)),
+  sh('Und die Ohren innen.',L(116,72,113,46,134,60,116,72),L(166,60,187,46,184,72,166,60))]},
+ {id:'hase',n:'Hase',cat:'Tiere',s:[
+  ln('Der Kopf: ein Kreis.',C(150,120,42)),
+  ln('Zwei lange Ohren.',ell(127,55,13,38,-12),ell(173,55,13,38,12)),
+  ln('Der runde Körper.',arc(150,214,60,55,310,590)),
+  ln('Augen, Nase und Mund.',C(135,114,6),C(165,114,6),L(145,128,155,128,150,134,145,128),Q(150,134,144,143,138,140),Q(150,134,156,143,162,140)),
+  ln('Innenohren.',ell(128,58,6,26,-12),ell(172,58,6,26,12)),
+  ln('Puschelschwanz und Füße.',C(214,240,13),ell(125,268,22,10),ell(175,268,22,10)),
+  sh('Schattiere die Innenohren.',ell(128,58,6,26,-12),ell(172,58,6,26,12)),
+  sh('Und den Körper rechts.',cres(150,214,60,25,18))]},
+ {id:'fisch',n:'Fisch',cat:'Tiere',s:[
+  ln('Der Körper: ein liegendes Oval.',ell(140,150,85,50)),
+  ln('Die Schwanzflosse.',L(222,150,268,112,262,150,268,188,222,150)),
+  ln('Rücken- und Bauchflosse.',Q(115,102,140,68,176,108),Q(130,198,146,222,166,196)),
+  ln('Auge, Mund und Kiemen.',C(92,140,9),C(94,138,3),Q(57,160,64,166,72,162),arc(84,150,40,45,-40,40)),
+  ln('Schuppen: kleine Bögen.',...rows([140,165,190],[125,150,175],(x,y,i,j)=>arc(x-(j%2)*12,y,11,11,-70,70))),
+  sh('Schattiere den Bauch.',DRH.band(140,150,85,50,20,160,.7))]},
+ {id:'schildkroete',n:'Schildkröte',cat:'Tiere',s:[
+  ln('Der Panzer: eine Kuppel.',arc(150,170,85,75,180,360)),
+  ln('Der Rand unten.',S([[62,170],[238,170],[234,186],[66,186]],true)),
+  ln('Kopf, Beine und Schwanz.',S([[234,162],[258,142],[282,152],[280,174],[238,178]]),L(86,186,80,216,108,216,112,186),L(186,186,182,216,210,216,214,186),L(64,178,42,190,66,186)),
+  ln('Das Muster auf dem Panzer.',hex(150,135,26),L(176,135,226,150),L(124,135,74,150),L(137,112,120,102),L(163,112,180,102),L(137,158,128,170),L(163,158,172,170)),
+  ln('Auge und Lächeln.',C(266,156,4),Q(262,168,270,172,278,166)),
+  sh('Schattiere das Mittelfeld und den Rand.',hex(150,135,26),S([[62,170],[238,170],[234,186],[66,186]],true))]},
+ {id:'eule',n:'Eule',cat:'Tiere',s:[
+  ln('Der Körper: wie ein Ei.',S([[150,52],[205,76],[220,150],[205,230],[150,255],[95,230],[80,150],[95,76]],true)),
+  ln('Zwei große Augen.',C(122,115,26),C(178,115,26)),
+  ln('Pupillen und Schnabel.',C(126,118,10),C(174,118,10),L(142,136,158,136,150,152,142,136)),
+  ln('Flügel an den Seiten.',Q(88,140,70,200,112,226),Q(212,140,230,200,188,226)),
+  ln('Federn als kleine V.',...rows([128,150,172],[178,200],(x,y)=>L(x-8,y,x,y+8,x+8,y)),L(131,222,139,230,147,222),L(153,222,161,230,169,222)),
+  ln('Ohrbüschel und Füße.',L(100,72,95,40,126,60),L(200,72,205,40,174,60),L(132,254,128,268),L(140,255,140,270),L(160,255,160,270),L(168,254,172,268)),
+  sh('Schattiere die Pupillen.',C(126,118,10),C(174,118,10)),
+  sh('Und die Flügel.',Q(88,140,70,200,112,226).concat([[98,170]]),Q(212,140,230,200,188,226).concat([[202,170]]))]},
+ {id:'schnecke',n:'Schnecke',cat:'Tiere',s:[
+  ln('Das Schneckenhaus: eine Spirale.',spiral(168,165,62,3)),
+  ln('Der Körper unten.',S([[250,250],[60,250],[48,234],[50,200],[62,180],[78,190],[82,222],[108,232]])),
+  ln('Zwei Fühler.',L(56,186,42,146),L(70,182,72,140),C(42,143,4),C(72,137,4)),
+  ln('Auge und Lächeln.',C(62,204,3),Q(54,220,62,226,70,220)),
+  sh('Schattiere das Haus außen.',DRH.band(168,165,62,62,0,180,.72))]},
+ {id:'maus',n:'Maus',cat:'Tiere',s:[
+  ln('Der Körper: wie ein Tropfen.',S([[70,202],[110,162],[175,152],[225,176],[236,216],[200,240],[110,240]],true)),
+  ln('Ein großes rundes Ohr.',C(108,156,24)),
+  ln('Auge, Nase und Barthaare.',C(88,190,4),C(68,203,4),L(74,200,44,190),L(74,206,44,212)),
+  ln('Der lange Schwanz.',S([[234,216],[262,230],[270,200],[246,170],[262,140]])),
+  ln('Kleine Füße.',arc(120,242,12,8,180,360),arc(192,242,12,8,180,360)),
+  sh('Schattiere das Ohr innen.',C(108,156,13)),
+  sh('Und den Bauch.',S([[112,240],[200,240],[226,218],[182,226],[124,230]],true))]},
+ {id:'igel',n:'Igel',cat:'Tiere',s:[
+  ln('Der Körper: ein Halbkreis.',arc(160,212,90,70,180,360),L(70,212,250,212)),
+  ln('Die Stacheln als Zickzack.',Array.from({length:29},(_,i)=>{const a=(196+i*5.2)*Math.PI/180,k=i%2?1.2:1.02;return[160+90*k*Math.cos(a),212+70*k*Math.sin(a)]})),
+  ln('Das Gesicht vorne.',S([[92,212],[72,190],[42,198],[48,212],[92,214]]),C(42,200,5),C(78,192,4)),
+  ln('Kleine Füße.',arc(112,214,12,8,0,180),arc(202,214,12,8,0,180)),
+  sh('Schattiere den Stachelpelz.',DRH.band(160,212,90,70,200,340,.72))]},
+ {id:'kaefer',n:'Marienkäfer',cat:'Tiere',s:[
+  ln('Der Körper: ein großer Kreis.',C(150,168,84)),
+  ln('Der Kopf oben.',arc(150,88,42,32,160,380)),
+  ln('Die Mittellinie.',L(150,84,150,252)),
+  ln('Runde Punkte.',C(112,140,14),C(188,140,14),C(102,196,12),C(198,196,12),C(130,232,10),C(170,232,10)),
+  ln('Fühler und Beine.',Q(136,60,126,40,112,36),Q(164,60,174,40,188,36),L(68,140,46,128),L(66,182,42,188),L(80,222,60,242),L(232,140,254,128),L(234,182,258,188),L(220,222,240,242)),
+  sh('Schattiere die Punkte und den Kopf.',C(112,140,14),C(188,140,14),C(102,196,12),C(198,196,12),C(130,232,10),C(170,232,10),arc(150,88,42,32,180,360))]},
+ /* ---------- Weihnachten ---------- */
+ {id:'schneemann',n:'Schneemann',cat:'Weihnachten',s:[
+  ln('Drei Kreise übereinander.',C(150,230,50),C(150,150,38),C(150,88,28)),
+  ln('Ein Zylinder-Hut.',L(116,64,184,64),L(128,64,130,28,170,28,172,64)),
+  ln('Augen, Karottennase und Lächeln.',C(140,84,3.5),C(160,84,3.5),L(150,92,176,97,150,99),...[-30,-15,0,15,30].map(a=>C(150+14*Math.sin(a*Math.PI/180),102+5*Math.cos(a*Math.PI/180),1.8))),
+  ln('Ein Schal.',S([[120,112],[150,122],[180,112]]),L(120,112,121,124,150,134,179,124,180,112),L(164,128,170,160,182,158,177,126)),
+  ln('Arme aus Zweigen.',L(116,145,70,120),L(86,129,79,112),L(184,145,230,120),L(214,129,221,112)),
+  ln('Knöpfe.',C(150,142,4),C(150,162,4),C(150,214,4),C(150,236,4)),
+  sh('Schattiere die Kreise rechts.',cres(150,230,50,30,14),cres(150,150,38,30,11),cres(150,88,28,30,9)),
+  sh('Und den Hut.',L(128,64,130,28,170,28,172,64,128,64))]},
+ {id:'tanne',n:'Tannenbaum',cat:'Weihnachten',s:[
+  ln('Der Baum: drei Stufen wie Dreiecke.',L(150,38,110,96,130,96,90,156,115,156,70,220,230,220,185,156,210,156,170,96,190,96,150,38)),
+  ln('Der Stamm.',L(135,220,135,256,165,256,165,220)),
+  ln('Ein Stern ganz oben.',star(150,36,18)),
+  ln('Weihnachtskugeln.',C(130,110,7),C(170,124,7),C(116,176,7),C(178,180,7),C(146,200,7),C(100,208,6),C(204,206,6)),
+  ln('Zwei Girlanden.',Q(120,118,150,140,182,116),Q(102,178,150,204,200,176)),
+  sh('Schattiere die rechte Hälfte vom Baum.',[[150,40],[190,96],[170,96],[210,156],[185,156],[230,220],[150,220]])]},
+ {id:'geschenk',n:'Geschenk',cat:'Weihnachten',s:[
+  ln('Die Schachtel.',L(80,140,220,140,220,260,80,260,80,140)),
+  ln('Der Deckel.',L(70,115,230,115,230,140,70,140,70,115)),
+  ln('Das Band.',L(140,115,140,260),L(160,115,160,260)),
+  ln('Eine Schleife.',ell(124,98,26,13,-22),ell(176,98,26,13,22),C(150,110,7)),
+  ln('Punkte als Muster.',...rows([98,120,180,202],[162,192,222,248],(x,y)=>C(x,y,5))),
+  sh('Schattiere die rechte Seite und den Deckelrand.',[[200,140],[220,140],[220,260],[200,260]],[[70,130],[230,130],[230,140],[70,140]])]},
+ {id:'weihnachtsmann',n:'Weihnachtsmann',cat:'Weihnachten',s:[
+  ln('Das Gesicht: ein Kreis.',C(150,140,45)),
+  ln('Die Mütze mit Bommel.',L(105,114,150,46,195,114),Q(150,46,204,38,222,74),C(222,84,13)),
+  ln('Der Fellrand der Mütze.',S([[100,112],[150,104],[200,112],[202,128],[150,120],[98,128]],true)),
+  ln('Ein großer Bart.',S([[105,150],[94,190],[114,226],[150,246],[186,226],[206,190],[195,150]])),
+  ln('Augen, Nase und Schnurrbart.',C(135,138,4),C(165,138,4),C(150,152,8),Q(150,160,130,172,112,158),Q(150,160,170,172,188,158)),
+  sh('Schattiere die Mütze.',L(108,112,150,48,192,112,108,112))]},
+ {id:'lebkuchen',n:'Lebkuchenmann',cat:'Weihnachten',s:[
+  ln('Der Kopf: ein Kreis.',C(150,80,30)),
+  ln('Körper, Arme und Beine.',S([[132,108],[95,114],[84,134],[124,140],[115,200],[100,256],[130,262],[150,216],[170,262],[200,256],[185,200],[176,140],[216,134],[205,114],[168,108]],true)),
+  ln('Augen und Mund.',C(140,74,4),C(160,74,4),arc(150,84,12,10,20,160)),
+  ln('Drei Knöpfe.',C(150,140,5),C(150,165,5),C(150,190,5)),
+  ln('Zuckerguss als Zickzack.',L(92,120,96,128,100,120,104,128),L(196,120,200,128,204,128-8,208,128),L(106,244,112,250,118,244,124,250),L(176,244,182,250,188,244,194,250)),
+  sh('Schattiere die rechte Seite.',cres(150,80,30,30,10),[[168,112],[205,116],[214,134],[176,140],[185,200],[200,256],[178,258],[168,200]])]},
+ {id:'zuckerstange',n:'Zuckerstange',cat:'Weihnachten',s:[
+  ln('Der Haken oben.',arc(150,92,35,35,180,360),arc(150,92,15,15,180,360),L(115,92,115,112,135,112,135,92)),
+  ln('Der Stiel nach unten.',L(185,92,185,262,165,262,165,92)),
+  ln('Schräge Streifen.',...[124,152,180,208,236].map(y=>L(165,y,185,y-14)),L(120,70,134,82),L(150,57,150,77),L(180,70,166,82)),
+  sh('Schattiere jeden zweiten Streifen.',[[165,124],[185,110],[185,138],[165,152]],[[165,180],[185,166],[185,194],[165,208]],[[165,236],[185,222],[185,250],[165,262]])]},
+ {id:'kerze',n:'Kerze',cat:'Weihnachten',s:[
+  ln('Die Kerze: ein hohes Rechteck.',L(125,112,125,250),L(175,112,175,250),ell(150,112,25,7)),
+  ln('Die Flamme.',S([[150,40],[168,74],[160,98],[140,98],[132,74]],true)),
+  ln('Der Docht.',L(150,100,150,110)),
+  ln('Ein Teller unten.',ell(150,254,62,14)),
+  ln('Ein Wachstropfen.',S([[126,116],[128,142],[134,142],[136,119]])),
+  sh('Schattiere die rechte Seite der Kerze.',[[162,114],[175,114],[175,250],[162,250]]),
+  sh('Und innen in der Flamme.',ell(150,84,7,11))]},
+ /* ---------- Sachen ---------- */
+ {id:'haus',n:'Haus',cat:'Sachen',s:[
+  ln('Ein Quadrat für das Haus.',L(80,140,220,140,220,260,80,260,80,140)),
+  ln('Das Dach: ein Dreieck.',L(65,140,150,66,235,140,65,140)),
+  ln('Die Tür.',L(130,260,130,202,170,202,170,260),C(162,232,3)),
+  ln('Zwei Fenster mit Kreuz.',L(92,160,122,160,122,190,92,190,92,160),L(107,160,107,190),L(92,175,122,175),L(178,160,208,160,208,190,178,190,178,160),L(193,160,193,190),L(178,175,208,175)),
+  ln('Schornstein und Rauch.',L(185,102,185,72,205,72,205,118),S([[195,62],[186,50],[200,40],[190,26]])),
+  sh('Schattiere das Dach.',L(80,134,150,74,220,134,80,134))]},
+ {id:'tasse',n:'Tasse',cat:'Sachen',s:[
+  ln('Die Tasse.',S([[90,120],[95,210],[120,244],[180,244],[205,210],[210,120]]),ell(150,120,60,14)),
+  ln('Der Henkel.',arc(212,172,28,32,-90,90),arc(212,172,14,18,-90,90)),
+  ln('Die Untertasse.',ell(150,250,96,16)),
+  ln('Dampf.',S([[130,95],[122,78],[134,62],[126,44]]),S([[165,95],[157,78],[169,62],[161,44]])),
+  ln('Ein Herz auf der Tasse.',heart(150,178,1.4)),
+  sh('Schattiere die Tasse rechts.',S([[186,128],[209,124],[205,210],[180,242],[168,242],[190,205]],true)),
+  sh('Und den Kaffee oben.',ell(150,121,50,9))]},
+ {id:'ballon',n:'Luftballon',cat:'Sachen',s:[
+  ln('Der Ballon: ein Oval.',ell(150,115,62,75)),
+  ln('Ein kleiner Knoten.',L(144,190,150,198,156,190,144,190)),
+  ln('Die Schnur.',S([[150,198],[140,230],[160,256],[148,286]])),
+  ln('Ein Glanzbogen.',arc(126,92,28,40,190,250)),
+  sh('Schattiere die rechte Seite.',DRH.band(150,115,62,75,-40,110,.72))]},
+ {id:'herz',n:'Herz',cat:'Sachen',s:[
+  ln('Ein großes Herz.',heart(150,150,6)),
+  ln('Ein kleineres Herz innen.',heart(150,150,4.4)),
+  ln('Glitzer-Striche drumherum.',L(52,62,52,82),L(42,72,62,72),L(248,62,248,82),L(238,72,258,72),L(250,230,250,246),L(242,238,258,238)),
+  sh('Schattiere zwischen den Herzen.',[heart(150,150,6),heart(150,150,4.4)])]},
+ {id:'schirm',n:'Regenschirm',cat:'Sachen',s:[
+  ln('Das Dach: ein großer Halbkreis.',arc(150,140,105,82,180,360)),
+  ln('Unten kleine Bögen.',...[0,1,2,3].map(i=>arc(71+i*52.5,140,26.25,12,180,360).map(([x,y])=>[x,280-y]))),
+  ln('Streben von oben nach unten.',Q(150,58,118,90,97,140),Q(150,58,150,100,150,140),Q(150,58,182,90,203,140)),
+  ln('Der Griff.',L(150,140,150,248),arc(136,248,14,14,0,180)),
+  ln('Regentropfen.',...[[60,60],[240,55],[255,120],[45,130]].map(([x,y])=>S([[x,y],[x+6,y+14],[x,y+18],[x-6,y+14]],true))),
+  sh('Schattiere jedes zweite Feld.',Q(150,58,118,90,97,140).concat(arc(123,140,26.25,12,0,180).map(([x,y])=>[x,280-y]).reverse()).concat(Q(150,140,150,100,150,58)),arc(150,140,105,82,300,360).concat([[228,128],[203,140]]).concat(Q(203,140,182,90,150,58)))]},
+ {id:'rakete',n:'Rakete',cat:'Sachen',s:[
+  ln('Der Körper der Rakete.',S([[150,40],[180,90],[182,210],[118,210],[120,90]],true)),
+  ln('Ein rundes Fenster.',C(150,122,18),C(150,122,12)),
+  ln('Zwei Flossen.',L(120,170,90,226,120,210),L(180,170,210,226,180,210)),
+  ln('Die Flamme unten.',S([[126,212],[136,246],[150,272],[164,246],[174,212]])),
+  ln('Streifen.',L(122,90,178,90),L(119,190,181,190)),
+  sh('Schattiere die rechte Seite.',S([[160,52],[180,90],[182,210],[166,210],[168,100]],true)),
+  sh('Und die Flossen.',L(120,170,90,226,120,210),L(180,170,210,226,180,210))]},
+ {id:'eis',n:'Eis',cat:'Sachen',s:[
+  ln('Die Waffel: ein Dreieck.',L(110,142,150,272,190,142)),
+  ln('Zwei Kugeln Eis.',S([[104,146],[100,112],[126,92],[150,96],[174,92],[200,112],[196,146],[180,140],[164,150],[150,142],[136,150],[120,140],[104,146]]),arc(150,80,32,30,160,380)),
+  ln('Das Waffelmuster.',L(124,150,170,200),L(150,148,180,170),L(116,168,156,224),L(176,152,128,206),L(150,148,118,176),L(184,166,146,214)),
+  ln('Eine Kirsche obendrauf.',C(150,42,10),Q(150,32,154,20,166,14)),
+  ln('Bunte Streusel.',L(126,112,134,108),L(162,108,170,114),L(140,76,148,72),L(176,124,182,130),L(116,128,122,122),L(158,64,164,70)),
+  sh('Schattiere die Waffel.',L(110,142,150,272,190,142,110,142))]}
+ ];
+ return LS.map(l=>({...l,steps:l.s}));
+})();
+
+/* ---------- Zeichnen lernen: Spiel ---------- */
+{
+const K=2,W=300*K;
+let drDone={};try{drDone=JSON.parse(localStorage.getItem('drDone')||'{}')}catch(e){}
+let drAlbum=[];try{drAlbum=JSON.parse(localStorage.getItem('drAlbum')||'[]')}catch(e){}
+let drMode='phone';try{drMode=localStorage.getItem('drMode')||'phone'}catch(e){}
+const saveAlbum=()=>{for(;;){try{localStorage.setItem('drAlbum',JSON.stringify(drAlbum));return}catch(e){if(drAlbum.length<=1)return;drAlbum.pop()}}};
+// Papier mit leichter Körnung
+const paper=document.createElement('canvas');paper.width=paper.height=W;{const x=paper.getContext('2d');x.fillStyle='#fbfaf6';x.fillRect(0,0,W,W);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<5200;i++){x.fillStyle=`rgba(120,110,95,${r()*.07})`;x.fillRect(r()*W,r()*W,1+r()*1.5,1+r()*1.5)}}
+const path=(x,pl,s)=>{x.beginPath();pl.forEach(([a,b],i)=>i?x.lineTo(a*s,b*s):x.moveTo(a*s,b*s))};
+function pencil(x,pls,s,al){x.lineCap='round';x.lineJoin='round';for(const pl of pls){path(x,pl,s);x.strokeStyle=`rgba(48,44,56,${al})`;x.lineWidth=2.3*s;x.stroke();x.save();x.translate(.5*s,.4*s);path(x,pl,s);x.strokeStyle=`rgba(48,44,56,${al*.35})`;x.lineWidth=1*s;x.stroke();x.restore()}}
+function ringPath(x,rings,s){x.beginPath();rings.forEach(r=>{r.forEach(([a,b],i)=>i?x.lineTo(a*s,b*s):x.moveTo(a*s,b*s));x.closePath()})}
+function hatch(x,rings,s,col,al){x.save();ringPath(x,rings,s);x.clip('evenodd');x.strokeStyle=col;x.globalAlpha=al;x.lineWidth=1.3*s;x.beginPath();for(let d=-300;d<600;d+=4.5){x.moveTo(d*s,0);x.lineTo((d+300)*s,300*s)}x.stroke();x.globalAlpha=al*.6;x.beginPath();for(let d=-300;d<600;d+=7){x.moveTo((d+300)*s,0);x.lineTo(d*s,300*s)}x.stroke();x.restore()}
+// fertige Bleistift-Zeichnung bis Schritt n (ausschließlich)
+function refDraw(x,L,n,s,al){for(let i=0;i<n;i++){const st=L.steps[i];if(st.l)pencil(x,st.l,s,(st.g?.35:1)*al);if(st.sh)st.sh.forEach(r=>hatch(x,r,s,'#302c38',.55*al))}}
+const thumbs={};
+function thumb(L){if(thumbs[L.id])return thumbs[L.id];const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d');x.drawImage(paper,0,0,240,240);refDraw(x,L,L.steps.length,.8,1);return thumbs[L.id]=c.toDataURL('image/jpeg',.85)}
+// Punkte entlang der Linien / im Feld zum Prüfen
+function samples(st){const o=[];if(st.l){for(const pl of st.l)for(let i=1;i<pl.length;i++){const[a,b]=pl[i-1],[c,d]=pl[i],n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/6));for(let k=0;k<n;k++)o.push([a+(c-a)*k/n,b+(d-b)*k/n])}}
+ else{const c=document.createElement('canvas');c.width=c.height=300;const x=c.getContext('2d');st.sh.forEach(r=>{ringPath(x,r,1);x.fill('evenodd')});const d=x.getImageData(0,0,300,300).data;for(let y=3;y<300;y+=7)for(let q=3;q<300;q+=7)if(d[(y*300+q)*4+3]>128)o.push([q,y])}return o}
+let D=null;
+const el=id=>document.getElementById(id);
+function cats(){const o={};DRAW.forEach(L=>(o[L.cat]=o[L.cat]||[]).push(L));return o}
+function renderList(){el('drMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===drMode));
+ el('drAlbumBtn').textContent=`🖼 Mein Album (${drAlbum.length})`;
+ const C=cats();el('drList').innerHTML=Object.keys(C).map(c=>`<h3>${c}</h3><div class="drgrid">`+C[c].map(L=>`<button data-id="${L.id}" class="${drDone[L.id]?'ok':''}"><img alt="" src="${thumb(L)}"><b>${L.n}</b><small>${L.steps.length} Schritte</small></button>`).join('')+'</div>').join('')}
+function fitSize(){const w=Math.min(window.innerWidth-24,window.innerHeight-(drMode==='phone'?300:250),620);const px=Math.max(240,Math.floor(w))+'px';['drG','drI'].forEach(i=>{el(i).style.width=el(i).style.height=px});el('drWrap').style.width=el('drWrap').style.height=px}
+function startLesson(id){const L=DRAW.find(l=>l.id===id);D={L,i:0,strokes:[],tool:'pencil',raf:0,done:new Set(),paper:drMode==='paper'};
+ scr('dr');el('drTitle').textContent=L.n;el('drFin').hidden=true;
+ el('drTools').hidden=D.paper;el('drPaperNav').hidden=!D.paper;el('drI').style.pointerEvents=D.paper?'none':'auto';
+ fitSize();redrawInk();showStep()}
+function dots(){el('drDots').innerHTML=D.L.steps.map((_,i)=>`<i class="${i<D.i||D.done.has(i)?'ok':i===D.i?'on':''}"></i>`).join('')}
+function showStep(){const st=D.L.steps[D.i];dots();el('drStep').innerHTML=`<b>Schritt ${D.i+1} von ${D.L.steps.length}</b> ${st.t}`;
+ if(!D.paper){D.tool=st.sh?'soft':'pencil';toolUI()}
+ el('drNext').classList.remove('ready');el('drNext').textContent=D.i===D.L.steps.length-1?'Fertig ✓':'Weiter ›';
+ el('drPrev').disabled=D.i===0;el('drPNext').textContent=D.i===D.L.steps.length-1?'Fertig ✓':'Weiter ›';
+ D.samples=samples(st);animate()}
+// Hilfslinien: frühere Schritte blass, aktueller Schritt wird vorgezeichnet
+function animate(){cancelAnimationFrame(D.raf);const x=el('drG').getContext('2d'),st=D.L.steps[D.i],t0=performance.now(),dur=st.l?Math.min(2600,700+st.l.reduce((a,p)=>a+p.length,0)*6):900;
+ const base=()=>{x.drawImage(paper,0,0);refDraw(x,D.L,D.i,K,D.paper?1:.16)};
+ const tot=st.l?st.l.reduce((a,p)=>a+p.length-1,0):1;
+ const frame=now=>{const p=Math.min(1,(now-t0)/dur);base();
+  if(st.l){let left=p*tot;x.save();x.lineCap='round';x.lineJoin='round';
+   const draw=(col,w,dash)=>{let rem=p*tot;x.setLineDash(dash?[3*K,5*K]:[]);x.strokeStyle=col;x.lineWidth=w;for(const pl of st.l){if(rem<=0)break;const n=Math.min(pl.length-1,rem);x.beginPath();x.moveTo(pl[0][0]*K,pl[0][1]*K);for(let i=1;i<=Math.ceil(n);i++){const f=Math.min(1,n-(i-1)),[a,b]=pl[i-1],[c,d]=pl[i];x.lineTo((a+(c-a)*f)*K,(b+(d-b)*f)*K)}x.stroke();rem-=pl.length-1}};
+   if(D.paper){draw('rgba(139,108,255,.25)',7*K,false);let rem=p*tot;const part=[];for(const pl of st.l){if(rem<=0)break;const n=Math.floor(Math.min(pl.length-1,rem));part.push(pl.slice(0,n+1));rem-=pl.length-1}pencil(x,part,K,st.g?.4:1)}
+   else{draw('rgba(139,108,255,.18)',8*K,false);draw('rgba(110,80,230,.9)',2.2*K,true)}
+   x.restore()}
+  else{st.sh.forEach(r=>hatch(x,r,K,D.paper?'#302c38':'#7a5cff',(D.paper?.55:.45)*p))}
+  if(p<1)D.raf=requestAnimationFrame(frame)};
+ D.raf=requestAnimationFrame(frame)}
+// Zeichnen mit dem Finger
+function strokeDraw(x,s){x.save();x.lineCap='round';x.lineJoin='round';if(s.k==='erase'){x.globalCompositeOperation='destination-out';x.lineWidth=18*K;x.strokeStyle='#000'}else if(s.k==='soft'){x.lineWidth=9*K;x.strokeStyle='rgba(55,50,62,.2)'}else{x.lineWidth=2.4*K;x.strokeStyle='rgba(40,36,48,.9)'}
+ const p=s.p;x.beginPath();x.moveTo(p[0][0],p[0][1]);if(p.length===1)x.lineTo(p[0][0]+.1,p[0][1]);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;x.quadraticCurveTo(p[i][0],p[i][1],mx,my)}if(p.length>1)x.lineTo(p[p.length-1][0],p[p.length-1][1]);x.stroke();x.restore()}
+function redrawInk(){const c=el('drI'),x=c.getContext('2d');x.clearRect(0,0,W,W);D.strokes.forEach(s=>strokeDraw(x,s))}
+function toolUI(){el('drTools').querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===D.tool));el('drUndo').disabled=!D.strokes.length}
+function check(){const st=D.L.steps[D.i],d=el('drI').getContext('2d').getImageData(0,0,W,W).data,r=st.l?7:4,sp=st.l?3.5:2;let hit=0;
+ for(const[q,y]of D.samples){let ok=false;for(let dy=-r;dy<=r&&!ok;dy+=sp)for(let dx=-r;dx<=r&&!ok;dx+=sp){const X=Math.round((q+dx)*K),Y=Math.round((y+dy)*K);if(X>=0&&Y>=0&&X<W&&Y<W&&d[(Y*W+X)*4+3]>40)ok=true}if(ok)hit++}
+ const f=hit/Math.max(1,D.samples.length),need=st.l?.72:.5;el('drBar').style.width=Math.min(100,f/need*100)+'%';
+ if(f>=need&&!D.done.has(D.i)){D.done.add(D.i);el('drNext').classList.add('ready');dots();cheer()}}
+function cheer(){const w=['Super!','Toll gemacht!','Klasse!','Prima!','Wunderschön!'][Math.floor(Math.random()*5)];const b=el('drCheer');b.textContent=w;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+const pt=e=>{const r=el('drI').getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*W]};
+let cur=null,pid=null;
+el('drI').addEventListener('pointerdown',e=>{if(!D||D.paper||pid!==null)return;pid=e.pointerId;el('drI').setPointerCapture(pid);cur={k:D.tool,p:[pt(e)]};D.strokes.push(cur);strokeDraw(el('drI').getContext('2d'),cur);e.preventDefault()});
+el('drI').addEventListener('pointermove',e=>{if(e.pointerId!==pid||!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach(v=>cur.p.push(pt(v)));redrawLast()});
+const end=e=>{if(e.pointerId!==pid)return;pid=null;cur=null;toolUI();check()};
+el('drI').addEventListener('pointerup',end);el('drI').addEventListener('pointercancel',end);
+let lastRaf=0;function redrawLast(){if(lastRaf)return;lastRaf=requestAnimationFrame(()=>{lastRaf=0;redrawInk()})}
+el('drTools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;D.tool=b.dataset.t;toolUI()});
+el('drUndo').onclick=()=>{if(!D.strokes.length)return;D.strokes.pop();redrawInk();toolUI();D.done.delete(D.i);check()};
+el('drShow').onclick=()=>animate();
+function next(){if(D.i<D.L.steps.length-1){D.i++;showStep();el('drBar').style.width='0%';if(!D.paper)check()}else finish()}
+el('drNext').onclick=next;el('drPNext').onclick=next;
+el('drPrev').onclick=()=>{if(D.i>0){D.i--;showStep()}};
+el('drPShow').onclick=()=>animate();
+function picture(){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.drawImage(paper,0,0,480,480);if(D.paper)refDraw(x,D.L,D.L.steps.length,1.6,1);else x.drawImage(el('drI'),0,0,480,480);return c}
+function finish(){cancelAnimationFrame(D.raf);const first=!drDone[D.L.id];if(first){drDone[D.L.id]=1;try{localStorage.setItem('drDone',JSON.stringify(drDone))}catch(e){}addStars(3)}
+ el('drFinT').textContent=first?`Fertig! Du hast „${D.L.n}“ gezeichnet. +3 Sterne`:`Fertig! Wieder ein tolles Bild.`;
+ const im=el('drFinImg');
+ if(D.paper){im.src=thumb(D.L);el('drPhoto').hidden=false;el('drShare').hidden=true;D.saved=null}
+ else{const u=picture().toDataURL('image/jpeg',.82);im.src=u;drAlbum.unshift({id:D.L.id,n:D.L.n,u,t:Date.now()});if(drAlbum.length>60)drAlbum.length=60;saveAlbum();D.saved=u;el('drPhoto').hidden=true;el('drShare').hidden=false}
+ el('drFinNote').textContent=D.paper?'Mach ein Foto von deinem Bild auf Papier, dann kommt es ins Album.':'Dein Bild ist im Album gespeichert.';
+ el('drFin').hidden=false;el('drConf').innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ff5a5f','#ffd23f','#48cae4','#52b788','#8b6cff'][i%5]};animation-duration:${2+(i%7)*.35}s;animation-delay:${(i%10)*.1}s"></i>`).join('')}
+async function shareURL(u,name){try{const b=await (await fetch(u)).blob(),f=new File([b],(name||'bild')+'.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}const a=document.createElement('a');a.href=u;a.download=(name||'bild')+'.jpg';a.click()}
+el('drShare').onclick=()=>D.saved&&shareURL(D.saved,D.L.n);
+el('drPhoto').onclick=()=>el('drFile').click();
+el('drFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,720/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.8);drAlbum.unshift({id:D.L.id,n:D.L.n,u,t:Date.now()});saveAlbum();el('drFinImg').src=u;el('drFinNote').textContent='Dein Foto ist im Album gespeichert.';el('drPhoto').hidden=true;URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);e.target.value=''};
+el('drAgain').onclick=()=>startLesson(D.L.id);
+el('drMore').onclick=()=>{el('drFin').hidden=true;renderList();scr('drl')};
+el('drBack').onclick=()=>{cancelAnimationFrame(D&&D.raf);renderList();scr('drl')};
+el('drlBack').onclick=()=>scr('home');
+el('gDraw').onclick=()=>{renderList();scr('drl')};
+el('drMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;drMode=b.dataset.m;try{localStorage.setItem('drMode',drMode)}catch(e){}renderList()});
+el('drList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)startLesson(b.dataset.id)});
+// Album
+function renderAlbum(){el('draGrid').innerHTML=drAlbum.length?drAlbum.map((a,i)=>`<button data-i="${i}"><img alt="" src="${a.u}"><small>${a.n}</small></button>`).join(''):'<p class="sub">Noch keine Bilder. Zeichne etwas, dann landet es hier.</p>'}
+el('drAlbumBtn').onclick=()=>{renderAlbum();scr('dra')};
+el('draBack').onclick=()=>{renderList();scr('drl')};
+let viewI=-1;
+el('draGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;viewI=+b.dataset.i;el('draImg').src=drAlbum[viewI].u;el('draName').textContent=drAlbum[viewI].n;el('draView').hidden=false});
+el('draClose').onclick=()=>el('draView').hidden=true;
+el('draShare').onclick=()=>viewI>=0&&shareURL(drAlbum[viewI].u,drAlbum[viewI].n);
+el('draDel').onclick=()=>{if(viewI<0)return;if(!confirm('Dieses Bild löschen?'))return;drAlbum.splice(viewI,1);saveAlbum();el('draView').hidden=true;renderAlbum()};
+window.addEventListener('resize',()=>{if(D&&!el('dr').hidden)fitSize()});
+window.__dr={get D(){return D},startLesson,check,finish,DRAW};
+}
+
 window.__bq={get B(){return B},set B(v){B=v},pourAnim,checkStuck,renderB,corked};
 $('bqAgain').onclick=()=>startB(B.l);
 $('bqLv').onclick=()=>{$('bqWin').hidden=true;renderBLevels();scr('bl')};
